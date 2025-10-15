@@ -1,0 +1,85 @@
+// MainScreen.kt
+package com.example.workoutapp.app
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.currentBackStackEntryAsState
+import com.example.riseandfight.core.core_navigation.NavItem
+import com.example.riseandfight.core.core_navigation.Routes
+import com.example.riseandfight.core.core_ui.theme.AppNavBar
+
+@Composable
+fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController) {
+
+    val navItemList = listOf(
+        NavItem("Alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
+        NavItem("statistics", Routes.STATISTICS, Icons.Default.PlayArrow)
+    )
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+
+    // Show or hide the bottom-bar.
+    val showBottomBar = navItemList.any{ item ->
+        currentDestination.isOnRoute(item.route)}
+
+
+    Scaffold(
+        bottomBar = {
+            val cs = MaterialTheme.colorScheme
+            if (showBottomBar) { // check if condition is true (show/hide bottom-bar)
+                NavigationBar (
+                    containerColor = cs.surface,
+                    contentColor = cs.onSurface
+                ){
+                    navItemList.forEach { item ->
+                        NavigationBarItem(
+                            selected = currentDestination.isOnRoute(item.route),
+                            onClick = {
+                                navController.navigate(item.route) {
+                                    launchSingleTop = true
+                                    restoreState = true
+                                    popUpTo(navController.graph.startDestinationId) {
+                                        saveState = true
+                                    }
+                                }
+                            },
+                            icon = { Icon(item.icon, contentDescription = item.label) },
+                            label = { Text(item.label) },
+                            colors = AppNavBar.itemColors()
+                        )
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = Routes.ALARMS,
+            modifier = modifier.padding(innerPadding)
+        ) {
+            //composable(Routes.ALARMS)   { HomePage(Modifier, navController) }
+            //composable(Routes.ALARM) { ExercisesPage(Modifier, navController) }
+            //composable(Routes.STATISTICS)   { HistoryPage(Modifier, navController) }
+            //composable(Routes.BOSSFIGHT)   { NewTemplatePage(Modifier, navController) }
+        }
+    }
+}
+private fun NavDestination?.isOnRoute(route: String): Boolean {
+    if (this == null) return false
+    return hierarchy.any { it.route == route }
+}

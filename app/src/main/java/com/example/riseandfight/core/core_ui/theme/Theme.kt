@@ -3,6 +3,8 @@ package com.example.riseandfight.core.core_ui.theme
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBarItemColors
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -54,4 +56,24 @@ fun RiseAndFightTheme(
         typography = Typography,
         content = content
     )
+}
+
+/**
+ * Colors used in styling of NavigationBarItem.
+ * @return NavigationBarIdemDefault with colors from appropriate theme.
+ */
+object AppNavBar {
+    @Composable
+    fun itemColors(): NavigationBarItemColors {
+        val cs = MaterialTheme.colorScheme      // "cs" is short for "ColorScheme"
+        return NavigationBarItemDefaults.colors(
+            selectedIconColor = cs.onSecondaryContainer,
+            selectedTextColor = cs.onSurfaceVariant,
+            indicatorColor = cs.background,
+            unselectedIconColor = cs.onSurfaceVariant,
+            unselectedTextColor = cs.onSurfaceVariant,
+            disabledIconColor = cs.onSurface.copy(alpha = 0.38f),
+            disabledTextColor = cs.onSurface.copy(alpha = 0.38f)
+        )
+    }
 }
