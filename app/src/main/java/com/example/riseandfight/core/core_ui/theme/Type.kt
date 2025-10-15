@@ -1,4 +1,4 @@
-package com.example.riseandfight.ui.theme
+package com.example.riseandfight.core.core_ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
