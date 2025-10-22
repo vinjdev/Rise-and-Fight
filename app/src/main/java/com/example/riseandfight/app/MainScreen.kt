@@ -25,6 +25,7 @@ import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.core.core_ui.theme.AppNavBar
 import com.example.workoutapp.features.active_workout.SingleAlarmScreen
 import com.example.workoutapp.features.home.AlarmsScreen
+import com.example.workoutapp.features.home.StatisticsScreen
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController) {
@@ -77,7 +78,7 @@ fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController) 
         ) {
             composable(Routes.ALARMS)   { AlarmsScreen(Modifier, navController) }
             composable(Routes.SINGLEALARM) { SingleAlarmScreen(Modifier, navController) }
-            //composable(Routes.STATISTICS)   { HistoryPage(Modifier, navController) }
+            composable(Routes.STATISTICS)   { StatisticsScreen(Modifier, navController) }
             //composable(Routes.BOSSFIGHT)   { NewTemplatePage(Modifier, navController) }
         }
     }
