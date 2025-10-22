@@ -18,10 +18,13 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.riseandfight.core.core_navigation.NavItem
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.core.core_ui.theme.AppNavBar
+import com.example.workoutapp.features.active_workout.SingleAlarmScreen
+import com.example.workoutapp.features.home.AlarmsScreen
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController) {
@@ -72,8 +75,8 @@ fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController) 
             startDestination = Routes.ALARMS,
             modifier = modifier.padding(innerPadding)
         ) {
-            //composable(Routes.ALARMS)   { HomePage(Modifier, navController) }
-            //composable(Routes.ALARM) { ExercisesPage(Modifier, navController) }
+            composable(Routes.ALARMS)   { AlarmsScreen(Modifier, navController) }
+            composable(Routes.SINGLEALARM) { SingleAlarmScreen(Modifier, navController) }
             //composable(Routes.STATISTICS)   { HistoryPage(Modifier, navController) }
             //composable(Routes.BOSSFIGHT)   { NewTemplatePage(Modifier, navController) }
         }
