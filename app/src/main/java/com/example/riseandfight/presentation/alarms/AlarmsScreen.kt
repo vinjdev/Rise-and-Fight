@@ -46,7 +46,7 @@ fun AlarmsScreen(modifier: Modifier = Modifier,
 
         }
     }*/
-    Column( // Workout Header
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .fillMaxHeight()
@@ -60,7 +60,7 @@ fun AlarmsScreen(modifier: Modifier = Modifier,
             text = "Set the alarm",
             fontSize = 40.sp
         )
-        Column( // Boxes border
+        Column(
             modifier = Modifier
                 .widthIn(max = 500.dp)
                 .padding(horizontal = 50.dp)
@@ -68,10 +68,10 @@ fun AlarmsScreen(modifier: Modifier = Modifier,
             verticalArrangement = Arrangement.Center
         ) {
             repeat(5) {
-                Box( // vertical space between boxes
+                Box(
                     modifier = Modifier
                         .padding(vertical = 10.dp)
-                        .clickable(onClick = { navController.navigate(Routes.ALARM) })
+                        .clickable(onClick = { navController.navigate(Routes.SINGLEALARM) })
                 ) {
                     Row (
                         modifier = Modifier
