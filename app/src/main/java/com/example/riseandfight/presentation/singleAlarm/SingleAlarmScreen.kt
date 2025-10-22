@@ -197,10 +197,9 @@ fun SingleAlarmScreen(
                                 val checked = day.startsWith("1")
                                 Checkbox(
                                     checked = checked,
-                                    {
-                                        days[index] = 1.toString() + day.drop(1)
-                                    },
-                                    //colors = AppCheckBox.checkBoxColor()
+                                    onCheckedChange = { isChecked ->
+                                        days[index] = isChecked.toInt().toString() + day.drop(1)
+                                    }
                                 )
                             }
                         },
@@ -224,7 +223,7 @@ fun SingleAlarmScreen(
 
 @Composable
 fun TimePickerSimple(
-    hour: Int = 12,
+    hour: Int = 7,
     minute: Int = 0,
     onTimeChanged: (Int, Int) -> Unit
 ) {
@@ -239,3 +238,5 @@ fun TimePickerSimple(
         }
     })
 }
+
+fun Boolean.toInt() = if (this) 1 else 0
