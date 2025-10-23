@@ -105,6 +105,8 @@ fun SingleAlarmScreen(
             )
             IconButton (
                 onClick = {
+                    navController.navigate(Routes.FIGHT)
+                    //TODO post alarm
                     /*val alarm = Session(
                         sessionId = UUID.randomUUID().toString(),
                         name = template.name,
@@ -136,7 +138,7 @@ fun SingleAlarmScreen(
                     )
 
                     viewModel.postWorkout(alarm)*/
-                    navController.popBackStack()
+                    //navController.popBackStack()
                 }
             ) {
                 Icon(
