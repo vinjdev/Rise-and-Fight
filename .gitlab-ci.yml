@@ -27,9 +27,9 @@ build_android_debug:
     when: on_failure
     paths:
       - app/build/outputs/**/*
-    only:
-      - merge_requests
-      - main
+  only:
+    - merge_requests
+    - main
 
 test_android:
   stage: test
