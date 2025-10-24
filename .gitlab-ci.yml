@@ -1,0 +1,47 @@
+stages:
+  - build
+  - test
+
+image: mobiledevops/android-sdk-image:34.0.1
+
+variables:
+  GRADLE_USER_HOME: ".gradle"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs='-Xmx2g'"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .gradle/
+    - .gradle/caches/
+    - .gradle/wrapper/
+
+build_android_debug:
+  stage: build
+  before_script:
+    - chmod +x gradlew
+    - ./gradlew --version
+  script:
+    - ./gradlew clean
+    - ./gradlew assembleDebug --stacktrace --no-daemon -x test
+  artifacts:
+    when: on_failure
+    paths:
+      - app/build/outputs/**/*
+    only:
+      - merge_requests
+      - main
+
+test_android:
+  stage: test
+  before_script:
+    - chmod +x gradlew
+  script:
+    # Run local JVM unit tests
+    - ./gradlew testDebugUnitTest --stacktrace --no-daemon
+  artifacts:
+    when: always
+    paths:
+      - app/build/reports/tests/testDebugUnitTest/
+  only:
+    - merge_requests
+    - main
