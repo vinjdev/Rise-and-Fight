@@ -29,7 +29,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.presentation.Fight.rememberAccelerometer
-
+import com.example.riseandfight.presentation.Fight.rememberLight
+import kotlin.random.Random
 
 /**viewmodel
  * Displays Workout page
@@ -124,11 +125,24 @@ fun Alarm(onFight: () -> Unit, navController: NavController) {
 @Composable
 fun Fight(onBack: () -> Unit, navController: NavController) {
     val context = androidx.compose.ui.platform.LocalContext.current
+    var luxValue by remember { mutableStateOf(0f) }
     var monsterDefeated by remember { mutableStateOf(false) }
 
-    rememberAccelerometer(context) {
-        monsterDefeated = true
+    val sensorType = remember { Random.nextInt(0, 2) }
+    when(sensorType) {
+        0 ->
+            rememberAccelerometer(context) {
+                monsterDefeated = true
+            }
+        else ->
+            rememberLight(context) { lux ->
+                luxValue = lux
+                if (lux > 5000f) { // threshold in lux
+                    monsterDefeated = true
+                }
+            }
     }
+
 
     Column(
         modifier = Modifier
@@ -140,7 +154,13 @@ fun Fight(onBack: () -> Unit, navController: NavController) {
         if (!monsterDefeated) {
             Text("M", fontSize = 150.sp)
             Spacer(modifier = Modifier.height(50.dp))
-            Text("Shake the monster!", fontSize = 22.sp)
+            when(sensorType) {
+                0 -> Text("Shake the monster!", fontSize = 22.sp)
+                else -> {
+                    Text("Blind the monster!", fontSize = 22.sp)
+                    Text("Light Level: ${luxValue.toInt()} lux", fontSize = 20.sp)
+                }
+            }
         } else {
             Text("You defeated the monster!", fontSize = 24.sp)
         }
