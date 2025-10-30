@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.riseandfight.core.core_navigation.Routes
+import com.example.riseandfight.presentation.Fight.rememberAccelerometer
 
 
 /**viewmodel
@@ -122,6 +123,13 @@ fun Alarm(onFight: () -> Unit, navController: NavController) {
 
 @Composable
 fun Fight(onBack: () -> Unit, navController: NavController) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var monsterDefeated by remember { mutableStateOf(false) }
+
+    rememberAccelerometer(context) {
+        monsterDefeated = true
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -129,15 +137,13 @@ fun Fight(onBack: () -> Unit, navController: NavController) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("M", fontSize = 150.sp)
-        /*Image(
-            painter = painterResource(id = R.drawable.monster),
-            contentDescription = "Monster",
-            modifier = Modifier.size(150.dp)
-        )*/
-
-        Spacer(modifier = Modifier.height(50.dp))
-        Text("Shake the monster", fontSize = 22.sp)
+        if (!monsterDefeated) {
+            Text("M", fontSize = 150.sp)
+            Spacer(modifier = Modifier.height(50.dp))
+            Text("Shake the monster!", fontSize = 22.sp)
+        } else {
+            Text("You defeated the monster!", fontSize = 24.sp)
+        }
 
         Spacer(modifier = Modifier.height(32.dp))
         ClickableText(text = AnnotatedString("← Back"), onClick = { onBack() })
