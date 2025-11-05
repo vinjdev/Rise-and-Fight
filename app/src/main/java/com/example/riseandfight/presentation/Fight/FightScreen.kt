@@ -30,6 +30,7 @@ import androidx.navigation.NavController
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.presentation.Fight.rememberAccelerometer
 import com.example.riseandfight.presentation.Fight.rememberLight
+import com.example.riseandfight.presentation.Fight.rememberWalking
 import kotlin.random.Random
 
 /**viewmodel
@@ -49,21 +50,7 @@ fun FightScreen(
         state.isLoading -> LoadingStateView()
         state.error != null -> ErrorStateView(state.error)
         else -> {
-            var isAnyChecked by remember { mutableStateOf(false) }
 
-            var ticks by remember { mutableIntStateOf(60 * 3) }
-            LaunchedEffect(Unit) {
-                while (true) {
-                    delay(1.seconds)
-                    if (isAnyChecked) {
-                        ticks--
-                        if (ticks == 0) {
-                            isAnyChecked = false
-                            ticks = 60 * 3
-                        }
-                    }
-                }
-            }
         }
     }*/
     var isAlarmScreen by remember { mutableStateOf(true) }
@@ -134,6 +121,13 @@ fun Fight(onBack: () -> Unit, navController: NavController) {
             rememberAccelerometer(context) {
                 monsterDefeated = true
             }
+        1 ->
+            rememberWalking(
+                context = context,
+                stepsToTrigger = 10
+            ) {
+                monsterDefeated = true
+            }
         else ->
             rememberLight(context) { lux ->
                 luxValue = lux
@@ -155,9 +149,10 @@ fun Fight(onBack: () -> Unit, navController: NavController) {
             Text("M", fontSize = 150.sp)
             Spacer(modifier = Modifier.height(50.dp))
             when(sensorType) {
-                0 -> Text("Shake the monster!", fontSize = 22.sp)
+                0 -> Text("Shake to defeat the monster!", fontSize = 22.sp)
+                1 -> Text("Walk to defeat the monster!", fontSize = 22.sp)
                 else -> {
-                    Text("Blind the monster!", fontSize = 22.sp)
+                    Text("Blind to defeat the monster!", fontSize = 22.sp)
                     Text("Light Level: ${luxValue.toInt()} lux", fontSize = 20.sp)
                 }
             }

@@ -60,20 +60,6 @@ fun SingleAlarmScreen(
         state.error != null -> ErrorStateView(state.error)
         else -> {
             var isAnyChecked by remember { mutableStateOf(false) }
-
-            var ticks by remember { mutableIntStateOf(60 * 3) }
-            LaunchedEffect(Unit) {
-                while (true) {
-                    delay(1.seconds)
-                    if (isAnyChecked) {
-                        ticks--
-                        if (ticks == 0) {
-                            isAnyChecked = false
-                            ticks = 60 * 3
-                        }
-                    }
-                }
-            }
         }
     }*/
     Column( // Workout Header
