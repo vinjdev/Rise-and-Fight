@@ -1,15 +1,29 @@
 package com.example.riseandfight.data.repositories
 
 import com.example.riseandfight.data.database.AlarmDao
-import com.example.riseandfight.data.model.Alarm
-import kotlinx.coroutines.flow.distinctUntilChanged
+import com.example.riseandfight.data.mappers.toDomain
+import com.example.riseandfight.data.mappers.toEntity
+import com.example.riseandfight.domain.models.AlarmModel
+import com.example.riseandfight.domain.repositories.AlarmRepository
 import javax.inject.Inject
 
-class AlarmRepository @Inject constructor(
+// Implements domain repository interface
+
+class AlarmRepositoryImpl @Inject constructor(
     private val alarmDao: AlarmDao,
-) {
-    val alarmList = alarmDao.getAllAlarms().distinctUntilChanged()
-    suspend fun insert(alarm: Alarm) = alarmDao.insert(alarm)
-    suspend fun update(alarm: Alarm) = alarmDao.update(alarm)
-    suspend fun delete(alarm: Alarm) = alarmDao.delete(alarm)
+) : AlarmRepository {
+
+    override suspend fun getAllAlarms(): List<AlarmModel> {
+        return alarmDao.getAllAlarmsOnce().map { it.toDomain() }
+    }
+
+    override suspend fun insert(alarm: AlarmModel) {
+        alarmDao.insert(alarm.toEntity())
+    }
+    override suspend fun update(alarm: AlarmModel) {
+        alarmDao.update(alarm.toEntity())
+    }
+    override suspend fun delete(alarm: AlarmModel) {
+        alarmDao.delete(alarm.toEntity())
+    }
 }

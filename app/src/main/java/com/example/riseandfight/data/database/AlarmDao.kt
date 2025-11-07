@@ -1,23 +1,27 @@
 package com.example.riseandfight.data.database
 
 import androidx.room.*
-import com.example.riseandfight.data.model.Alarm
+import com.example.riseandfight.data.model.AlarmEntity
 import kotlinx.coroutines.flow.Flow
 
+// Dao defines the database operations
 @Dao
 interface AlarmDao {
     @Query("SELECT * FROM alarms")
-    fun getAllAlarms(): Flow<List<Alarm>>
+    fun getAllAlarms(): Flow<List<AlarmEntity>>
+
+    @Query("SELECT * FROM alarms")
+    suspend fun getAllAlarmsOnce(): List<AlarmEntity>
 
     @Query("SELECT * FROM alarms WHERE id = :id")
-    suspend fun getAlarmById(id: Int): Alarm?
+    suspend fun getAlarmById(id: Int): AlarmEntity?
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insert(alarm: Alarm)
+    suspend fun insert(alarmEntity: AlarmEntity)
 
     @Update
-    suspend fun update(alarm: Alarm)
+    suspend fun update(alarmEntity: AlarmEntity)
 
     @Delete
-    suspend fun delete(alarm: Alarm)
+    suspend fun delete(alarmEntity: AlarmEntity)
 }
