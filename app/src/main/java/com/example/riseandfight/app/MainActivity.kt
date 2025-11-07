@@ -8,7 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresPermission
 import androidx.navigation.compose.rememberNavController
 import com.example.riseandfight.core.core_ui.theme.RiseAndFightTheme
-import com.example.workoutapp.app.MainScreen
+import com.example.riseandfight.app.MainScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

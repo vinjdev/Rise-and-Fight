@@ -1,4 +1,4 @@
-package com.example.workoutapp.features.active_workout
+package com.example.riseandfight.features.active_workout
 
 //import com.example.riseandfight.core.core_ui.theme.AppCheckBox
 //import com.example.riseandfight.core.core_ui.theme.AppTextField
@@ -33,9 +33,7 @@ import com.example.riseandfight.presentation.Fight.rememberLight
 import com.example.riseandfight.presentation.Fight.rememberWalking
 import kotlin.random.Random
 
-/**viewmodel
- * Displays Workout page
- */
+
 @Composable
 fun FightScreen(
     modifier: Modifier = Modifier,

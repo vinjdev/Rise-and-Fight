@@ -1,4 +1,4 @@
-package com.example.workoutapp.features.home
+package com.example.riseandfight.features.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
