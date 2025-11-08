@@ -1,4 +1,4 @@
-package com.example.riseandfight.features.active_workout
+package com.example.riseandfight.presentation.fight
 
 //import com.example.riseandfight.core.core_ui.theme.AppCheckBox
 //import com.example.riseandfight.core.core_ui.theme.AppTextField
@@ -28,9 +28,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.riseandfight.core.core_navigation.Routes
-import com.example.riseandfight.presentation.Fight.rememberAccelerometer
-import com.example.riseandfight.presentation.Fight.rememberLight
-import com.example.riseandfight.presentation.Fight.rememberWalking
 import kotlin.random.Random
 
 

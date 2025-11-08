@@ -1,4 +1,4 @@
-package com.example.riseandfight.presentation.Fight
+package com.example.riseandfight.presentation.fight
 
 import android.content.Context
 import android.hardware.Sensor
@@ -6,7 +6,6 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.compose.runtime.*
-import kotlin.math.sqrt
 
 @Composable
 fun rememberLight(

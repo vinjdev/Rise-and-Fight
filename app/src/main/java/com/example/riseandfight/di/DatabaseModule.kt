@@ -24,4 +24,10 @@ object DatabaseModule {
         AlarmDatabase::class.java,
         "alarms_list_database"
     ).build()
+
+    @Singleton
+    @Provides
+    fun provideAlarmDao(database: AlarmDatabase): AlarmDao {
+        return database.getAlarmDao()
+    }
 }

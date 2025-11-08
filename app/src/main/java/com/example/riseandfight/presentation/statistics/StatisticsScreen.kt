@@ -1,4 +1,4 @@
-package com.example.riseandfight.features.home
+package com.example.riseandfight.presentation.statistics
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
