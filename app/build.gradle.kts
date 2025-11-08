@@ -3,16 +3,17 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     id("com.google.devtools.ksp")
+    id("com.google.dagger.hilt.android") version "2.52" apply false
 }
 
 android {
     namespace = "com.example.riseandfight"
-    compileSdk = 36
+    compileSdk = 34 // Stable version
 
     defaultConfig {
         applicationId = "com.example.riseandfight"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
@@ -29,11 +30,11 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions {
-        jvmTarget = "11"
+        jvmTarget = "17"
     }
     buildFeatures {
         compose = true
@@ -43,9 +44,6 @@ android {
 dependencies {
     val room_version = "2.8.3"
 
-    implementation("androidx.room:room-runtime:$room_version")
-
-    ksp("androidx.room:room-compiler:$room_version")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -55,18 +53,16 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
+
+    // Navigation
     implementation("androidx.navigation:navigation-compose:2.8.3")
 
-    // Ktor
-    implementation("io.ktor:ktor-client-core:2.3.12")
-    implementation("io.ktor:ktor-client-cio:2.3.12")
-    implementation("io.ktor:ktor-client-content-negotiation:2.3.12")
-    implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.12")
+    // Room with ksp
+    implementation("androidx.room:room-runtime:$room_version")
+    implementation("androidx.room:room-ktx:${room_version}")
+    ksp("androidx.room:room-compiler:$room_version")
 
-    // Kotlinx Serialization
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
-
-    // Lifecycle ViewModel (stable)
+    // Lifecycle ViewModel
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.6")
 
@@ -83,13 +79,8 @@ dependencies {
 
     // Hilt DI
     implementation("com.google.dagger:hilt-android:2.52")
-    //ksp("com.google.dagger:hilt-compiler:2.52")    // Hilt compiler, runs at compile time to request/inject dependencies
-
-    // Compose integration: Gives hiltViewModel
+    ksp("com.google.dagger:hilt-compiler:2.52")    // Hilt compiler, runs at compile time to request/inject dependencies
     implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
-
-    // Jetpack Compose Navigation
-    implementation("androidx.navigation:navigation-compose:2.8.3")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

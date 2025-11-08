@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.riseandfight.domain.models.AlarmModel
 import com.example.riseandfight.domain.usecases.GetAllAlarmsUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -16,6 +17,8 @@ data class AlarmUiState (
     val error: String? = null
 )
 
+// Annotating view model hilt, so dependency injection will insert
+@HiltViewModel
 class AlarmViewModel @Inject constructor(
     private val getAllAlarmsUseCase: GetAllAlarmsUseCase
 ) : ViewModel() {

@@ -8,19 +8,16 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object AlarmModule {
     @Provides
-    @Singleton
     fun provideAlarmRepository(
         dao: AlarmDao,
     ): AlarmRepository = AlarmRepositoryImpl(dao)
 
     @Provides
-    @Singleton
     fun provideAlarmUseCase(
         repo: AlarmRepository
     ) : GetAllAlarmsUseCase = GetAllAlarmsUseCase(repo)

@@ -79,7 +79,7 @@ fun AlarmsList (
                 AlarmItem(
                     alarm = alarm,
                     onClick = { onAlarmClick(alarm.id) },
-                    onToggle = { onToggle(alarm.id, alarm.enabled) }
+                    onToggle = { newstate -> onToggle(alarm.id, newstate) }
                 )
             }
         }

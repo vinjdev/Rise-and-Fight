@@ -34,7 +34,7 @@ fun MainScreen(modifier: Modifier = Modifier,
 ) {
 
     val navItemList = listOf(
-        NavItem("Alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
+        NavItem("alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
         NavItem("statistics", Routes.STATISTICS, Icons.Default.PlayArrow)
     )
     val backStackEntry by navController.currentBackStackEntryAsState()
