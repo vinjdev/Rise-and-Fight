@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-// Holds the state for the alarm list
+// Holds the state for the alarm screen
 data class AlarmUiState (
     val isLoading: Boolean = true,
     val alarms: List <AlarmModel> = emptyList(),
@@ -41,10 +41,10 @@ class AlarmViewModel @Inject constructor(
         }
     }
     // TODO: add an updatealarmusecase()
-    private fun toggleAlarm(id: Int, enable: Boolean) {
+    fun toggleAlarm(id: Int, enable: Boolean) {
         _uiState.value = _uiState.value.copy(
             alarms = _uiState.value.alarms.map {
-                if (it.id == id) it.copy(enable = enable) else it
+                if (it.id == id) it.copy(enabled = enable) else it
             }
         )
     }

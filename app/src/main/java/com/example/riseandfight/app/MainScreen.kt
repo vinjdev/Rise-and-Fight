@@ -23,7 +23,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.riseandfight.core.core_navigation.NavItem
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.core.core_ui.theme.AppNavBar
-import com.example.riseandfight.features.home.AlarmsScreen
+import com.example.riseandfight.presentation.alarms.AlarmsScreen
 import com.example.riseandfight.presentation.fight.FightScreen
 import com.example.riseandfight.presentation.singleAlarm.SingleAlarmScreen
 import com.example.riseandfight.presentation.statistics.StatisticsScreen

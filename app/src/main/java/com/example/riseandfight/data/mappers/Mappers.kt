@@ -9,12 +9,14 @@ fun AlarmEntity.toDomain() = AlarmModel (
     id = id,
     label = label,
     hour = hour,
-    minute = minute
+    minute = minute,
+    enabled = enabled
 )
 
 fun AlarmModel.toEntity() = AlarmEntity (
     id = id,
     label = label,
     hour = hour,
-    minute = minute
+    minute = minute,
+    enabled = enabled
 )
