@@ -23,5 +23,5 @@ object AlarmModule {
     @Singleton
     fun provideAlarmUseCase(
         repo: AlarmRepository
-    ) : GetAllAlarmsUseCase = 
+    ) : GetAllAlarmsUseCase = GetAllAlarmsUseCase(repo)
 }
