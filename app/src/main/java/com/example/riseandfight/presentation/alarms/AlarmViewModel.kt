@@ -44,7 +44,7 @@ class AlarmViewModel @Inject constructor(
         }
     }
     // TODO: add an updatealarmusecase()
-    fun toggleAlarm(id: Int, enable: Boolean) {
+    fun toggleAlarm(id: String, enable: Boolean) {
         _uiState.value = _uiState.value.copy(
             alarms = _uiState.value.alarms.map {
                 if (it.id == id) it.copy(enabled = enable) else it

@@ -8,7 +8,7 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "alarms")
 data class AlarmEntity(
     @PrimaryKey(autoGenerate = true)
-    val id: Int = 0,
+    val id: String = "",
     val label: String = "",
     val hour: String = "",
     val minute: String = "",
