@@ -23,7 +23,7 @@ object DatabaseModule {
         app,
         AlarmDatabase::class.java,
         "alarms_list_database"
-    ).fallbackToDestructiveMigration().build()
+    ).build()
 
     @Provides
     fun provideAlarmDao(db: AlarmDatabase): AlarmDao {
