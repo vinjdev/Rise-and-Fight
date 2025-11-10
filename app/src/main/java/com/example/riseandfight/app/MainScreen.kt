@@ -1,5 +1,5 @@
 // MainScreen.kt
-package com.example.workoutapp.app
+package com.example.riseandfight.app
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -23,16 +23,18 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.riseandfight.core.core_navigation.NavItem
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.core.core_ui.theme.AppNavBar
-import com.example.workoutapp.features.active_workout.FightScreen
-import com.example.workoutapp.features.active_workout.SingleAlarmScreen
-import com.example.workoutapp.features.home.AlarmsScreen
-import com.example.workoutapp.features.home.StatisticsScreen
+import com.example.riseandfight.presentation.alarms.AlarmsScreen
+import com.example.riseandfight.presentation.fight.FightScreen
+import com.example.riseandfight.presentation.singleAlarm.SingleAlarmScreen
+import com.example.riseandfight.presentation.statistics.StatisticsScreen
 
 @Composable
-fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController) {
+fun MainScreen(modifier: Modifier = Modifier,
+               navController: NavHostController
+) {
 
     val navItemList = listOf(
-        NavItem("Alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
+        NavItem("alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
         NavItem("statistics", Routes.STATISTICS, Icons.Default.PlayArrow)
     )
     val backStackEntry by navController.currentBackStackEntryAsState()

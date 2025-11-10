@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.example.riseandfight.data.database.AlarmDao
 import com.example.riseandfight.data.database.AlarmDatabase
-import com.example.riseandfight.data.repositories.AlarmRepository
+import com.example.riseandfight.data.repositories.AlarmRepositoryImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,15 +25,8 @@ object DatabaseModule {
         "alarms_list_database"
     ).build()
 
-    @Singleton
     @Provides
-    fun provideAlarmDao(alarmDatabase: AlarmDatabase): AlarmDao {
-            return alarmDatabase.getAlarmDao()
-    }
-
-    @Singleton
-    @Provides
-    fun provideAlarmRepository(alarmDao: AlarmDao): AlarmRepository {
-        return AlarmRepository(alarmDao)
+    fun provideAlarmDao(db: AlarmDatabase): AlarmDao {
+        return db.getAlarmDao()
     }
 }

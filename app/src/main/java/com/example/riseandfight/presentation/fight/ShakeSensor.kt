@@ -1,4 +1,4 @@
-package com.example.riseandfight.presentation.Fight
+package com.example.riseandfight.presentation.fight
 
 import android.content.Context
 import android.hardware.Sensor

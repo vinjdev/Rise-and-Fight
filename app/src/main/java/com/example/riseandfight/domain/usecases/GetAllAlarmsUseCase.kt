@@ -6,8 +6,7 @@ import javax.inject.Inject
 
 class GetAllAlarmsUseCase @Inject constructor(
     private val repository: AlarmRepository
-)
-{
+) {
     suspend operator fun invoke(): List<AlarmModel>
     {
         return repository.getAllAlarms()

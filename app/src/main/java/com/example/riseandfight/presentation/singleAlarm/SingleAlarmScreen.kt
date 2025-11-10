@@ -1,4 +1,4 @@
-package com.example.workoutapp.features.active_workout
+package com.example.riseandfight.presentation.singleAlarm
 
 //import com.example.riseandfight.core.core_ui.theme.AppCheckBox
 //import com.example.riseandfight.core.core_ui.theme.AppTextField
