@@ -30,6 +30,7 @@ fun AlarmsScreen(
             onToggle = viewModel::toggleAlarm,
             onAlarmClick = { alarm ->
                 navController.navigate("${Routes.SINGLEALARM}/${alarm.id}") } // for old alarms
+            onDelete = viewModel::deleteAlarm,
         )
     }
 }

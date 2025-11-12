@@ -7,6 +7,7 @@ import com.example.riseandfight.domain.usecases.GetAllAlarmsUseCase
 import com.example.riseandfight.domain.usecases.GetOneAlarmUseCase
 import com.example.riseandfight.domain.usecases.InsertAlarmUseCase
 import com.example.riseandfight.domain.usecases.UpdateAlarmUseCase
+import com.example.riseandfight.domain.usecases.DeleteAlarmUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

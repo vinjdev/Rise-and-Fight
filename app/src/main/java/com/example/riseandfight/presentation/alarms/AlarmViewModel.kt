@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.riseandfight.domain.models.AlarmModel
 import com.example.riseandfight.domain.usecases.GetAllAlarmsUseCase
 import com.example.riseandfight.domain.usecases.UpdateAlarmUseCase
+import com.example.riseandfight.domain.usecases.DeleteAlarmUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,7 +23,8 @@ data class AlarmUiState (
 @HiltViewModel
 class AlarmViewModel @Inject constructor(
     private val getAllAlarmsUseCase: GetAllAlarmsUseCase,
-    private val updateAlarmUseCase: UpdateAlarmUseCase
+    private val updateAlarmUseCase: UpdateAlarmUseCase,
+    private val deleteAlarmUseCase: DeleteAlarmUseCase
 ) : ViewModel() {
     // State handling
     private val _uiState = MutableStateFlow(AlarmUiState())
@@ -52,6 +54,22 @@ class AlarmViewModel @Inject constructor(
             try {
                 updateAlarmUseCase.invoke(alarm)
                 _uiState.value.copy(isLoading = false)
+            } catch (e: Exception) {
+                _uiState.value.copy(isLoading = false, error = e.message)
+            }
+        }
+    }
+    fun deleteAlarm(alarm: AlarmModel) {
+        viewModelScope.launch {
+            _uiState.value.copy(isLoading = true)
+            try {
+                deleteAlarmUseCase.invoke(alarm)
+                val updatedList = _uiState.value.alarms.filter { it.id != alarm.id }
+                _uiState.value = _uiState.value.copy(
+                    alarms = updatedList,
+                    isLoading = false
+                )
+
             } catch (e: Exception) {
                 _uiState.value.copy(isLoading = false, error = e.message)
             }

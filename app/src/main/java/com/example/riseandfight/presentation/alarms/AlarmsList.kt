@@ -30,7 +30,8 @@ fun AlarmsList (
     alarms: List<AlarmModel>,
     onAdd: () -> Unit,
     onToggle: (AlarmModel) -> Unit,
-    onAlarmClick: (AlarmModel) -> Unit
+    onAlarmClick: (AlarmModel) -> Unit,
+    onDelete: (AlarmModel) -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
     Column(
@@ -88,6 +89,16 @@ fun AlarmsList (
                             minute = alarm.minute,
                             enabled = newState
                         ))
+                    },
+                    onDelete = {
+                        onDelete(AlarmModel(
+                            id = alarm.id,
+                            label = alarm.label,
+                            hour = alarm.hour,
+                            minute = alarm.minute,
+                            enabled = false
+                            )
+                        )
                     }
                 )
             }
