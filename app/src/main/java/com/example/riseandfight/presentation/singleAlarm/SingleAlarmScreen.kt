@@ -36,7 +36,7 @@ fun SingleAlarmScreen(
             navController = navController,
             alarm = state.alarm, // null or new
             onSave = { alarm ->
-                viewModel.insertAlarm(alarm)
+                viewModel.saveAlarm(alarm)
                 navController.popBackStack()
             }
         )

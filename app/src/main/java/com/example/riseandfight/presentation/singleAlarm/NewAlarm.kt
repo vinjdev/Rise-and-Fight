@@ -42,10 +42,10 @@ fun NewAlarm(
     alarm: AlarmModel?,
     onSave: (AlarmModel) -> Unit
 ) {
-    var hour by remember(alarm?.hour) { mutableIntStateOf(7) }
-    var minute by remember(alarm?.minute) { mutableIntStateOf(0) }
-    var enabled by remember(alarm?.enabled) { mutableStateOf(true) }
-    var label by remember(alarm?.label) { mutableStateOf("") }
+    var hour by remember(alarm?.hour) { mutableIntStateOf(alarm?.hour ?: 7) }
+    var minute by remember(alarm?.minute) { mutableIntStateOf(alarm?.minute ?: 0) }
+    var enabled by remember(alarm?.enabled) { mutableStateOf(alarm?.enabled ?: true) }
+    var label by remember(alarm?.label) { mutableStateOf(alarm?.label ?: "") }
 
     Column( // Workout Header
         modifier = Modifier
