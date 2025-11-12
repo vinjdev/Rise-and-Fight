@@ -34,7 +34,6 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavController
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.domain.models.AlarmModel
-import java.util.UUID
 
 @Composable
 fun NewAlarm(
@@ -43,6 +42,7 @@ fun NewAlarm(
 ) {
     var hour by remember { mutableStateOf(7) }
     var minute by remember { mutableStateOf(0) }
+    var enabled by remember { mutableStateOf(true) }
     var label by remember { mutableStateOf("") }
 
     Column( // Workout Header
@@ -75,13 +75,12 @@ fun NewAlarm(
             IconButton (
                 onClick = {
                     val alarm = AlarmModel(
-                        id = UUID.randomUUID().toString(),
-                        hour = hour.toString(),
-                        minute = minute.toString(),
-                        label = "",
+                        hour = hour,
+                        minute = minute,
+                        label = label,
+                        enabled = enabled,
                     )
-                    onSave(alarm)
-                    //TODO post alarm
+                    onSave(alarm) // See SingleAlarmScreen
                 }
             ) {
                 Icon(

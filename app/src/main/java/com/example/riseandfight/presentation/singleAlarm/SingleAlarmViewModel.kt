@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 data class SingleAlarmUiState (
-    val isLoading: Boolean = true,
+    val isLoading: Boolean = false,
     val error: String? = null
 )
 
@@ -26,7 +26,7 @@ class SingleAlarmViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 insertAlarmUseCase.invoke(alarm)
-                _uiState.value = _uiState.value.copy(isLoading = true)
+                _uiState.value = _uiState.value.copy(isLoading = false)
             } catch (e: Exception) {
                 _uiState.value.copy(isLoading = false, error = e.message)
             }

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.riseandfight.domain.models.AlarmModel
 import com.example.riseandfight.domain.usecases.GetAllAlarmsUseCase
+import com.example.riseandfight.domain.usecases.UpdateAlarmUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,7 +21,8 @@ data class AlarmUiState (
 // Annotating view model hilt, so dependency injection will insert
 @HiltViewModel
 class AlarmViewModel @Inject constructor(
-    private val getAllAlarmsUseCase: GetAllAlarmsUseCase
+    private val getAllAlarmsUseCase: GetAllAlarmsUseCase,
+    private val updateAlarmUseCase: UpdateAlarmUseCase
 ) : ViewModel() {
     // State handling
     private val _uiState = MutableStateFlow(AlarmUiState())
@@ -36,7 +38,7 @@ class AlarmViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true)
             try {
-                val alarms = getAllAlarmsUseCase()
+                val alarms = getAllAlarmsUseCase.invoke()
                 _uiState.value = AlarmUiState(isLoading = false, alarms = alarms)
             } catch (e: Exception) {
                 _uiState.value.copy(isLoading = false, error = e.message)
@@ -44,11 +46,15 @@ class AlarmViewModel @Inject constructor(
         }
     }
     // TODO: add an updatealarmusecase()
-    fun toggleAlarm(id: String, enable: Boolean) {
-        _uiState.value = _uiState.value.copy(
-            alarms = _uiState.value.alarms.map {
-                if (it.id == id) it.copy(enabled = enable) else it
+    fun toggleAlarm(alarm: AlarmModel) {
+        viewModelScope.launch {
+            _uiState.value.copy(isLoading = true)
+            try {
+                updateAlarmUseCase.invoke(alarm)
+                _uiState.value.copy(isLoading = false)
+            } catch (e: Exception) {
+                _uiState.value.copy(isLoading = false, error = e.message)
             }
-        )
+        }
     }
 }

@@ -5,6 +5,7 @@ import com.example.riseandfight.data.repositories.AlarmRepositoryImpl
 import com.example.riseandfight.domain.repositories.AlarmRepository
 import com.example.riseandfight.domain.usecases.GetAllAlarmsUseCase
 import com.example.riseandfight.domain.usecases.InsertAlarmUseCase
+import com.example.riseandfight.domain.usecases.UpdateAlarmUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -24,11 +25,17 @@ object AlarmModule {
     @Singleton
     fun provideAlarmGetAllAlarmUseCase(
         repo: AlarmRepository
-    ) : GetAllAlarmsUseCase = GetAllAlarmsUseCase(repo)
+    ): GetAllAlarmsUseCase = GetAllAlarmsUseCase(repo)
 
     @Provides
     @Singleton
     fun provideAlarmInsertUseCase(
         repo: AlarmRepository
-    ) : InsertAlarmUseCase = InsertAlarmUseCase(repo)
+    ): InsertAlarmUseCase = InsertAlarmUseCase(repo)
+
+    @Provides
+    @Singleton
+    fun provideAlarmUpdateUseCase(
+        repo: AlarmRepository
+    ): UpdateAlarmUseCase = UpdateAlarmUseCase(repo)
 }
