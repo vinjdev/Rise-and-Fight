@@ -29,7 +29,7 @@ import com.example.riseandfight.domain.models.AlarmModel
 fun AlarmsList (
     alarms: List<AlarmModel>,
     onAdd: () -> Unit,
-    onToggle: (Int, Boolean) -> Unit,
+    onToggle: (AlarmModel) -> Unit,
     onAlarmClick: (Int) -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
@@ -79,7 +79,16 @@ fun AlarmsList (
                 AlarmItem(
                     alarm = alarm,
                     onClick = { onAlarmClick(alarm.id) },
-                    onToggle = { newstate -> onToggle(alarm.id, newstate) }
+                    // New state is an boolean from the alarm item composable
+                    onToggle = { newState ->
+                        onToggle(AlarmModel(
+                            id = alarm.id,
+                            label = alarm.label,
+                            hour = alarm.hour,
+                            minute = alarm.minute,
+                            enabled = newState
+                        ))
+                    }
                 )
             }
         }

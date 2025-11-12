@@ -27,6 +27,8 @@ fun AlarmItem(
 ) {
     val cs = MaterialTheme.colorScheme
     var isChecked by remember { mutableStateOf(alarm.enabled) }
+    val time = "%02d:%02d".format(alarm.hour,alarm.minute)
+
     Box(
         modifier = Modifier
             .padding(vertical = 10.dp)
@@ -44,7 +46,7 @@ fun AlarmItem(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = alarm.hour,
+                        text = time,
                         fontSize = 40.sp,
                         color = cs.onBackground
                     )

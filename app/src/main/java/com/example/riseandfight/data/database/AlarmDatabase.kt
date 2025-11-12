@@ -6,7 +6,7 @@ import com.example.riseandfight.data.model.AlarmEntity
 
 @Database(
     entities = [AlarmEntity::class],
-    version = 2, exportSchema = false
+    version = 1, exportSchema = false
 )
 abstract class AlarmDatabase : RoomDatabase() {
     abstract fun getAlarmDao(): AlarmDao

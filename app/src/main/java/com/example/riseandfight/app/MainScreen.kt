@@ -80,7 +80,7 @@ fun MainScreen(modifier: Modifier = Modifier,
             modifier = modifier.padding(innerPadding)
         ) {
             composable(Routes.ALARMS)       { AlarmsScreen(Modifier, navController) }
-            composable(Routes.SINGLEALARM)  { SingleAlarmScreen(Modifier, navController) }
+            composable(Routes.SINGLEALARM)  { SingleAlarmScreen(Modifier,navController) }
             composable(Routes.STATISTICS)   { StatisticsScreen(Modifier, navController) }
             composable(Routes.FIGHT)        { FightScreen(Modifier, navController) }
         }
