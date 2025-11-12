@@ -39,12 +39,13 @@ import com.example.riseandfight.domain.models.AlarmModel
 @Composable
 fun NewAlarm(
     navController: NavController,
+    alarm: AlarmModel?,
     onSave: (AlarmModel) -> Unit
 ) {
-    var hour by remember { mutableIntStateOf(7) }
-    var minute by remember { mutableIntStateOf(0) }
-    var enabled by remember { mutableStateOf(true) }
-    var label by remember { mutableStateOf("") }
+    var hour by remember(alarm?.hour) { mutableIntStateOf(7) }
+    var minute by remember(alarm?.minute) { mutableIntStateOf(0) }
+    var enabled by remember(alarm?.enabled) { mutableStateOf(true) }
+    var label by remember(alarm?.label) { mutableStateOf("") }
 
     Column( // Workout Header
         modifier = Modifier
@@ -75,13 +76,22 @@ fun NewAlarm(
             )
             IconButton (
                 onClick = {
-                    val alarm = AlarmModel(
-                        hour = hour,
-                        minute = minute,
-                        label = label,
-                        enabled = enabled,
-                    )
-                    onSave(alarm) // See SingleAlarmScreen
+                    val newAlarm = if (alarm != null) {
+                        alarm.copy(
+                            hour = hour,
+                            minute = minute,
+                            label = label,
+                            enabled = enabled
+                        )
+                    } else {
+                        AlarmModel(
+                            hour = hour,
+                            minute = minute,
+                            label = label,
+                            enabled = enabled,
+                        )
+                    }
+                    onSave(newAlarm) // See SingleAlarmScreen
                 }
             ) {
                 Icon(

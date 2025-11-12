@@ -17,9 +17,11 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.navArgument
 import com.example.riseandfight.core.core_navigation.NavItem
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.core.core_ui.theme.AppNavBar
@@ -80,7 +82,14 @@ fun MainScreen(modifier: Modifier = Modifier,
             modifier = modifier.padding(innerPadding)
         ) {
             composable(Routes.ALARMS)       { AlarmsScreen(Modifier, navController) }
-            composable(Routes.SINGLEALARM)  { SingleAlarmScreen(Modifier,navController) }
+            composable(
+                route = "${Routes.SINGLEALARM}/{alarmId}",
+                arguments = listOf(navArgument("alarmId") { type = NavType.IntType })
+            ) { backStackEntry ->
+                // checks to see if the alarm is to be edit, or create a new one
+                val alarmId = backStackEntry.arguments?.getInt("alarmId") ?: -1
+                SingleAlarmScreen(Modifier, navController,alarmId)
+            }
             composable(Routes.STATISTICS)   { StatisticsScreen(Modifier, navController) }
             composable(Routes.FIGHT)        { FightScreen(Modifier, navController) }
         }

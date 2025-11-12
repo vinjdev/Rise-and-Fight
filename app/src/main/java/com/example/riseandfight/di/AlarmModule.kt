@@ -4,6 +4,7 @@ import com.example.riseandfight.data.database.AlarmDao
 import com.example.riseandfight.data.repositories.AlarmRepositoryImpl
 import com.example.riseandfight.domain.repositories.AlarmRepository
 import com.example.riseandfight.domain.usecases.GetAllAlarmsUseCase
+import com.example.riseandfight.domain.usecases.GetOneAlarmUseCase
 import com.example.riseandfight.domain.usecases.InsertAlarmUseCase
 import com.example.riseandfight.domain.usecases.UpdateAlarmUseCase
 import dagger.Module
@@ -38,4 +39,10 @@ object AlarmModule {
     fun provideAlarmUpdateUseCase(
         repo: AlarmRepository
     ): UpdateAlarmUseCase = UpdateAlarmUseCase(repo)
+
+    @Provides
+    @Singleton
+    fun proivdeAlarmGetOneUseCase(
+        repo: AlarmRepository
+    ): GetOneAlarmUseCase = GetOneAlarmUseCase(repo)
 }

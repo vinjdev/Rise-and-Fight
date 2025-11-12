@@ -3,6 +3,7 @@ package com.example.riseandfight.presentation.singleAlarm
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.riseandfight.domain.models.AlarmModel
+import com.example.riseandfight.domain.usecases.GetOneAlarmUseCase
 import com.example.riseandfight.domain.usecases.InsertAlarmUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,12 +13,14 @@ import javax.inject.Inject
 
 data class SingleAlarmUiState (
     val isLoading: Boolean = false,
+    val alarm: AlarmModel? = null,
     val error: String? = null
 )
 
 @HiltViewModel
 class SingleAlarmViewModel @Inject constructor(
-    private val insertAlarmUseCase: InsertAlarmUseCase
+    private val insertAlarmUseCase: InsertAlarmUseCase,
+    private val getOneAlarmUseCase: GetOneAlarmUseCase
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(SingleAlarmUiState())
     val uiState: StateFlow<SingleAlarmUiState> = _uiState
@@ -28,7 +31,29 @@ class SingleAlarmViewModel @Inject constructor(
                 insertAlarmUseCase.invoke(alarm)
                 _uiState.value = _uiState.value.copy(isLoading = false)
             } catch (e: Exception) {
-                _uiState.value.copy(isLoading = false, error = e.message)
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    error = e.message
+                )
+            }
+        }
+    }
+    fun loadAlarm(id: Int) {
+        if (id == -1) return
+
+        viewModelScope.launch {
+            _uiState.value.copy(isLoading = true)
+            try {
+                val alarm = getOneAlarmUseCase(id)
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    alarm = alarm
+                )
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    error = e.message
+                )
             }
         }
     }

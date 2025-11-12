@@ -7,4 +7,5 @@ interface AlarmRepository {
     suspend fun update(alarm: AlarmModel)
     suspend fun delete(alarm: AlarmModel)
     suspend fun getAllAlarms(): List<AlarmModel>
+    suspend fun getOneAlarm(id: Int): AlarmModel
 }

@@ -17,6 +17,11 @@ class AlarmRepositoryImpl @Inject constructor(
         return alarmDao.getAllAlarmsOnce().map { it.toDomain() }
     }
 
+    override suspend fun getOneAlarm(id: Int): AlarmModel {
+        val alarm = alarmDao.getAlarmById(id)
+        return alarm.toDomain()
+    }
+
     override suspend fun insert(alarm: AlarmModel) {
         alarmDao.insert(alarm.toEntity())
     }

@@ -30,7 +30,7 @@ fun AlarmsList (
     alarms: List<AlarmModel>,
     onAdd: () -> Unit,
     onToggle: (AlarmModel) -> Unit,
-    onAlarmClick: (Int) -> Unit
+    onAlarmClick: (AlarmModel) -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
     Column(
@@ -78,7 +78,7 @@ fun AlarmsList (
             alarms.forEach { alarm ->
                 AlarmItem(
                     alarm = alarm,
-                    onClick = { onAlarmClick(alarm.id) },
+                    onClick = { onAlarmClick(alarm) },
                     // New state is an boolean from the alarm item composable
                     onToggle = { newState ->
                         onToggle(AlarmModel(
