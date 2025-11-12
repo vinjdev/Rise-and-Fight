@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.core.core_ui.composable.ErrorStateView
 import com.example.riseandfight.core.core_ui.composable.LoadingStateView
 
@@ -26,7 +27,8 @@ fun SingleAlarmScreen(
 
     // Checks if single alarm is new or is to be edited
     LaunchedEffect(alarmId) {
-        viewModel.loadAlarm(alarmId)
+        if (alarmId != -1)
+            viewModel.loadAlarm(alarmId)
     }
 
     when {
@@ -37,7 +39,7 @@ fun SingleAlarmScreen(
             alarm = state.alarm, // null or new
             onSave = { alarm ->
                 viewModel.saveAlarm(alarm)
-                navController.popBackStack()
+                navController.navigate(Routes.ALARMS)
             }
         )
     }

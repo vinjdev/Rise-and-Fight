@@ -17,33 +17,10 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object AlarmModule {
+    // Will be injected in the application class, usecases will also be injected
     @Provides
     @Singleton
     fun provideAlarmRepository(
         dao: AlarmDao,
     ): AlarmRepository = AlarmRepositoryImpl(dao)
-
-    @Provides
-    @Singleton
-    fun provideAlarmGetAllAlarmUseCase(
-        repo: AlarmRepository
-    ): GetAllAlarmsUseCase = GetAllAlarmsUseCase(repo)
-
-    @Provides
-    @Singleton
-    fun provideAlarmInsertUseCase(
-        repo: AlarmRepository
-    ): InsertAlarmUseCase = InsertAlarmUseCase(repo)
-
-    @Provides
-    @Singleton
-    fun provideAlarmUpdateUseCase(
-        repo: AlarmRepository
-    ): UpdateAlarmUseCase = UpdateAlarmUseCase(repo)
-
-    @Provides
-    @Singleton
-    fun proivdeAlarmGetOneUseCase(
-        repo: AlarmRepository
-    ): GetOneAlarmUseCase = GetOneAlarmUseCase(repo)
 }

@@ -29,6 +29,7 @@ class SingleAlarmViewModel @Inject constructor(
 
     fun saveAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true)
             try {
                 if (alarm.id == null) {
                     insertAlarmUseCase.invoke(alarm)
@@ -45,7 +46,7 @@ class SingleAlarmViewModel @Inject constructor(
         }
     }
     fun loadAlarm(id: Int) {
-        if (id == -1) return
+        if (id == -1) return // when in new alarm mode
 
         viewModelScope.launch {
             _uiState.value.copy(isLoading = true)

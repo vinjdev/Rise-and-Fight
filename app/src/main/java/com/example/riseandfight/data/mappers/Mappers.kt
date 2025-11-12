@@ -14,7 +14,7 @@ fun AlarmEntity.toDomain() = AlarmModel (
 )
 
 fun AlarmModel.toEntity() = AlarmEntity (
-    id = id ?: throw IllegalStateException("Cannot update alarm without ID"),
+    id = id,
     label = label,
     hour = hour,
     minute = minute,

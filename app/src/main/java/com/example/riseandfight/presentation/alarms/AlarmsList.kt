@@ -72,7 +72,7 @@ fun AlarmsList (
         Column(
             modifier = Modifier
                 .widthIn(max = 500.dp)
-                .padding(horizontal = 50.dp)
+                .padding(horizontal = 40.dp)
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.Center
         ) {

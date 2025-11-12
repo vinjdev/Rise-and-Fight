@@ -15,7 +15,7 @@ import javax.inject.Inject
 // Holds the state for the alarm screen
 data class AlarmUiState (
     val isLoading: Boolean = true,
-    val alarms: List <AlarmModel> = emptyList(),
+    val alarms: List<AlarmModel> = emptyList(),
     val error: String? = null
 )
 
@@ -32,36 +32,33 @@ class AlarmViewModel @Inject constructor(
 
     // constructor on first time page view
     init {
-        loadAlarms()
-    }
-
-    // Retriving alarms from use cases
-    private fun loadAlarms() {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true)
-            try {
-                val alarms = getAllAlarmsUseCase.invoke()
-                _uiState.value = AlarmUiState(isLoading = false, alarms = alarms)
-            } catch (e: Exception) {
-                _uiState.value.copy(isLoading = false, error = e.message)
+            getAllAlarmsUseCase.invoke().collect { alarms ->
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    alarms = alarms
+                )
             }
         }
     }
-    // TODO: add an updatealarmusecase()
+
     fun toggleAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
-            _uiState.value.copy(isLoading = true)
+            _uiState.value = _uiState.value.copy(isLoading = true)
             try {
                 updateAlarmUseCase.invoke(alarm)
-                _uiState.value.copy(isLoading = false)
+                _uiState.value = _uiState.value.copy(isLoading = false)
             } catch (e: Exception) {
-                _uiState.value.copy(isLoading = false, error = e.message)
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    error = e.message
+                )
             }
         }
     }
     fun deleteAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
-            _uiState.value.copy(isLoading = true)
+            _uiState.value = _uiState.value.copy(isLoading = true)
             try {
                 deleteAlarmUseCase.invoke(alarm)
                 val updatedList = _uiState.value.alarms.filter { it.id != alarm.id }
@@ -69,9 +66,11 @@ class AlarmViewModel @Inject constructor(
                     alarms = updatedList,
                     isLoading = false
                 )
-
             } catch (e: Exception) {
-                _uiState.value.copy(isLoading = false, error = e.message)
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    error = e.message
+                )
             }
         }
     }
