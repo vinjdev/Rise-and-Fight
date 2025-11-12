@@ -9,9 +9,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,11 +32,14 @@ import com.example.riseandfight.domain.models.AlarmModel
 fun AlarmItem(
     alarm: AlarmModel,
     onClick: () -> Unit,
-    onToggle: (Boolean) -> Unit
+    onToggle: (Boolean) -> Unit,
+    onDelete: () -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
     var isChecked by remember { mutableStateOf(alarm.enabled) }
     val time = "%02d:%02d".format(alarm.hour,alarm.minute)
+    var del by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
 
     Box(
         modifier = Modifier
@@ -50,16 +62,78 @@ fun AlarmItem(
                         fontSize = 40.sp,
                         color = cs.onBackground
                     )
-                    Switch(
-                        checked = isChecked,
-                        onCheckedChange = {
-                            isChecked = it
-                            onToggle(it)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Switch(
+                            checked = isChecked,
+                            onCheckedChange = {
+                                isChecked = it
+                                onToggle(it)
+                            }
+                        )
+
+                        IconButton(onClick = { del = !del }) {
+                            Icon(
+                                imageVector = Icons.Default.MoreVert,
+                                contentDescription = "Extra"
+                            )
                         }
-                    )
+                    }
                 }
                 // TODO: Add possible days
                 //Text()
+                DropdownMenu(
+                    expanded = del,
+                    onDismissRequest = {
+                        del = false
+                    },
+                    //containerColor = cs.tertiary
+                ) {
+                    // Search TextField inside the dropdown
+
+                    DropdownMenuItem(
+                        text = { Text(text = "Delete template") },
+                        onClick = {
+                            showDeleteDialog = true
+                            del = false
+                        }
+                    )
+                }
+
+                if (showDeleteDialog) {
+                    AlertDialog(
+                        onDismissRequest = { showDeleteDialog = false },
+                        title = { Text("Delete clock?") },
+                        text = { Text("Are you sure you want to delete clock?") },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    showDeleteDialog = false
+                                    onDelete()
+                                },
+                                colors = ButtonDefaults.textButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.onBackground
+                                )
+                            ) {
+                                Text("Delete")
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(
+                                onClick = {
+                                    showDeleteDialog = false
+                                },
+                                colors = ButtonDefaults.textButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.onBackground
+                                )
+                            ) {
+                                Text("Cancel")
+                            }
+                        }
+                    )
+                }
             }
         }
     }
