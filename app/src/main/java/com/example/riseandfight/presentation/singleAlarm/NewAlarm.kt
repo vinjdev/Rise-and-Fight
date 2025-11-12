@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,8 +41,8 @@ fun NewAlarm(
     navController: NavController,
     onSave: (AlarmModel) -> Unit
 ) {
-    var hour by remember { mutableStateOf(7) }
-    var minute by remember { mutableStateOf(0) }
+    var hour by remember { mutableIntStateOf(7) }
+    var minute by remember { mutableIntStateOf(0) }
     var enabled by remember { mutableStateOf(true) }
     var label by remember { mutableStateOf("") }
 
@@ -89,10 +90,14 @@ fun NewAlarm(
                 )
             }
         }
-        TimePickerSimple { hour, minute ->
-            // handle updated time here
-            println("Selected time: $hour:$minute")
-        }
+        TimePickerSimple(
+            hour,
+            minute,
+            onTimeChanged = {h,m ->
+                hour = h
+                minute = m
+            }
+        )
 
         var expanded by remember { mutableStateOf(false) }
 
