@@ -28,6 +28,7 @@ fun AlarmsScreen(
             alarms = state.alarms,
             onAdd = { navController.navigate(Routes.SINGLEALARM) },
             onToggle = viewModel::toggleAlarm,
+            onDelete = viewModel::deleteAlarm,
             onAlarmClick = { navController.navigate(Routes.SINGLEALARM) }
         )
     }
