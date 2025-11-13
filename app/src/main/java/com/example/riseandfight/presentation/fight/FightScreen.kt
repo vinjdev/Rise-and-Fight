@@ -1,9 +1,5 @@
 package com.example.riseandfight.presentation.fight
 
-//import com.example.riseandfight.core.core_ui.theme.AppCheckBox
-//import com.example.riseandfight.core.core_ui.theme.AppTextField
-//import com.example.riseandfight.domain.models.Session
-//import com.example.riseandfight.domain.models.SessionExercise
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -17,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,38 +23,54 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.riseandfight.core.core_navigation.Routes
+import com.example.riseandfight.domain.models.StatModel
+import java.time.LocalTime
+import java.time.ZoneId
 import kotlin.random.Random
+import com.example.riseandfight.core.core_ui.composable.ErrorStateView
+import com.example.riseandfight.core.core_ui.composable.LoadingStateView
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Calendar
+import java.util.Date
 
 
 @Composable
 fun FightScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
-    //viewModel: ActWorkViewModel = hiltViewModel()
+    viewModel: StatViewModel = hiltViewModel()
 ) {
-    //val state by viewModel.uiState.collectAsState()
+    val state by viewModel.uiState.collectAsState()
     val cs = MaterialTheme.colorScheme
+    val startAlarm = Calendar.getInstance().getTime();
 
-
-    /*when {
+    when {
         state.isLoading -> LoadingStateView()
         state.error != null -> ErrorStateView(state.error)
         else -> {
+            var isAlarmScreen by remember { mutableStateOf(true) }
 
-        }
-    }*/
-    var isAlarmScreen by remember { mutableStateOf(true) }
-
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
-    ) {
-        if (isAlarmScreen) {
-            Alarm(onFight = { isAlarmScreen = false }, navController)
-        } else {
-            Fight(onBack = { isAlarmScreen = true }, navController)
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
+            ) {
+                if (isAlarmScreen) {
+                    Alarm(onFight = { isAlarmScreen = false }, navController)
+                } else {
+                    Fight(
+                        onSave = { stat ->
+                            viewModel.insertStat(stat)
+                        },
+                        onBack = { isAlarmScreen = true },
+                        navController,
+                        startAlarm
+                    )
+                }
+            }
         }
     }
 }
@@ -105,10 +118,15 @@ fun Alarm(onFight: () -> Unit, navController: NavController) {
 }
 
 @Composable
-fun Fight(onBack: () -> Unit, navController: NavController) {
+fun Fight(onSave: (StatModel) -> Unit,
+          onBack: () -> Unit,
+          navController: NavController,
+          startAlarm: Date
+) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var luxValue by remember { mutableStateOf(0f) }
     var monsterDefeated by remember { mutableStateOf(false) }
+    val startTask = Calendar.getInstance().getTime();
 
     val sensorType = remember { Random.nextInt(0, 2) }
     when(sensorType) {
@@ -153,9 +171,20 @@ fun Fight(onBack: () -> Unit, navController: NavController) {
             }
         } else {
             Text("You defeated the monster!", fontSize = 24.sp)
+            val now = Calendar.getInstance().time
+            val stat = StatModel(
+                date = LocalDateTime.now()
+                    .format(
+                        DateTimeFormatter.ofPattern("dd.MM.yy")
+                    ),
+                taskTime = (now.time - startTask.time).toInt() / 1000,
+                alarmTime = (now.time - startAlarm.time).toInt() / 1000
+            )
+            onSave(stat)
         }
 
         Spacer(modifier = Modifier.height(32.dp))
-        ClickableText(text = AnnotatedString("← Back"), onClick = { onBack() })
+        ClickableText(text = AnnotatedString("← Back"),
+        onClick = { onBack() })
     }
 }
