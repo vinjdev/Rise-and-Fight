@@ -1,6 +1,5 @@
 package com.example.riseandfight.presentation.singleAlarm
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -8,7 +7,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.core.core_ui.composable.ErrorStateView
 import com.example.riseandfight.core.core_ui.composable.LoadingStateView
 
@@ -23,8 +21,6 @@ fun SingleAlarmScreen(
     viewModel: SingleAlarmViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
-    val cs = MaterialTheme.colorScheme
-
     // Checks if single alarm is new or is to be edited
     LaunchedEffect(alarmId) {
         if (alarmId != -1)
@@ -39,7 +35,7 @@ fun SingleAlarmScreen(
             alarm = state.alarm, // null or new
             onSave = { alarm ->
                 viewModel.saveAlarm(alarm)
-                navController.navigate(Routes.ALARMS)
+                navController.popBackStack()
             }
         )
     }

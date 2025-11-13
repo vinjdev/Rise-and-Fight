@@ -96,9 +96,8 @@ fun AlarmsList (
                             label = alarm.label,
                             hour = alarm.hour,
                             minute = alarm.minute,
-                            enabled = false
-                            )
-                        )
+                            enabled = alarm.enabled
+                        ))
                     }
                 )
             }

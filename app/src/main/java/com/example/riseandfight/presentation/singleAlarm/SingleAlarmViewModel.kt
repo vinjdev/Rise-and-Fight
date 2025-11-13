@@ -1,5 +1,6 @@
 package com.example.riseandfight.presentation.singleAlarm
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.riseandfight.domain.models.AlarmModel
@@ -30,8 +31,12 @@ class SingleAlarmViewModel @Inject constructor(
     fun saveAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true)
+            Log.d("androidDebug", "alarm id ${alarm.id}")
+            Log.d("androidDebug", "alarm id ${alarm.hour}")
+            Log.d("androidDebug", "alarm id ${alarm.minute}")
+            Log.d("androidDebug", "alarm id ${alarm.enabled}")
             try {
-                if (alarm.id == null) {
+                if (alarm.id == 0) { // a new alarm is created
                     insertAlarmUseCase.invoke(alarm)
                 } else {
                     updateAlarmUseCase.invoke(alarm)
@@ -47,9 +52,7 @@ class SingleAlarmViewModel @Inject constructor(
     }
     fun loadAlarm(id: Int) {
         if (id == -1) return // when in new alarm mode
-
         viewModelScope.launch {
-            _uiState.value.copy(isLoading = true)
             try {
                 val alarm = getOneAlarmUseCase(id)
                 _uiState.value = _uiState.value.copy(

@@ -44,10 +44,9 @@ class AlarmViewModel @Inject constructor(
 
     fun toggleAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true)
             try {
                 updateAlarmUseCase.invoke(alarm)
-                _uiState.value = _uiState.value.copy(isLoading = false)
+                _uiState.value = _uiState.value.copy(isLoading = false,)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -58,7 +57,6 @@ class AlarmViewModel @Inject constructor(
     }
     fun deleteAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true)
             try {
                 deleteAlarmUseCase.invoke(alarm)
                 val updatedList = _uiState.value.alarms.filter { it.id != alarm.id }

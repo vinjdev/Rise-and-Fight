@@ -1,5 +1,6 @@
 package com.example.riseandfight.data.repositories
 
+import android.util.Log
 import com.example.riseandfight.data.database.AlarmDao
 import com.example.riseandfight.data.mappers.toDomain
 import com.example.riseandfight.data.mappers.toEntity
@@ -27,10 +28,18 @@ class AlarmRepositoryImpl @Inject constructor(
     }
 
     override suspend fun insert(alarm: AlarmModel) {
-        alarmDao.insert(alarm.toEntity())
+        try {
+            alarmDao.insert(alarm.toEntity())
+        } catch (e: Exception) {
+            Log.d("androidDebug", "Error inserting alarm with id: ${alarm.id}")
+        }
     }
     override suspend fun update(alarm: AlarmModel) {
-        alarmDao.update(alarm.toEntity())
+        try {
+            alarmDao.update(alarm.toEntity())
+        } catch (e: Exception) {
+            Log.d("androidDebug", "Error updating alarm with id: ${alarm.id}")
+        }
     }
     override suspend fun delete(alarm: AlarmModel) {
         alarmDao.delete(alarm.toEntity())

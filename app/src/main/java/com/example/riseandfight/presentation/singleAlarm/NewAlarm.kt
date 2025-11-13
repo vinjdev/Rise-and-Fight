@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -46,128 +47,130 @@ fun NewAlarm(
     alarm: AlarmModel?,
     onSave: (AlarmModel) -> Unit
 ) {
-    var hour by remember(alarm?.hour) { mutableIntStateOf(alarm?.hour ?: 7) }
-    var minute by remember(alarm?.minute) { mutableIntStateOf(alarm?.minute ?: 0) }
-    var enabled by remember(alarm?.enabled) { mutableStateOf(alarm?.enabled ?: true) }
-    var label by remember(alarm?.label) { mutableStateOf(alarm?.label ?: "") }
+    // checks to see if alarm id is changed, then is re remembered
+    key(alarm?.id ?: -1) {
+        var hour by remember { mutableIntStateOf(alarm?.hour ?: 7) }
+        var minute by remember { mutableIntStateOf(alarm?.minute ?: 0) }
+        var enabled by remember { mutableStateOf(alarm?.enabled ?: true) }
+        var label by remember { mutableStateOf(alarm?.label ?: "") }
 
-    Column( // Workout Header
-        modifier = Modifier
-            .fillMaxWidth()
-            .fillMaxHeight()
-            .widthIn(max = 700.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Row(
+        Column( // Workout Header
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+                .fillMaxHeight()
+                .widthIn(max = 700.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            IconButton (
-                onClick = { navController.navigate(Routes.ALARMS) }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Icon(
-                    imageVector = Icons.Default.Close,
-                    contentDescription = "Exit"
+                IconButton(
+                    onClick = { navController.navigate(Routes.ALARMS) }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Exit"
+                    )
+                }
+                Text(
+                    text = "Set Alarm",
+                    fontSize = 30.sp,
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
-            }
-            Text(
-                text = "Edit alarm",
-                fontSize = 30.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
-            IconButton (
-                onClick = {
-                    val newAlarm = if (alarm != null) {
-                        alarm.copy(
+                IconButton(
+                    onClick = {
+                        val newAlarm = alarm?.copy( // Old alarm
                             hour = hour,
                             minute = minute,
                             label = label,
                             enabled = enabled
                         )
-                    } else {
-                        AlarmModel(
-                            hour = hour,
-                            minute = minute,
-                            label = label,
-                            enabled = enabled,
+                            ?: AlarmModel(
+                                // new alarm
+                                hour = hour,
+                                minute = minute,
+                                label = label,
+                                enabled = enabled,
+                            )
+
+                        onSave(newAlarm) // See SingleAlarmScreen
+                    }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Check,
+                        contentDescription = "Save alarm"
+                    )
+                }
+            }
+            TimePickerSimple(
+                hour,
+                minute,
+                onTimeChanged = { h, m ->
+                    hour = h
+                    minute = m
+                }
+            )
+
+            var expanded by remember { mutableStateOf(false) }
+
+            val days = remember {
+                mutableStateListOf(
+                    0.toString() + "Monday", 0.toString() + "Tuesday", 0.toString() + "Wednesday",
+                    0.toString() + "Thursday", 0.toString() + "Friday", 0.toString() + "Saturday",
+                    0.toString() + "Sunday"
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .padding(10.dp)
+            ) {
+                Button(
+                    onClick = { expanded = !expanded },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                ) {
+                    Text(
+                        text = if (days.any { it.first() == '1' }) {
+                            "Repetition: " + days
+                                .filter { it.first() == '1' }
+                                .joinToString(", ") { it.drop(1) }
+                        } else {
+                            "Ring just once"
+                        }
+                    )
+                }
+                DropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = { expanded = false },
+                ) {
+                    days.forEachIndexed { index, day ->
+                        DropdownMenuItem(
+                            text = {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Text(text = day.drop(1))
+                                    val checked = day.startsWith("1")
+                                    Checkbox(
+                                        checked = checked,
+                                        onCheckedChange = { isChecked ->
+                                            days[index] = isChecked.toInt().toString() + day.drop(1)
+                                        }
+                                    )
+                                }
+                            },
+                            onClick = {}
                         )
                     }
-                    onSave(newAlarm) // See SingleAlarmScreen
-                }
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Check,
-                    contentDescription = "Save alarm"
-                )
-            }
-        }
-        TimePickerSimple(
-            hour,
-            minute,
-            onTimeChanged = {h,m ->
-                hour = h
-                minute = m
-            }
-        )
-
-        var expanded by remember { mutableStateOf(false) }
-
-        val days = remember {
-            mutableStateListOf(
-                0.toString() + "Monday", 0.toString() + "Tuesday", 0.toString() + "Wednesday",
-                0.toString() + "Thursday", 0.toString() + "Friday", 0.toString() + "Saturday",
-                0.toString() + "Sunday"
-            )
-        }
-
-        Column (
-            modifier = Modifier
-                .padding(10.dp)
-        ){
-            Button(
-                onClick = { expanded = !expanded },
-                modifier = Modifier
-                    .fillMaxWidth()
-            ) {
-                Text(
-                    text = if (days.any { it.first() == '1' }) {
-                        "Repetition: " + days
-                            .filter { it.first() == '1' }
-                            .joinToString(", ") { it.drop(1) }
-                    } else {
-                        "Ring just once"
-                    }
-                )
-            }
-            DropdownMenu(
-                expanded = expanded,
-                onDismissRequest = { expanded = false },
-            ) {
-                days.forEachIndexed { index, day ->
-                    DropdownMenuItem(
-                        text = {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text(text = day.drop(1))
-                                val checked = day.startsWith("1")
-                                Checkbox(
-                                    checked = checked,
-                                    onCheckedChange = { isChecked ->
-                                        days[index] = isChecked.toInt().toString() + day.drop(1)
-                                    }
-                                )
-                            }
-                        },
-                        onClick = {}
-                    )
                 }
             }
         }
@@ -180,16 +183,23 @@ fun TimePickerSimple(
     minute: Int = 0,
     onTimeChanged: (Int, Int) -> Unit
 ) {
-    AndroidView(factory = { context ->
-        TimePicker(context).apply {
-            setIs24HourView(true)
-            setHour(hour)
-            setMinute(minute)
-            setOnTimeChangedListener { _, h, m ->
-                onTimeChanged(h, m)
+    AndroidView(
+        factory = { context ->
+            TimePicker(context).apply {
+                setIs24HourView(true)
+                setHour(hour)
+                setMinute(minute)
+                setOnTimeChangedListener { _, h, m ->
+                    onTimeChanged(h, m)
+                }
             }
+        },
+        // update the view based if the alarm is not null
+        update = { view ->
+            if (view.hour != hour) view.hour = hour
+            if (view.minute != minute) view.minute = minute
         }
-    })
+    )
 }
 
 fun Boolean.toInt() = if (this) 1 else 0
