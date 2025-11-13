@@ -4,6 +4,9 @@ import android.content.Context
 import androidx.room.Room
 import com.example.riseandfight.data.database.AlarmDao
 import com.example.riseandfight.data.database.AlarmDatabase
+import com.example.riseandfight.data.database.AppDatabase
+import com.example.riseandfight.data.database.StatDao
+import com.example.riseandfight.data.database.StatDatabase
 import com.example.riseandfight.data.repositories.AlarmRepositoryImpl
 import dagger.Module
 import dagger.Provides
@@ -17,16 +20,21 @@ import javax.inject.Singleton
 object DatabaseModule {
     @Singleton
     @Provides
-    fun provideAlarmDatabase(
-        @ApplicationContext app: Context,
-    ) = Room.databaseBuilder(
+    fun provideDatabase(
+        @ApplicationContext app: Context
+    ): AppDatabase = Room.databaseBuilder(
         app,
-        AlarmDatabase::class.java,
-        "alarms_list_database"
+        AppDatabase::class.java,
+        "rise_and_fight_database"
     ).build()
 
     @Provides
-    fun provideAlarmDao(db: AlarmDatabase): AlarmDao {
+    fun provideAlarmDao(db: AppDatabase): AlarmDao {
         return db.getAlarmDao()
+    }
+
+    @Provides
+    fun provideStatDao(db: AppDatabase): StatDao {
+        return db.getStatDao()
     }
 }
