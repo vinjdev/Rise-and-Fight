@@ -30,8 +30,8 @@ fun AlarmsList (
     alarms: List<AlarmModel>,
     onAdd: () -> Unit,
     onToggle: (AlarmModel) -> Unit,
-    onDelete: (AlarmModel) -> Unit,
-    onAlarmClick: (Int) -> Unit
+    onAlarmClick: (AlarmModel) -> Unit,
+    onDelete: (AlarmModel) -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
     Column(
@@ -72,14 +72,14 @@ fun AlarmsList (
         Column(
             modifier = Modifier
                 .widthIn(max = 500.dp)
-                .padding(horizontal = 50.dp)
+                .padding(horizontal = 40.dp)
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.Center
         ) {
             alarms.forEach { alarm ->
                 AlarmItem(
                     alarm = alarm,
-                    onClick = { onAlarmClick(alarm.id) },
+                    onClick = { onAlarmClick(alarm) },
                     // New state is an boolean from the alarm item composable
                     onToggle = { newState ->
                         onToggle(AlarmModel(
@@ -96,9 +96,8 @@ fun AlarmsList (
                             label = alarm.label,
                             hour = alarm.hour,
                             minute = alarm.minute,
-                            enabled = false
-                            )
-                        )
+                            enabled = alarm.enabled
+                        ))
                     }
                 )
             }

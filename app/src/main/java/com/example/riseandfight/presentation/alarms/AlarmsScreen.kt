@@ -26,10 +26,11 @@ fun AlarmsScreen(
         state.error != null -> ErrorStateView(state.error)
         else -> AlarmsList(
             alarms = state.alarms,
-            onAdd = { navController.navigate(Routes.SINGLEALARM) },
+            onAdd = { navController.navigate("${Routes.SINGLEALARM}/-1") }, // for new alarms
             onToggle = viewModel::toggleAlarm,
-            onDelete = viewModel::deleteAlarm,
-            onAlarmClick = { navController.navigate(Routes.SINGLEALARM) }
+            onAlarmClick = { alarm ->
+                navController.navigate("${Routes.SINGLEALARM}/${alarm.id}") }, // for old alarms
+            onDelete = viewModel::deleteAlarm
         )
     }
 }

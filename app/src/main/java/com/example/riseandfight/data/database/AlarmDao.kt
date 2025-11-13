@@ -14,9 +14,9 @@ interface AlarmDao {
     suspend fun getAllAlarmsOnce(): List<AlarmEntity>
 
     @Query("SELECT * FROM alarms WHERE id = :id")
-    suspend fun getAlarmById(id: Int): AlarmEntity?
+    suspend fun getAlarmById(id: Int): AlarmEntity  // will never be null, is handled in AlarmsScreen
 
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(alarmEntity: AlarmEntity)
 
     @Update

@@ -6,22 +6,21 @@ import com.example.riseandfight.domain.models.AlarmModel
 import com.example.riseandfight.domain.models.StatModel
 import kotlin.Int
 
-//  Mappers to convert domain model to data model
+//  Mappers to convert domain model to data model, and visa versa
 
 fun AlarmEntity.toDomain() = AlarmModel (
-    id = id,
-    label = label,
-    hour = hour,
-    minute = minute,
-    enabled = enabled
+    id = this.id,
+    label = this.label,
+    hour = this.hour,
+    minute = this.minute,
+    enabled = this.enabled
 )
-
 fun AlarmModel.toEntity() = AlarmEntity (
-    id = id,
-    label = label,
-    hour = hour,
-    minute = minute,
-    enabled = enabled
+    id = this.id,
+    label = this.label,
+    hour = this.hour,
+    minute = this.minute,
+    enabled = this.enabled
 )
 
 fun StatEntity.toDomain() = StatModel(

@@ -12,6 +12,7 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object AlarmModule {
+    // Will be injected in the application class
     @Provides
     @Singleton
     fun provideAlarmRepository(
