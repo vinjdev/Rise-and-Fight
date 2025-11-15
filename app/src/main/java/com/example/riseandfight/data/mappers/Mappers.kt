@@ -11,6 +11,7 @@ import kotlin.Int
 fun AlarmEntity.toDomain() = AlarmModel (
     id = this.id,
     label = this.label,
+    days = this.days,
     hour = this.hour,
     minute = this.minute,
     enabled = this.enabled
@@ -18,6 +19,7 @@ fun AlarmEntity.toDomain() = AlarmModel (
 fun AlarmModel.toEntity() = AlarmEntity (
     id = this.id,
     label = this.label,
+    days = this.days,
     hour = this.hour,
     minute = this.minute,
     enabled = this.enabled
