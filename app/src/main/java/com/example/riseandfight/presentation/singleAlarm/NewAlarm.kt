@@ -58,8 +58,12 @@ fun NewAlarm(
             "Thursday","Friday","Saturday","Sunday"
         )
 
-        val days = remember {
-            mutableStateListOf(false, false, false, false, false, false, false)
+        val days = remember(alarm?.id) {
+            mutableStateListOf(*(
+                    alarm?.days
+                        ?.map { it == '1' }
+                        ?: List(7) { false }
+                    ).toTypedArray())
         }
 
         Column( // Workout Header
