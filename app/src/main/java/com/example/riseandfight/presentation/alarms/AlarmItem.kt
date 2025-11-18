@@ -27,6 +27,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.riseandfight.domain.models.AlarmModel
+import kotlin.collections.any
+import kotlin.collections.filter
+import kotlin.collections.joinToString
+import kotlin.text.first
 
 @Composable
 fun AlarmItem(
@@ -38,6 +42,11 @@ fun AlarmItem(
     val cs = MaterialTheme.colorScheme
     var isChecked by remember { mutableStateOf(alarm.enabled) }
     val time = "%02d:%02d".format(alarm.hour,alarm.minute)
+    val dayNames = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    val selectedDays = alarm.days
+        .mapIndexedNotNull { index, value ->
+            if (value == '1') dayNames[index] else null
+        }
     var del by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
 
@@ -82,8 +91,13 @@ fun AlarmItem(
                         }
                     }
                 }
-                // TODO: Add possible days
-                //Text()
+                Text(
+                    text = if (selectedDays.isNotEmpty()) {
+                        selectedDays.joinToString(", ")
+                    } else {
+                        "Ring just once"
+                    }
+                )
                 DropdownMenu(
                     expanded = del,
                     onDismissRequest = {

@@ -7,7 +7,7 @@ import com.example.riseandfight.data.model.StatEntity
 
 @Database(
     entities = [AlarmEntity::class, StatEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

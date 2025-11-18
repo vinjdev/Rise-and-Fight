@@ -53,6 +53,18 @@ fun NewAlarm(
         var minute by remember { mutableIntStateOf(alarm?.minute ?: 0) }
         var enabled by remember { mutableStateOf(alarm?.enabled ?: true) }
         var label by remember { mutableStateOf(alarm?.label ?: "") }
+        val dayNames = listOf(
+            "Monday","Tuesday","Wednesday",
+            "Thursday","Friday","Saturday","Sunday"
+        )
+
+        val days = remember(alarm?.id) {
+            mutableStateListOf(*(
+                    alarm?.days
+                        ?.map { it == '1' }
+                        ?: List(7) { false }
+                    ).toTypedArray())
+        }
 
         Column( // Workout Header
             modifier = Modifier
@@ -87,15 +99,15 @@ fun NewAlarm(
                             hour = hour,
                             minute = minute,
                             label = label,
-                            enabled = enabled
+                            enabled = enabled,
+                            days = days.joinToString("") { if (it) "1" else "0" }
+                        )?: AlarmModel( // new alarm
+                            hour = hour,
+                            minute = minute,
+                            label = label,
+                            enabled = enabled,
+                            days = days.joinToString("") { if (it) "1" else "0" }
                         )
-                            ?: AlarmModel(
-                                // new alarm
-                                hour = hour,
-                                minute = minute,
-                                label = label,
-                                enabled = enabled,
-                            )
 
                         onSave(newAlarm) // See SingleAlarmScreen
                     }
@@ -117,14 +129,6 @@ fun NewAlarm(
 
             var expanded by remember { mutableStateOf(false) }
 
-            val days = remember {
-                mutableStateListOf(
-                    0.toString() + "Monday", 0.toString() + "Tuesday", 0.toString() + "Wednesday",
-                    0.toString() + "Thursday", 0.toString() + "Friday", 0.toString() + "Saturday",
-                    0.toString() + "Sunday"
-                )
-            }
-
             Column(
                 modifier = Modifier
                     .padding(10.dp)
@@ -135,10 +139,12 @@ fun NewAlarm(
                         .fillMaxWidth()
                 ) {
                     Text(
-                        text = if (days.any { it.first() == '1' }) {
+                        text = if (days.any { it }) {
                             "Repetition: " + days
-                                .filter { it.first() == '1' }
-                                .joinToString(", ") { it.drop(1) }
+                                .mapIndexedNotNull { index, selected ->
+                                    if (selected) dayNames[index] else null
+                                }
+                                .joinToString(", ")
                         } else {
                             "Ring just once"
                         }
@@ -148,22 +154,19 @@ fun NewAlarm(
                     expanded = expanded,
                     onDismissRequest = { expanded = false },
                 ) {
-                    days.forEachIndexed { index, day ->
+                    days.forEachIndexed { index, checked ->
                         DropdownMenuItem(
                             text = {
                                 Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(vertical = 10.dp),
+                                    modifier = Modifier.fillMaxWidth().padding(10.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Text(text = day.drop(1))
-                                    val checked = day.startsWith("1")
+                                    Text(dayNames[index])
                                     Checkbox(
                                         checked = checked,
                                         onCheckedChange = { isChecked ->
-                                            days[index] = isChecked.toInt().toString() + day.drop(1)
+                                            days[index] = isChecked
                                         }
                                     )
                                 }
