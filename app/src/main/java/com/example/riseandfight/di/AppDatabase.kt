@@ -10,7 +10,8 @@ import com.example.riseandfight.data.model.StatEntity
     version = 2,
     exportSchema = false
 )
-abstract class AppDatabase : RoomDatabase() {
+abstract class
+AppDatabase : RoomDatabase() {
     abstract fun getAlarmDao(): AlarmDao
     abstract fun getStatDao(): StatDao
 }

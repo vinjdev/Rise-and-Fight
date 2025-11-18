@@ -17,6 +17,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.RiseAndFight">
 
+        <receiver
+            android:name=".data.scheduler.AlarmReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
         <activity
             android:name=".app.MainActivity"
             android:exported="true"
