@@ -3,6 +3,7 @@ package com.example.riseandfight.presentation.alarms
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.riseandfight.domain.models.AlarmModel
+import com.example.riseandfight.domain.scheduler.AlarmScheduler
 import com.example.riseandfight.domain.usecases.GetAllAlarmsUseCase
 import com.example.riseandfight.domain.usecases.UpdateAlarmUseCase
 import com.example.riseandfight.domain.usecases.DeleteAlarmUseCase
@@ -24,7 +25,7 @@ data class AlarmUiState (
 class AlarmViewModel @Inject constructor(
     private val getAllAlarmsUseCase: GetAllAlarmsUseCase,
     private val updateAlarmUseCase: UpdateAlarmUseCase,
-    private val deleteAlarmUseCase: DeleteAlarmUseCase
+    private val deleteAlarmUseCase: DeleteAlarmUseCase,
 ) : ViewModel() {
     // State handling
     private val _uiState = MutableStateFlow(AlarmUiState())
@@ -46,7 +47,7 @@ class AlarmViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 updateAlarmUseCase.invoke(alarm)
-                _uiState.value = _uiState.value.copy(isLoading = false,)
+                _uiState.value = _uiState.value.copy(isLoading = false)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,

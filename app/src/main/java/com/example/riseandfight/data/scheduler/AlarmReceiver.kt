@@ -1,8 +1,10 @@
 package com.example.riseandfight.data.scheduler
 
+import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.example.riseandfight.R
@@ -21,6 +23,7 @@ class AlarmReceiver : BroadcastReceiver() {
      * Called when the alarm broadcast is received.
      * Extracts the message from the intent and shows a high-priority notification.
      */
+    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     override fun onReceive(context: Context, intent: Intent) {
         // Get the custom message or default to "Alarm!"
         val msg = intent.getStringExtra("message") ?: "Alarm!"

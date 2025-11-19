@@ -103,12 +103,10 @@ fun AlarmItem(
                     onDismissRequest = {
                         del = false
                     },
-                    //containerColor = cs.tertiary
                 ) {
                     // Search TextField inside the dropdown
-
                     DropdownMenuItem(
-                        text = { Text(text = "Delete template") },
+                        text = { Text(text = "Delete Alarm") },
                         onClick = {
                             showDeleteDialog = true
                             del = false

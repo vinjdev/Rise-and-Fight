@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.riseandfight.domain.models.AlarmModel
+import com.example.riseandfight.domain.scheduler.AlarmScheduler
 import com.example.riseandfight.domain.usecases.GetOneAlarmUseCase
 import com.example.riseandfight.domain.usecases.InsertAlarmUseCase
 import com.example.riseandfight.domain.usecases.UpdateAlarmUseCase
@@ -23,7 +24,8 @@ data class SingleAlarmUiState (
 class SingleAlarmViewModel @Inject constructor(
     private val insertAlarmUseCase: InsertAlarmUseCase,
     private val updateAlarmUseCase: UpdateAlarmUseCase,
-    private val getOneAlarmUseCase: GetOneAlarmUseCase
+    private val getOneAlarmUseCase: GetOneAlarmUseCase,
+    private val scheduler: AlarmScheduler
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(SingleAlarmUiState())
     val uiState: StateFlow<SingleAlarmUiState> = _uiState
@@ -36,6 +38,14 @@ class SingleAlarmViewModel @Inject constructor(
             Log.d("androidDebug", "alarm id ${alarm.minute}")
             Log.d("androidDebug", "alarm id ${alarm.enabled}")
             try {
+                val time: Long = alarm.toMillisInMillis()
+
+                if (alarm.enabled) {
+                    scheduler.schedule(time,"this is a test") // TODO: SWITCH WIT LABEL
+                } else {
+                    scheduler.cancel()
+                }
+
                 if (alarm.id == 0) { // a new alarm is created
                     insertAlarmUseCase.invoke(alarm)
                 } else {
