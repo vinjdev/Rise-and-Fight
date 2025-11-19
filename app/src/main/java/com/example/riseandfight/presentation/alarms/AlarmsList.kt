@@ -85,6 +85,7 @@ fun AlarmsList (
                         onToggle(AlarmModel(
                             id = alarm.id,
                             label = alarm.label,
+                            days = alarm.days,
                             hour = alarm.hour,
                             minute = alarm.minute,
                             enabled = newState
@@ -94,6 +95,7 @@ fun AlarmsList (
                         onDelete(AlarmModel(
                             id = alarm.id,
                             label = alarm.label,
+                            days = alarm.days,
                             hour = alarm.hour,
                             minute = alarm.minute,
                             enabled = alarm.enabled
