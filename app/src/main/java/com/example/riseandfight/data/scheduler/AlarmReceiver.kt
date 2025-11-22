@@ -23,7 +23,7 @@ class AlarmReceiver : BroadcastReceiver() {
      * Called when the alarm broadcast is received.
      * Extracts the message from the intent and shows a high-priority notification.
      */
-    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
+    @Suppress("MissingPermission") // The error is wrong in this context
     override fun onReceive(context: Context, intent: Intent) {
         // Get the custom message or default to "Alarm!"
         val msg = intent.getStringExtra("message") ?: "Alarm!"

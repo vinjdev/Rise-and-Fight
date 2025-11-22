@@ -2,12 +2,9 @@ package com.example.riseandfight.di
 
 import android.content.Context
 import androidx.room.Room
-import com.example.riseandfight.data.database.AlarmDao
-import com.example.riseandfight.data.database.AlarmDatabase
 import com.example.riseandfight.data.database.AppDatabase
+import com.example.riseandfight.data.database.AlarmDao
 import com.example.riseandfight.data.database.StatDao
-import com.example.riseandfight.data.database.StatDatabase
-import com.example.riseandfight.data.repositories.AlarmRepositoryImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -29,11 +26,13 @@ object DatabaseModule {
     ).build()
 
     @Provides
+    @Singleton
     fun provideAlarmDao(db: AppDatabase): AlarmDao {
         return db.getAlarmDao()
     }
 
     @Provides
+    @Singleton
     fun provideStatDao(db: AppDatabase): StatDao {
         return db.getStatDao()
     }
