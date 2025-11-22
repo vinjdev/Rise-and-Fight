@@ -22,17 +22,19 @@ class AlarmRepositoryImpl @Inject constructor(
     override suspend fun getAllAlarmsOnce(): List<AlarmModel> {
         return alarmDao.getAllAlarmsOnce().map { it.toDomain() }
     }
-    override suspend fun getOneAlarm(id: Int): AlarmModel {
+    override suspend fun getOneAlarm(id: Long): AlarmModel {
         val alarm = alarmDao.getAlarmById(id)
         return alarm.toDomain()
     }
 
-    override suspend fun insert(alarm: AlarmModel) {
+    override suspend fun insert(alarm: AlarmModel): Long {
+        var id: Long = 0L
         try {
-            alarmDao.insert(alarm.toEntity())
+            id = alarmDao.insert(alarm.toEntity())
         } catch (e: Exception) {
             Log.d("androidDebug", "Error inserting alarm with id: ${alarm.id}")
         }
+        return id
     }
     override suspend fun update(alarm: AlarmModel) {
         try {

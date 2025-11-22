@@ -7,7 +7,7 @@ import javax.inject.Inject
 class GetOneAlarmUseCase @Inject constructor(
     private val repository: AlarmRepository
 ) {
-    suspend operator fun invoke(id: Int): AlarmModel
+    suspend operator fun invoke(id: Long): AlarmModel
     {
         return repository.getOneAlarm(id)
     }

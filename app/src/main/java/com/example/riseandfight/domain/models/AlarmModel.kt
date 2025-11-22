@@ -4,7 +4,7 @@ import java.util.Calendar
 
 
 data class AlarmModel(
-    val id: Int = 0,
+    val id: Long = 0L, // alarm id, ROOM uses 64 bit row for primary keys
     val label: String = "",
     val days: String = "0000000",
     val hour: Int = 0,
@@ -13,15 +13,12 @@ data class AlarmModel(
 ) {
     fun toMillisInMillis(): Long {
         val calendar = Calendar.getInstance().apply {
-            timeInMillis = System.currentTimeMillis()
             set(Calendar.HOUR_OF_DAY, hour)
             set(Calendar.MINUTE, minute)
             set(Calendar.SECOND, 0)
-            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
         }
-        if (calendar.timeInMillis <= System.currentTimeMillis()) {
-            calendar.add(Calendar.DAY_OF_YEAR,1)
-        }
+        // if time is passed, schedule for tomorrow
         return calendar.timeInMillis
     }
 }

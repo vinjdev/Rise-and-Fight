@@ -8,8 +8,9 @@ class InsertAlarmUseCase @Inject constructor(
     private val repository: AlarmRepository
 )
 {
-    suspend operator fun invoke(alarm: AlarmModel)
+    // needs to return id for alarm scheduling
+    suspend operator fun invoke(alarm: AlarmModel): Long
     {
-        repository.insert(alarm)
+        return repository.insert(alarm)
     }
 }

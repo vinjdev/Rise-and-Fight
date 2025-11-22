@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -14,19 +15,15 @@ import com.example.riseandfight.R
  * Triggered when an alarm scheduled by AlarmSchedulerImpl fires.
  */
 class AlarmReceiver : BroadcastReceiver() {
-    companion object {
-        // Unique ID for the alarm notification
-        private const val NOTIFICATION_ID = 999
-    }
-
     /**
      * Called when the alarm broadcast is received.
      * Extracts the message from the intent and shows a high-priority notification.
      */
     @Suppress("MissingPermission") // The error is wrong in this context
     override fun onReceive(context: Context, intent: Intent) {
-        // Get the custom message or default to "Alarm!"
+        // Get the custom message and alarm id
         val msg = intent.getStringExtra("message") ?: "Alarm!"
+        val alarmId = intent.getLongExtra("alarm_id",0L)
         // Notification channel ID (must match the one created in the app)
         val channelId = "alarm_channel_id"
 
@@ -42,6 +39,7 @@ class AlarmReceiver : BroadcastReceiver() {
         // Post the notification using NotificationManagerCompat
         NotificationManagerCompat
             .from(context)
-            .notify(NOTIFICATION_ID, notification)
+            .notify(alarmId.toInt(), notification)
+        Log.d("androidDebug", "Alarm triggered for id $alarmId")
     }
 }

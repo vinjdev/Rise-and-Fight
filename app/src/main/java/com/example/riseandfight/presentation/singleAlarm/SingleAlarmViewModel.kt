@@ -33,23 +33,22 @@ class SingleAlarmViewModel @Inject constructor(
     fun saveAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true)
-            Log.d("androidDebug", "alarm id ${alarm.id}")
-            Log.d("androidDebug", "alarm id ${alarm.hour}")
-            Log.d("androidDebug", "alarm id ${alarm.minute}")
-            Log.d("androidDebug", "alarm id ${alarm.enabled}")
             try {
                 val time: Long = alarm.toMillisInMillis()
+                var alarmId = alarm.id
 
-                if (alarm.enabled) {
-                    scheduler.schedule(time,"this is a test") // TODO: SWITCH WIT LABEL
-                } else {
-                    scheduler.cancel()
-                }
-
-                if (alarm.id == 0) { // a new alarm is created
-                    insertAlarmUseCase.invoke(alarm)
+                // New alarm or update alarm
+                if (alarmId == 0L) {
+                    Log.d("androidDebug", "alarm insert")
+                    alarmId = insertAlarmUseCase.invoke(alarm)
                 } else {
                     updateAlarmUseCase.invoke(alarm)
+                }
+                // Alarm scheduling
+                if (alarm.enabled) {
+                    scheduler.schedule(alarmId, time, alarm.label)
+                } else {
+                    scheduler.cancel(alarmId)
                 }
                 _uiState.value = _uiState.value.copy(isLoading = false)
             } catch (e: Exception) {
@@ -60,11 +59,11 @@ class SingleAlarmViewModel @Inject constructor(
             }
         }
     }
-    fun loadAlarm(id: Int) {
-        if (id == -1) return // when in new alarm mode
+    fun loadAlarm(id: Long) {
+        if (id == -1L) return // when in new alarm mode
         viewModelScope.launch {
             try {
-                val alarm = getOneAlarmUseCase(id)
+                val alarm = getOneAlarmUseCase.invoke(id)
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     alarm = alarm

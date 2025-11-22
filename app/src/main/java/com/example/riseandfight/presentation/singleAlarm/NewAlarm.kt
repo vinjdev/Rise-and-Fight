@@ -41,6 +41,10 @@ import androidx.navigation.NavController
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.domain.models.AlarmModel
 
+val dayNames = listOf(
+    "Monday","Tuesday","Wednesday",
+    "Thursday","Friday","Saturday","Sunday"
+)
 @Composable
 fun NewAlarm(
     navController: NavController,
@@ -48,15 +52,12 @@ fun NewAlarm(
     onSave: (AlarmModel) -> Unit
 ) {
     // checks to see if alarm id is changed, then is re remembered
-    key(alarm?.id ?: -1) {
+    key(alarm?.id ?: -1L) { // -1 = a new alarm
         var hour by remember { mutableIntStateOf(alarm?.hour ?: 7) }
         var minute by remember { mutableIntStateOf(alarm?.minute ?: 0) }
         var enabled by remember { mutableStateOf(alarm?.enabled ?: true) }
         var label by remember { mutableStateOf(alarm?.label ?: "") }
-        val dayNames = listOf(
-            "Monday","Tuesday","Wednesday",
-            "Thursday","Friday","Saturday","Sunday"
-        )
+
 
         val days = remember(alarm?.id) {
             mutableStateListOf(*(

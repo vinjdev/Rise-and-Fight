@@ -1,10 +1,12 @@
 package com.example.riseandfight.data.scheduler
 
-import android.content.Context
-import com.example.riseandfight.domain.scheduler.AlarmScheduler
 import android.app.AlarmManager
 import android.app.PendingIntent
+import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.util.Log
+import com.example.riseandfight.domain.scheduler.AlarmScheduler
 import javax.inject.Inject
 
 /**
@@ -14,10 +16,6 @@ import javax.inject.Inject
 class AlarmSchedulerImpl @Inject constructor(
     private val context: Context
 ) : AlarmScheduler {
-    companion object {
-        // Unique request code for pending intents to avoid conflicts
-        private const val ALARM_REQUEST_CODE = 1001
-    }
 
     // AlarmManager instance for scheduling alarms
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
@@ -28,40 +26,55 @@ class AlarmSchedulerImpl @Inject constructor(
      * @param time The trigger time in milliseconds since epoch.
      * @param message The message to pass to the AlarmReceiver.
      */
-    override fun schedule(time: Long, message: String) {
+    override fun schedule(id: Long, time: Long, message: String) {
+        Log.d("androidDebug", "Starting scheduling for $id")
         // Create intent targeting AlarmReceiver with the message
         val intent = Intent(context, AlarmReceiver::class.java).apply {
             putExtra("message", message)
+            putExtra("alarm_id", id)
         }
 
         // Create pending intent for broadcast; flags ensure update and immutability
         val pendingIntent = PendingIntent.getBroadcast(
             context,
-            ALARM_REQUEST_CODE,
+            id.toInt(), // unique id for alarm
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         // Schedule exact alarm that allows execution while idle, waking device if needed
-        alarmManager?.setExactAndAllowWhileIdle(
-            AlarmManager.RTC_WAKEUP,
-            time,
-            pendingIntent
-        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (alarmManager?.canScheduleExactAlarms() == true) {
+                alarmManager.setExactAndAllowWhileIdle(
+                    AlarmManager.RTC_WAKEUP,
+                    time,
+                    pendingIntent
+                )
+                Log.d("androidDebug", "Exact alarm scheduled for $time")
+            }
+        } else {
+            alarmManager?.setExactAndAllowWhileIdle(
+                AlarmManager.RTC_WAKEUP,
+                time,
+                pendingIntent
+            )
+            Log.d("androidDebug", "Exact alarm scheduled for $time")
+        }
     }
 
     /**
      * Cancels the scheduled alarm by canceling its pending intent.
      */
-    override fun cancel() {
+    override fun cancel(id: Long) {
         val intent = Intent(context, AlarmReceiver::class.java)
 
         val pendingIntent = PendingIntent.getBroadcast(
             context,
-            ALARM_REQUEST_CODE,
+            id.toInt(),
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         alarmManager?.cancel(pendingIntent)
+        Log.d("androidDebug", "Cancelled alarmId: $id")
     }
 }

@@ -17,13 +17,13 @@ import com.example.riseandfight.core.core_ui.composable.LoadingStateView
 fun SingleAlarmScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
-    alarmId: Int,
+    alarmId: Long,
     viewModel: SingleAlarmViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
     // Checks if single alarm is new or is to be edited
     LaunchedEffect(alarmId) {
-        if (alarmId != -1)
+        if (alarmId != -1L)
             viewModel.loadAlarm(alarmId)
     }
 
