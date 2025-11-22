@@ -46,7 +46,7 @@ class SingleAlarmViewModel @Inject constructor(
                 }
                 // Alarm scheduling
                 if (alarm.enabled) {
-                    scheduler.schedule(alarmId, time, alarm.label)
+                    scheduler.schedule(alarmId, time, "Time to Fight!")
                 } else {
                     scheduler.cancel(alarmId)
                 }

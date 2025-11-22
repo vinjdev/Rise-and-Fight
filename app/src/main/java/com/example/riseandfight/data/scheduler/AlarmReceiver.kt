@@ -29,8 +29,8 @@ class AlarmReceiver : BroadcastReceiver() {
 
         // Build the notification with title, text, and high priority
         val notification = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle("Rise and Fight!")
+            .setSmallIcon(R.drawable.baseline_alarm_24)
+            //.setContentTitle("Rise and Fight!")
             .setContentText(msg)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)

@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Build
 import android.util.Log
 import com.example.riseandfight.domain.scheduler.AlarmScheduler
+import com.example.riseandfight.utils.toReadableTime
 import javax.inject.Inject
 
 /**
@@ -50,7 +51,7 @@ class AlarmSchedulerImpl @Inject constructor(
                     time,
                     pendingIntent
                 )
-                Log.d("androidDebug", "Exact alarm scheduled for $time")
+                Log.d("androidDebug", "Exact alarm scheduled for ${time.toReadableTime()}")
             }
         } else {
             alarmManager?.setExactAndAllowWhileIdle(
@@ -58,7 +59,7 @@ class AlarmSchedulerImpl @Inject constructor(
                 time,
                 pendingIntent
             )
-            Log.d("androidDebug", "Exact alarm scheduled for $time")
+            Log.d("androidDebug", "Exact alarm scheduled for ${time.toReadableTime()}")
         }
     }
 
