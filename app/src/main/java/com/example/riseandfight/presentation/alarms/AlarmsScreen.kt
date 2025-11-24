@@ -1,5 +1,13 @@
-package com.example.workoutapp.features.home
+package com.example.riseandfight.presentation.alarms
 
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
+import android.util.Log
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +25,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -32,10 +39,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.riseandfight.app.AlarmReceiver
 import com.example.riseandfight.core.core_navigation.Routes
+
 
 /**
  * Displays Workout page
@@ -46,6 +56,7 @@ fun AlarmsScreen(modifier: Modifier = Modifier,
              //viewModel: WorkoutTemplatesViewModel = hiltViewModel()
 ) {
     val cs = MaterialTheme.colorScheme
+    val context = LocalContext.current
     //val state by viewModel.uiState.collectAsState()
 
     /*when {
@@ -90,6 +101,16 @@ fun AlarmsScreen(modifier: Modifier = Modifier,
                 tint = cs.onTertiary
             )
         }
+        OutlinedButton(
+            onClick = {
+                scheduleTestAlarm(context, 5) // Use context directly
+                Toast.makeText(context, "Alarm set for 5 seconds", Toast.LENGTH_SHORT).show()
+            },
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Text("Test Alarm (5s)")
+        }
+
         Column(
             modifier = Modifier
                 .widthIn(max = 500.dp)
@@ -141,4 +162,34 @@ fun AlarmsScreen(modifier: Modifier = Modifier,
             }
         }
     }
+}
+
+// Add this function to your scheduling code
+fun scheduleTestAlarm(context: Context, delaySeconds: Int) {
+    val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+
+    // Check permission for API 31+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (!alarmManager.canScheduleExactAlarms()) {
+            val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
+            context.startActivity(intent)
+            return
+        }
+    }
+
+    val triggerTime = System.currentTimeMillis() + (delaySeconds * 1000L)
+
+    val intent = Intent(context, AlarmReceiver::class.java)
+    val pendingIntent = PendingIntent.getBroadcast(
+        context,
+        0,
+        intent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    val alarmClockInfo = AlarmManager.AlarmClockInfo(triggerTime, pendingIntent)
+    alarmManager.setAlarmClock(alarmClockInfo, pendingIntent)
+
+    // Optional: Log for debugging
+    Log.d("AlarmTest", "Alarm scheduled for 30 seconds from now")
 }

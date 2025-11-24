@@ -1,4 +1,4 @@
-package com.example.workoutapp.features.active_workout
+package com.example.riseandfight.presentation.Fight
 
 //import com.example.riseandfight.core.core_ui.theme.AppCheckBox
 //import com.example.riseandfight.core.core_ui.theme.AppTextField
@@ -28,9 +28,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.riseandfight.core.core_navigation.Routes
-import com.example.riseandfight.presentation.Fight.rememberAccelerometer
-import com.example.riseandfight.presentation.Fight.rememberLight
-import com.example.riseandfight.presentation.Fight.rememberWalking
 import kotlin.random.Random
 
 /**viewmodel
@@ -40,6 +37,7 @@ import kotlin.random.Random
 fun FightScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
+    onAlarmDismiss: (() -> Unit)? = null, // Add optional dismiss callback
     //viewModel: ActWorkViewModel = hiltViewModel()
 ) {
     //val state by viewModel.uiState.collectAsState()
@@ -68,7 +66,10 @@ fun FightScreen(
 }
 
 @Composable
-fun Alarm(onFight: () -> Unit, navController: NavController) {
+fun Alarm(
+    onFight: () -> Unit, navController: NavController,
+    onDismiss: (() -> Unit)? = null
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -106,11 +107,27 @@ fun Alarm(onFight: () -> Unit, navController: NavController) {
                 fontSize =  40.sp
             )
         }
+
+        // Add dismiss button if callback is provided
+
+        onDismiss?.let { dismiss ->
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = dismiss,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error
+                )
+            ) {
+                Text("Dismiss Alarm")
+            }
+        }
+
     }
 }
 
 @Composable
-fun Fight(onBack: () -> Unit, navController: NavController) {
+fun Fight(
+    onBack: () -> Unit, navController: NavController) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var luxValue by remember { mutableStateOf(0f) }
     var monsterDefeated by remember { mutableStateOf(false) }
