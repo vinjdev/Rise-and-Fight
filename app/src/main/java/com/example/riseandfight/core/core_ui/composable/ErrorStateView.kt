@@ -1,5 +1,6 @@
 package com.example.riseandfight.core.core_ui.composable
 
+import android.util.Log
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -25,5 +26,6 @@ fun ErrorStateView(message: String?) {
             color = MaterialTheme.colorScheme.error,
             textAlign = TextAlign.Center
         )
+        Log.d("androidDebug", "ErrorStateView: $message")
     }
 }

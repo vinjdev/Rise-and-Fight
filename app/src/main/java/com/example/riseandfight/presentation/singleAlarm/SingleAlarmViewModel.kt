@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.riseandfight.domain.models.AlarmModel
+import com.example.riseandfight.domain.scheduler.AlarmScheduler
 import com.example.riseandfight.domain.usecases.GetOneAlarmUseCase
 import com.example.riseandfight.domain.usecases.InsertAlarmUseCase
 import com.example.riseandfight.domain.usecases.UpdateAlarmUseCase
@@ -23,7 +24,8 @@ data class SingleAlarmUiState (
 class SingleAlarmViewModel @Inject constructor(
     private val insertAlarmUseCase: InsertAlarmUseCase,
     private val updateAlarmUseCase: UpdateAlarmUseCase,
-    private val getOneAlarmUseCase: GetOneAlarmUseCase
+    private val getOneAlarmUseCase: GetOneAlarmUseCase,
+    private val scheduler: AlarmScheduler
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(SingleAlarmUiState())
     val uiState: StateFlow<SingleAlarmUiState> = _uiState
@@ -31,15 +33,22 @@ class SingleAlarmViewModel @Inject constructor(
     fun saveAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true)
-            Log.d("androidDebug", "alarm id ${alarm.id}")
-            Log.d("androidDebug", "alarm id ${alarm.hour}")
-            Log.d("androidDebug", "alarm id ${alarm.minute}")
-            Log.d("androidDebug", "alarm id ${alarm.enabled}")
             try {
-                if (alarm.id == 0) { // a new alarm is created
-                    insertAlarmUseCase.invoke(alarm)
+                val time: Long = alarm.toMillisInMillis()
+                var alarmId = alarm.id
+
+                // New alarm or update alarm
+                if (alarmId == 0L) {
+                    Log.d("androidDebug", "alarm insert")
+                    alarmId = insertAlarmUseCase.invoke(alarm)
                 } else {
                     updateAlarmUseCase.invoke(alarm)
+                }
+                // Alarm scheduling
+                if (alarm.enabled) {
+                    scheduler.schedule(alarmId, time, "Time to Fight!")
+                } else {
+                    scheduler.cancel(alarmId)
                 }
                 _uiState.value = _uiState.value.copy(isLoading = false)
             } catch (e: Exception) {
@@ -50,11 +59,11 @@ class SingleAlarmViewModel @Inject constructor(
             }
         }
     }
-    fun loadAlarm(id: Int) {
-        if (id == -1) return // when in new alarm mode
+    fun loadAlarm(id: Long) {
+        if (id == -1L) return // when in new alarm mode
         viewModelScope.launch {
             try {
-                val alarm = getOneAlarmUseCase(id)
+                val alarm = getOneAlarmUseCase.invoke(id)
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     alarm = alarm

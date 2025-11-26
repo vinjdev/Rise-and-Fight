@@ -84,14 +84,14 @@ fun MainScreen(modifier: Modifier = Modifier,
             composable(Routes.ALARMS)       { AlarmsScreen(Modifier, navController) }
             composable(
                 route = "${Routes.SINGLEALARM}/{alarmId}",
-                arguments = listOf(navArgument("alarmId") { type = NavType.IntType })
+                arguments = listOf(navArgument("alarmId") { type = NavType.LongType })
             ) { backStackEntry ->
                 // checks to see if the alarm is to be edit, or create a new one
-                val alarmId = backStackEntry.arguments?.getInt("alarmId") ?: -1
+                val alarmId = backStackEntry.arguments?.getLong("alarmId") ?: -1
                 SingleAlarmScreen(Modifier, navController,alarmId)
             }
             composable(Routes.STATISTICS)   { StatisticsScreen(Modifier, navController) }
-            composable(Routes.FIGHT)        { FightScreen(Modifier, navController) }
+            //composable(Routes.FIGHT)        { FightScreen(Modifier, navController) }
         }
     }
 }
