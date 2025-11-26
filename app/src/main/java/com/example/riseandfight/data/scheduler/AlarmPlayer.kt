@@ -15,10 +15,6 @@ class AlarmPlayer @Inject constructor(
     private var mediaPlayer: MediaPlayer? = null
 
     fun play() {
-        if (mediaPlayer == null) {
-            Log.d("androidDebug", "mediaplayer is null")
-            return
-        }
         stop()
         mediaPlayer = MediaPlayer.create(context, R.raw.pipes)
         mediaPlayer?.isLooping = true
@@ -26,10 +22,6 @@ class AlarmPlayer @Inject constructor(
     }
 
     fun stop() {
-        if (mediaPlayer == null) {
-            Log.d("androidDebug", "mediaplayer is null")
-            return
-        }
         mediaPlayer?.stop()
         mediaPlayer?.release()
         mediaPlayer = null
