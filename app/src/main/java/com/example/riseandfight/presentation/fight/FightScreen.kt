@@ -1,11 +1,13 @@
 package com.example.riseandfight.presentation.fight
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -20,11 +22,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.example.riseandfight.R
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.domain.models.StatModel
 import java.time.LocalTime
@@ -84,13 +88,6 @@ fun Alarm(onFight: () -> Unit, navController: NavController) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("M", fontSize = 150.sp)
-        /*Image(
-            painter = painterResource(id = R.drawable.monster), // replace with your drawable
-            contentDescription = "Monster",
-            modifier = Modifier.size(150.dp)
-        )*/
-
         Spacer(modifier = Modifier.height(50.dp))
 
         Button(
@@ -126,28 +123,35 @@ fun Fight(onSave: (StatModel) -> Unit,
     val context = androidx.compose.ui.platform.LocalContext.current
     var luxValue by remember { mutableStateOf(0f) }
     var monsterDefeated by remember { mutableStateOf(false) }
-    val startTask = Calendar.getInstance().getTime();
+    var image = painterResource(R.drawable.monster1)
+    val startTask = remember { Calendar.getInstance().time }
 
-    val sensorType = remember { Random.nextInt(0, 2) }
+    val sensorType = remember { Random.nextInt(0, 3) }
     when(sensorType) {
-        0 ->
+        0 -> {
             rememberAccelerometer(context) {
                 monsterDefeated = true
             }
-        1 ->
+            image = painterResource(R.drawable.monster1)
+        }
+        1 -> {
             rememberWalking(
                 context = context,
                 stepsToTrigger = 10
             ) {
                 monsterDefeated = true
             }
-        else ->
+            image = painterResource(R.drawable.monster2)
+        }
+        else -> {
             rememberLight(context) { lux ->
                 luxValue = lux
                 if (lux > 5000f) { // threshold in lux
                     monsterDefeated = true
                 }
             }
+            image = painterResource(R.drawable.monster3)
+        }
     }
 
 
@@ -159,12 +163,17 @@ fun Fight(onSave: (StatModel) -> Unit,
         verticalArrangement = Arrangement.Center
     ) {
         if (!monsterDefeated) {
-            Text("M", fontSize = 150.sp)
+            Image(
+                painter = image,
+                contentDescription = null,
+                modifier = Modifier.size(250.dp)
+            )
+            //Text("M", fontSize = 150.sp)
             Spacer(modifier = Modifier.height(50.dp))
             when(sensorType) {
                 0 -> Text("Shake to defeat the monster!", fontSize = 22.sp)
                 1 -> Text("Walk to defeat the monster!", fontSize = 22.sp)
-                else -> {
+                2 -> {
                     Text("Blind to defeat the monster!", fontSize = 22.sp)
                     Text("Light Level: ${luxValue.toInt()} lux", fontSize = 20.sp)
                 }
