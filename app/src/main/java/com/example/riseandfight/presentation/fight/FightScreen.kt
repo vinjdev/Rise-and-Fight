@@ -30,16 +30,14 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.riseandfight.R
 import com.example.riseandfight.core.core_navigation.Routes
-import com.example.riseandfight.domain.models.StatModel
-import java.time.LocalTime
-import java.time.ZoneId
-import kotlin.random.Random
 import com.example.riseandfight.core.core_ui.composable.ErrorStateView
 import com.example.riseandfight.core.core_ui.composable.LoadingStateView
+import com.example.riseandfight.domain.models.StatModel
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Calendar
 import java.util.Date
+import kotlin.random.Random
 
 
 @Composable
@@ -135,9 +133,9 @@ fun Fight(onSave: (StatModel) -> Unit,
             image = painterResource(R.drawable.monster1)
         }
         1 -> {
-            rememberWalking(
+            rememberRotations(
                 context = context,
-                stepsToTrigger = 10
+                rotationsToTrigger = 5
             ) {
                 monsterDefeated = true
             }
@@ -146,7 +144,7 @@ fun Fight(onSave: (StatModel) -> Unit,
         else -> {
             rememberLight(context) { lux ->
                 luxValue = lux
-                if (lux > 5000f) { // threshold in lux
+                if (lux > 200f) { // threshold in lux
                     monsterDefeated = true
                 }
             }
@@ -168,11 +166,10 @@ fun Fight(onSave: (StatModel) -> Unit,
                 contentDescription = null,
                 modifier = Modifier.size(250.dp)
             )
-            //Text("M", fontSize = 150.sp)
             Spacer(modifier = Modifier.height(50.dp))
             when(sensorType) {
                 0 -> Text("Shake to defeat the monster!", fontSize = 22.sp)
-                1 -> Text("Walk to defeat the monster!", fontSize = 22.sp)
+                1 -> Text("Rotate to defeat the monster!", fontSize = 22.sp)
                 2 -> {
                     Text("Blind to defeat the monster!", fontSize = 22.sp)
                     Text("Light Level: ${luxValue.toInt()} lux", fontSize = 20.sp)
