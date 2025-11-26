@@ -126,7 +126,7 @@ fun Fight(onSave: (StatModel) -> Unit,
     val context = androidx.compose.ui.platform.LocalContext.current
     var luxValue by remember { mutableStateOf(0f) }
     var monsterDefeated by remember { mutableStateOf(false) }
-    val startTask = Calendar.getInstance().getTime();
+    val startTask = remember { Calendar.getInstance().time }
 
     val sensorType = remember { Random.nextInt(0, 2) }
     when(sensorType) {
