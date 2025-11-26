@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
@@ -46,11 +47,13 @@ import java.util.Date
 fun FightScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
-    viewModel: StatViewModel = hiltViewModel()
+    viewModel: StatViewModel = hiltViewModel(),
+    onAlarmDismiss: (() -> Unit)? = null
 ) {
     val state by viewModel.uiState.collectAsState()
     val cs = MaterialTheme.colorScheme
     val startAlarm = Calendar.getInstance().getTime();
+    val context = LocalContext.current // Get context directly
 
     when {
         state.isLoading -> LoadingStateView()
@@ -80,7 +83,10 @@ fun FightScreen(
 }
 
 @Composable
-fun Alarm(onFight: () -> Unit, navController: NavController) {
+fun Alarm(onFight: () -> Unit,
+          navController: NavController,
+          onDismiss: (() -> Unit)? = null
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -111,6 +117,21 @@ fun Alarm(onFight: () -> Unit, navController: NavController) {
                 fontSize =  40.sp
             )
         }
+
+        // Add dismiss button if callback is provided
+
+        onDismiss?.let { dismiss ->
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = dismiss,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error
+                )
+            ) {
+                Text("Dismiss Alarm")
+            }
+        }
+
     }
 }
 
