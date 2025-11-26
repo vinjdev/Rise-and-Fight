@@ -21,202 +21,43 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.example.riseandfight.core.core_ui.composable.ErrorStateView
+import com.example.riseandfight.core.core_ui.composable.LoadingStateView
 import com.example.riseandfight.core.core_navigation.Routes
 
 /**viewmodel
- * Displays Workout page
+ * Displays Single Alarm, to edit and insert to database
  */
 @Composable
 fun SingleAlarmScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
-    //viewModel: ActWorkViewModel = hiltViewModel()
+    alarmId: Long,
+    viewModel: SingleAlarmViewModel = hiltViewModel()
 ) {
-    //val state by viewModel.uiState.collectAsState()
-    val cs = MaterialTheme.colorScheme
+    val state by viewModel.uiState.collectAsState()
+    // Checks if single alarm is new or is to be edited
+    LaunchedEffect(alarmId) {
+        if (alarmId != -1L)
+            viewModel.loadAlarm(alarmId)
+    }
 
-
-    /*when {
+    when {
         state.isLoading -> LoadingStateView()
         state.error != null -> ErrorStateView(state.error)
-        else -> {
-            var isAnyChecked by remember { mutableStateOf(false) }
-        }
-    }*/
-    Column( // Workout Header
-        modifier = Modifier
-            .fillMaxWidth()
-            .fillMaxHeight()
-            .widthIn(max = 700.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            IconButton (
-                onClick = { navController.navigate(Routes.ALARMS) }
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Close,
-                    contentDescription = "Exit"
-                )
+        else -> NewAlarm(
+            navController = navController,
+            alarm = state.alarm, // null or new
+            onSave = { alarm ->
+                viewModel.saveAlarm(alarm)
+                navController.popBackStack()
             }
-            Text(
-                text = "Edit alarm",
-                fontSize = 30.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
-            IconButton (
-                onClick = {
-                    navController.navigate(Routes.FIGHT)
-                    //TODO post alarm
-                    /*val alarm = Session(
-                        sessionId = UUID.randomUUID().toString(),
-                        name = template.name,
-                        exercises = template.exercises.mapIndexedNotNull { exerciseIndex, exSet ->
-                            val completedSetsForExercise =
-                                exSet.sets.filterIndexed { setIndex, _ ->
-                                    completedSets.value[exerciseIndex][setIndex]
-                                }
-
-                            if (completedSetsForExercise.isNotEmpty()) {
-                                SessionExercise(
-                                    exerciseId = exSet.exercise.exerciseId,
-                                    name = exSet.exercise.name,
-                                    sets = completedSetsForExercise.map { set ->
-                                        Set(
-                                            rep = set.rep,
-                                            kg = set.kg,
-                                            typeSet = set.typeSet
-                                        )
-                                    }
-                                )
-                            } else {
-                                null
-                            }
-                        },
-                        duration = java.time.Duration.ofHours(1).plusMinutes(15).plusSeconds(45), // TODO THIS IS MOCK DATA
-                        date = LocalDate.now(),
-                        note = notes
-                    )
-
-                    viewModel.postWorkout(alarm)*/
-                    //navController.popBackStack()
-                }
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Check,
-                    contentDescription = "Save alarm"
-                )
-            }
-        }
-        TimePickerSimple { hour, minute ->
-            // handle updated time here
-            println("Selected time: $hour:$minute")
-        }
-
-        var expanded by remember { mutableStateOf(false) }
-
-        val days = remember {
-            mutableStateListOf(
-                0.toString() + "Monday", 0.toString() + "Tuesday", 0.toString() + "Wednesday",
-                0.toString() + "Thursday", 0.toString() + "Friday", 0.toString() + "Saturday",
-                0.toString() + "Sunday"
-            )
-        }
-
-        Column (
-            modifier = Modifier
-                .padding(10.dp)
-        ){
-            Button(
-                onClick = { expanded = !expanded },
-                modifier = Modifier
-                    .fillMaxWidth()
-            ) {
-                Text(
-                    text = if (days.any { it.first() == '1' }) {
-                        "Repetition: " + days
-                            .filter { it.first() == '1' }
-                            .joinToString(", ") { it.drop(1) }
-                    } else {
-                        "Ring just once"
-                    }
-                )
-            }
-            DropdownMenu(
-                expanded = expanded,
-                onDismissRequest = { expanded = false },
-            ) {
-                days.forEachIndexed { index, day ->
-                    DropdownMenuItem(
-                        text = {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text(text = day.drop(1))
-                                val checked = day.startsWith("1")
-                                Checkbox(
-                                    checked = checked,
-                                    onCheckedChange = { isChecked ->
-                                        days[index] = isChecked.toInt().toString() + day.drop(1)
-                                    }
-                                )
-                            }
-                        },
-                        onClick = {}
-                    )
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        Button(
-            onClick = { /* TODO: your action */ },
-            modifier = Modifier
-                .padding(vertical = 10.dp)
-        ) {
-            Text("Delete Alarm", fontSize = 18.sp)
-        }
+        )
     }
 }
-
-@Composable
-fun TimePickerSimple(
-    hour: Int = 7,
-    minute: Int = 0,
-    onTimeChanged: (Int, Int) -> Unit
-) {
-    AndroidView(factory = { context ->
-        TimePicker(context).apply {
-            setIs24HourView(true)
-            setHour(hour)
-            setMinute(minute)
-            setOnTimeChangedListener { _, h, m ->
-                onTimeChanged(h, m)
-            }
-        }
-    })
-}
-
-fun Boolean.toInt() = if (this) 1 else 0

@@ -17,22 +17,24 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.navArgument
 import com.example.riseandfight.core.core_navigation.NavItem
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.core.core_ui.theme.AppNavBar
-import com.example.riseandfight.presentation.Fight.FightScreen
-import com.example.riseandfight.presentation.singleAlarm.SingleAlarmScreen
 import com.example.riseandfight.presentation.alarms.AlarmsScreen
+import com.example.riseandfight.presentation.fight.FightScreen
+import com.example.riseandfight.presentation.singleAlarm.SingleAlarmScreen
 import com.example.riseandfight.presentation.statistics.StatisticsScreen
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController, startScreenDestination: String? = null) {
 
     val navItemList = listOf(
-        NavItem("Alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
+        NavItem("alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
         NavItem("statistics", Routes.STATISTICS, Icons.Default.PlayArrow)
     )
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -78,7 +80,14 @@ fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController, 
             modifier = modifier.padding(innerPadding)
         ) {
             composable(Routes.ALARMS)       { AlarmsScreen(Modifier, navController) }
-            composable(Routes.SINGLEALARM)  { SingleAlarmScreen(Modifier, navController) }
+            composable(
+                route = "${Routes.SINGLEALARM}/{alarmId}",
+                arguments = listOf(navArgument("alarmId") { type = NavType.LongType })
+            ) { backStackEntry ->
+                // checks to see if the alarm is to be edit, or create a new one
+                val alarmId = backStackEntry.arguments?.getLong("alarmId") ?: -1
+                SingleAlarmScreen(Modifier, navController,alarmId)
+            }
             composable(Routes.STATISTICS)   { StatisticsScreen(Modifier, navController) }
             composable(Routes.FIGHT)        { FightScreen(Modifier, navController, onAlarmDismiss = null) }
         }
