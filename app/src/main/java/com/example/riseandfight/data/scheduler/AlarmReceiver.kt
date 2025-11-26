@@ -9,6 +9,8 @@ import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.example.riseandfight.R
+import com.example.riseandfight.domain.scheduler.AlarmPlayer
+import com.example.riseandfight.domain.usecases.PlayAlarmPlayerUseCase
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -20,9 +22,8 @@ import javax.inject.Inject
  */
 @AndroidEntryPoint // for hilt to inject the alarm player, android construct this
 class AlarmReceiver : BroadcastReceiver() {
-    // Load in alarm player with hilt
-    @Inject lateinit var alarmPlayer: AlarmPlayer
-
+    @Inject
+    lateinit var playAlarm: PlayAlarmPlayerUseCase // late inject by hilt
     /**
      * Called when the alarm broadcast is received.
      * Extracts the message from the intent and shows a high-priority notification.
@@ -50,7 +51,7 @@ class AlarmReceiver : BroadcastReceiver() {
             .notify(alarmId.toInt(), notification)
         Log.d("androidDebug", "Alarm triggered for id $alarmId")
 
-        alarmPlayer.play() // play custom alarm sound
+        playAlarm.invoke() // play custom alarm sound
     }
 
 

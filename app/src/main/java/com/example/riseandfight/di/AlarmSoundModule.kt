@@ -1,7 +1,8 @@
 package com.example.riseandfight.di
 
 import android.content.Context
-import com.example.riseandfight.data.scheduler.AlarmPlayer
+import com.example.riseandfight.domain.scheduler.AlarmPlayer
+import com.example.riseandfight.data.scheduler.AlarmPlayerImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -16,5 +17,5 @@ object AlarmSoundModule {
     @Singleton
     fun provideAlarmPlayer(
         @ApplicationContext context: Context
-    ): AlarmPlayer = AlarmPlayer(context)
+    ): AlarmPlayer = AlarmPlayerImpl(context)
 }
