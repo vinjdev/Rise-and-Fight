@@ -29,7 +29,7 @@ import com.example.riseandfight.presentation.alarms.AlarmsScreen
 import com.example.riseandfight.presentation.statistics.StatisticsScreen
 
 @Composable
-fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController) {
+fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController, startScreenDestination: String? = null) {
 
     val navItemList = listOf(
         NavItem("Alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
@@ -74,13 +74,13 @@ fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController) 
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Routes.ALARMS,
+            startDestination = startScreenDestination ?: Routes.ALARMS,
             modifier = modifier.padding(innerPadding)
         ) {
             composable(Routes.ALARMS)       { AlarmsScreen(Modifier, navController) }
             composable(Routes.SINGLEALARM)  { SingleAlarmScreen(Modifier, navController) }
             composable(Routes.STATISTICS)   { StatisticsScreen(Modifier, navController) }
-            composable(Routes.FIGHT)        { FightScreen(Modifier, navController) }
+            composable(Routes.FIGHT)        { FightScreen(Modifier, navController, onAlarmDismiss = null) }
         }
     }
 }

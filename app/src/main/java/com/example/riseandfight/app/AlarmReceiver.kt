@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import com.example.riseandfight.core.core_navigation.Routes
 
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -15,8 +16,10 @@ class AlarmReceiver : BroadcastReceiver() {
         createNotificationChannel(context)
 
         // Launch the full-screen alarm activity
-        val fullScreenIntent = Intent(context, AlarmActivity::class.java).apply {
+        val fullScreenIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra("destination", Routes.FIGHT) // Pass the route
+            putExtra("from_alarm", true) // Mark as alarm trigger
         }
 
         val fullScreenPendingIntent = PendingIntent.getActivity(

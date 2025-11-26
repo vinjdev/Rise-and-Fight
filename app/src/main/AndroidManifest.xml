@@ -18,6 +18,8 @@
         <activity
             android:name=".app.MainActivity"
             android:exported="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
             android:theme="@style/Theme.RiseAndFight">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -25,13 +27,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".app.AlarmActivity"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:launchMode="singleInstance"
-            android:showWhenLocked="true"
-            android:turnScreenOn="true" />
-
         <receiver
             android:name=".app.AlarmReceiver"
             android:enabled="true"
