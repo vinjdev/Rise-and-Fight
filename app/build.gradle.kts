@@ -13,7 +13,7 @@ android {
     defaultConfig {
         applicationId = "com.example.riseandfight"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
@@ -32,6 +32,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true // desugaring for api level 24
     }
     kotlinOptions {
         jvmTarget = "17"
@@ -53,6 +54,8 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
+
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4") // for handling api version 24
 
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")

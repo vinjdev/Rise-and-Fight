@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -33,6 +34,7 @@ import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.core.core_ui.composable.ErrorStateView
 import com.example.riseandfight.core.core_ui.composable.LoadingStateView
 import com.example.riseandfight.domain.models.StatModel
+import com.example.riseandfight.domain.usecases.StopAlarmPlayerUseCase
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Calendar
@@ -119,7 +121,7 @@ fun Fight(onSave: (StatModel) -> Unit,
           startAlarm: Date
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    var luxValue by remember { mutableStateOf(0f) }
+    var luxValue by remember { mutableFloatStateOf(0f) }
     var monsterDefeated by remember { mutableStateOf(false) }
     var image = painterResource(R.drawable.monster1)
     val startTask = remember { Calendar.getInstance().time }

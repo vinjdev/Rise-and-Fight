@@ -12,6 +12,8 @@ import com.example.riseandfight.core.core_ui.composable.LoadingStateView
 
 /**viewmodel
  * Displays Single Alarm, to edit and insert to database
+ * Routing depends on alarmScreen
+ * @see AlarmsScreen.kt
  */
 @Composable
 fun SingleAlarmScreen(

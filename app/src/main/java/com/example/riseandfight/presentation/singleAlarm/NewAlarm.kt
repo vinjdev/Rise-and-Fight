@@ -24,6 +24,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -40,6 +41,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavController
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.domain.models.AlarmModel
+import java.util.Calendar
 
 val dayNames = listOf(
     "Monday","Tuesday","Wednesday",
@@ -51,10 +53,12 @@ fun NewAlarm(
     alarm: AlarmModel?,
     onSave: (AlarmModel) -> Unit
 ) {
+    val currentTime = Calendar.getInstance()
+
     // checks to see if alarm id is changed, then is re remembered
     key(alarm?.id ?: -1L) { // -1 = a new alarm
-        var hour by remember { mutableIntStateOf(alarm?.hour ?: 7) }
-        var minute by remember { mutableIntStateOf(alarm?.minute ?: 0) }
+        var hour by remember { mutableIntStateOf(alarm?.hour ?: currentTime.get(Calendar.HOUR_OF_DAY)) }
+        var minute by remember { mutableIntStateOf(alarm?.minute ?: currentTime.get(Calendar.MINUTE)) }
         var enabled by remember { mutableStateOf(alarm?.enabled ?: true) }
         var label by remember { mutableStateOf(alarm?.label ?: "") }
 
@@ -119,7 +123,7 @@ fun NewAlarm(
                     )
                 }
             }
-            TimePickerSimple(
+            TimePickerInput(
                 hour,
                 minute,
                 onTimeChanged = { h, m ->
@@ -182,9 +186,9 @@ fun NewAlarm(
 }
 
 @Composable
-fun TimePickerSimple(
-    hour: Int = 7,
-    minute: Int = 0,
+fun TimePickerInput(
+    hour: Int,
+    minute: Int,
     onTimeChanged: (Int, Int) -> Unit
 ) {
     AndroidView(
@@ -205,5 +209,3 @@ fun TimePickerSimple(
         }
     )
 }
-
-fun Boolean.toInt() = if (this) 1 else 0
