@@ -46,7 +46,7 @@ import kotlin.random.Random
 fun FightScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
-    viewModel: StatViewModel = hiltViewModel()
+    viewModel: FightViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
     val cs = MaterialTheme.colorScheme
@@ -69,6 +69,7 @@ fun FightScreen(
                         onSave = { stat ->
                             viewModel.insertStat(stat)
                         },
+                        onStopAlarm = viewModel::stopAlarm,
                         onBack = { isAlarmScreen = true },
                         navController,
                         startAlarm
@@ -80,7 +81,10 @@ fun FightScreen(
 }
 
 @Composable
-fun Alarm(onFight: () -> Unit, navController: NavController) {
+fun Alarm(
+    onFight: () -> Unit,
+    navController: NavController,
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -116,6 +120,7 @@ fun Alarm(onFight: () -> Unit, navController: NavController) {
 
 @Composable
 fun Fight(onSave: (StatModel) -> Unit,
+          onStopAlarm: () -> Unit,
           onBack: () -> Unit,
           navController: NavController,
           startAlarm: Date
@@ -125,6 +130,10 @@ fun Fight(onSave: (StatModel) -> Unit,
     var monsterDefeated by remember { mutableStateOf(false) }
     var image = painterResource(R.drawable.monster1)
     val startTask = remember { Calendar.getInstance().time }
+
+    if (monsterDefeated) { // Stop alarm player when on defeat
+        onStopAlarm()
+    }
 
     val sensorType = remember { Random.nextInt(0, 3) }
     when(sensorType) {

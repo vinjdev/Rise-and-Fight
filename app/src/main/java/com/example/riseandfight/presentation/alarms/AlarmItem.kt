@@ -57,8 +57,8 @@ fun AlarmItem(
     ) {
         Row(
             modifier = Modifier
-                .background(cs.surfaceDim, shape = RoundedCornerShape(12.dp))
-                .padding(8.dp)
+                .background(cs.surfaceDim, shape = RoundedCornerShape(15.dp))
+                .padding(10.dp)
         ) {
             Column {
                 Row(

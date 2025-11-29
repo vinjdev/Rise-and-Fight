@@ -51,14 +51,14 @@ class AlarmViewModel @Inject constructor(
     fun toggleAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
             try {
-                updateAlarmUseCase.invoke(alarm)
+                updateAlarmUseCase(alarm)
 
                 // update or cancels the alarm scheduler
                 // Does NOT cancel the alarm. This is handeled in FightScreen.kt
                 if (alarm.enabled) {
-                    setAlarmUseCase.invoke(alarm.id, alarm.toMillisInMillis(), "Time to fight!")
+                    setAlarmUseCase(alarm.id, alarm.toMillisInMillis(), "Time to fight!")
                 } else {
-                    cancelAlarmUseCase.invoke(alarm.id)
+                    cancelAlarmUseCase(alarm.id)
                 }
                 _uiState.value = _uiState.value.copy(isLoading = false)
             } catch (e: Exception) {
@@ -72,7 +72,7 @@ class AlarmViewModel @Inject constructor(
     fun deleteAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
             try {
-                deleteAlarmUseCase.invoke(alarm)
+                deleteAlarmUseCase(alarm)
                 val updatedList = _uiState.value.alarms.filter { it.id != alarm.id }
                 _uiState.value = _uiState.value.copy(
                     alarms = updatedList,

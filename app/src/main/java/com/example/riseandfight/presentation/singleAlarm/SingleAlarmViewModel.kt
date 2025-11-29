@@ -42,7 +42,7 @@ class SingleAlarmViewModel @Inject constructor(
                     Log.d("androidDebug", "alarm insert")
                     alarmId = insertAlarmUseCase.invoke(alarm)
                 } else {
-                    updateAlarmUseCase.invoke(alarm)
+                    updateAlarmUseCase(alarm)
                 }
                 // Alarm scheduling
                 if (alarm.enabled) {
@@ -63,7 +63,7 @@ class SingleAlarmViewModel @Inject constructor(
         if (id == -1L) return // when in new alarm mode
         viewModelScope.launch {
             try {
-                val alarm = getOneAlarmUseCase.invoke(id)
+                val alarm = getOneAlarmUseCase(id)
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     alarm = alarm
