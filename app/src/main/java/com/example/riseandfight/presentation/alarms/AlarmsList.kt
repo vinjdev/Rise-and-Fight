@@ -53,20 +53,19 @@ fun AlarmsList (
             shape = CircleShape,
             contentPadding = PaddingValues(all = 0.dp),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = cs.tertiary,
-                contentColor = cs.onTertiary
+                containerColor = cs.primary,
+                contentColor = cs.onPrimary
             ),
             modifier = Modifier
                 .padding(
                     bottom = 20.dp,
-                    start = 20.dp
+                    start = 0.dp
                 )
                 .size(50.dp)
         ) {
             Icon(
                 Icons.Default.Add,
                 contentDescription = "Add new alarm",
-                tint = cs.onTertiary
             )
         }
         Column(

@@ -1,6 +1,7 @@
 package com.example.riseandfight.presentation.singleAlarm
 
 import android.widget.TimePicker
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -81,7 +83,7 @@ fun NewAlarm(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 10.dp),
+                    .padding(vertical = 15.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -95,7 +97,7 @@ fun NewAlarm(
                 }
                 Text(
                     text = "Set Alarm",
-                    fontSize = 30.sp,
+                    fontSize = 32.sp,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 IconButton(
@@ -140,8 +142,10 @@ fun NewAlarm(
             ) {
                 Button(
                     onClick = { expanded = !expanded },
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
                         .fillMaxWidth()
+                        .padding(20.dp)
                 ) {
                     Text(
                         text = if (days.any { it }) {

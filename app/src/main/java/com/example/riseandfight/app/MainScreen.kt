@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
@@ -34,7 +35,6 @@ import com.example.riseandfight.presentation.statistics.StatisticsScreen
 fun MainScreen(modifier: Modifier = Modifier,
                navController: NavHostController
 ) {
-
     val navItemList = listOf(
         NavItem("alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
         NavItem("statistics", Routes.STATISTICS, Icons.Default.PlayArrow)
@@ -52,8 +52,8 @@ fun MainScreen(modifier: Modifier = Modifier,
             val cs = MaterialTheme.colorScheme
             if (showBottomBar) { // check if condition is true (show/hide bottom-bar)
                 NavigationBar (
-                    containerColor = cs.surface,
-                    contentColor = cs.onSurface
+                    containerColor = cs.surfaceDim,//cs.surface,
+                    contentColor = cs.primary
                 ){
                     navItemList.forEach { item ->
                         NavigationBarItem(
@@ -68,7 +68,8 @@ fun MainScreen(modifier: Modifier = Modifier,
                                 }
                             },
                             icon = { Icon(item.icon, contentDescription = item.label) },
-                            label = { Text(item.label) },
+                            label = {
+                                Text(text = item.label, fontSize = 14.sp) },
                             colors = AppNavBar.itemColors()
                         )
                     }
@@ -81,6 +82,7 @@ fun MainScreen(modifier: Modifier = Modifier,
             startDestination = Routes.ALARMS,
             modifier = modifier.padding(innerPadding)
         ) {
+
             composable(Routes.ALARMS)       { AlarmsScreen(Modifier, navController) }
             composable(
                 route = "${Routes.SINGLEALARM}/{alarmId}",
