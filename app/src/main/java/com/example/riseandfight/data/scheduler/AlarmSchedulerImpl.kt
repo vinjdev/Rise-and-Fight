@@ -4,7 +4,9 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.AlarmClock
 import android.util.Log
 import com.example.riseandfight.domain.scheduler.AlarmScheduler
 import com.example.riseandfight.utils.toReadableTime
@@ -24,7 +26,6 @@ class AlarmSchedulerImpl @Inject constructor(
     // AlarmManager instance for scheduling alarms
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
 
-
     /**
      * Schedules an exact alarm at the specified time that wakes the device if necessary.
      *
@@ -35,17 +36,15 @@ class AlarmSchedulerImpl @Inject constructor(
     override fun schedule(id: Long, time: Long, message: String) {
         Log.d("androidDebug", "Starting scheduling for $id")
         // Create intent targeting AlarmReceiver with the message
-        val intent = Intent(context, AlarmReceiver::class.java).apply {
-            putExtra("message", message)
-            putExtra("alarm_id", id)
-        }
+        val intent = Intent(context, AlarmReceiver::class.java)
+
 
         // Create pending intent for broadcast; flags ensure update and immutability
         val pendingIntent = PendingIntent.getBroadcast(
             context,
             id.toInt(), // unique id for alarm
             intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
         // Schedule exact alarm that allows execution while idle, waking device if needed
@@ -66,6 +65,8 @@ class AlarmSchedulerImpl @Inject constructor(
             )
             Log.d("androidDebug", "Exact alarm scheduled for ${time.toReadableTime()}")
         }
+
+        Log.d("androidDebug", "Alarm is active handler: ${isAppRegisteredAsAlarmApp(context)}")
     }
 
     /**
@@ -85,4 +86,14 @@ class AlarmSchedulerImpl @Inject constructor(
         alarmManager?.cancel(pendingIntent)
         Log.d("androidDebug", "Cancelled alarmId: $id")
     }
+}
+
+fun isAppRegisteredAsAlarmApp(context: Context): Boolean {
+    val pm = context.packageManager
+    val myPackage = context.packageName
+
+    val alarmIntent = Intent(AlarmClock.ACTION_SET_ALARM)
+    val resolved = pm.resolveActivity(alarmIntent, PackageManager.MATCH_DEFAULT_ONLY)
+
+    return resolved?.activityInfo?.packageName == myPackage
 }

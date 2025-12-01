@@ -41,9 +41,7 @@ import com.example.riseandfight.presentation.statistics.StatisticsScreen
  * @param navController The [NavHostController] used for navigation between screens.
  */
 @Composable
-fun MainScreen(modifier: Modifier = Modifier,
-               navController: NavHostController
-) {
+fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController, startScreenDestination: String? = null) {
 
     val navItemList = listOf(
         NavItem("alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
@@ -88,7 +86,7 @@ fun MainScreen(modifier: Modifier = Modifier,
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Routes.ALARMS,
+            startDestination = startScreenDestination ?: Routes.ALARMS,
             modifier = modifier.padding(innerPadding)
         ) {
             composable(Routes.ALARMS)       { AlarmsScreen(Modifier, navController) }
@@ -101,7 +99,7 @@ fun MainScreen(modifier: Modifier = Modifier,
                 SingleAlarmScreen(Modifier, navController,alarmId)
             }
             composable(Routes.STATISTICS)   { StatisticsScreen(Modifier, navController) }
-            composable(Routes.FIGHT)        { FightScreen(Modifier, navController) }
+            composable(Routes.FIGHT)        { FightScreen(Modifier, onAlarmDismiss = null) }
         }
     }
 }

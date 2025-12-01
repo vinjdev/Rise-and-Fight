@@ -6,8 +6,12 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+
+import android.app.KeyguardManager
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -38,6 +42,8 @@ class MainActivity : ComponentActivity() {
      */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Log.d("CREATION", "This was created from the MainActivity")
+
         enableEdgeToEdge()
         requestNotificationPermission()
         requestExactAlarmPermission()
@@ -45,7 +51,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             RiseAndFightTheme {
                 val navController = rememberNavController()
-                MainScreen(navController = navController)
+                MainScreen(
+                    navController = navController,
+                    startScreenDestination = intent.getStringExtra("destination")
+                )
             }
         }
     }
@@ -110,4 +119,6 @@ class MainActivity : ComponentActivity() {
             notificationManager.createNotificationChannel(channel)
         }
     }
+
+
 }
