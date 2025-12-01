@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
@@ -46,10 +47,10 @@ import kotlin.random.Random
 fun FightScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
-    viewModel: FightViewModel = hiltViewModel()
+    viewModel: FightViewModel = hiltViewModel(),
+    onAlarmDismiss: (() -> Unit)? = null
 ) {
     val state by viewModel.uiState.collectAsState()
-    val cs = MaterialTheme.colorScheme
     val startAlarm = Calendar.getInstance().getTime();
 
     when {
@@ -63,7 +64,10 @@ fun FightScreen(
                 color = MaterialTheme.colorScheme.background
             ) {
                 if (isAlarmScreen) {
-                    Alarm(onFight = { isAlarmScreen = false }, navController)
+                    Alarm(
+                        onFight = { isAlarmScreen = false },
+                        onDismiss = onAlarmDismiss
+                    )
                 } else {
                     Fight(
                         onSave = { stat ->
@@ -71,7 +75,6 @@ fun FightScreen(
                         },
                         onStopAlarm = viewModel::stopAlarm,
                         onBack = { isAlarmScreen = true },
-                        navController,
                         startAlarm
                     )
                 }
@@ -83,7 +86,7 @@ fun FightScreen(
 @Composable
 fun Alarm(
     onFight: () -> Unit,
-    navController: NavController,
+    onDismiss: (() -> Unit)? = null
 ) {
     Column(
         modifier = Modifier
@@ -95,7 +98,7 @@ fun Alarm(
         Spacer(modifier = Modifier.height(50.dp))
 
         Button(
-            onClick = { navController.navigate(Routes.ALARMS) },
+            onClick = {  },
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
         ) {
             Text(
@@ -115,6 +118,21 @@ fun Alarm(
                 fontSize =  40.sp
             )
         }
+
+        // Add dismiss button if callback is provided
+
+        onDismiss?.let { dismiss ->
+            Spacer(modifier = Modifier.height(50.dp))
+            Button(
+                onClick = dismiss,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error
+                )
+            ) {
+                Text("Dismiss Alarm")
+            }
+        }
+
     }
 }
 
@@ -122,7 +140,6 @@ fun Alarm(
 fun Fight(onSave: (StatModel) -> Unit,
           onStopAlarm: () -> Unit,
           onBack: () -> Unit,
-          navController: NavController,
           startAlarm: Date
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current

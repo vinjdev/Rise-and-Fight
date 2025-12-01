@@ -6,7 +6,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.core.core_ui.composable.ErrorStateView
 import com.example.riseandfight.core.core_ui.composable.LoadingStateView
 

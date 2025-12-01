@@ -33,8 +33,10 @@ import com.example.riseandfight.presentation.singleAlarm.SingleAlarmScreen
 import com.example.riseandfight.presentation.statistics.StatisticsScreen
 
 @Composable
-fun MainScreen(modifier: Modifier = Modifier,
-               navController: NavHostController
+fun MainScreen(
+    modifier: Modifier = Modifier,
+    navController: NavHostController,
+    startScreenDestination: String? = null
 ) {
     val cs = MaterialTheme.colorScheme
     val navItemList = listOf(
@@ -81,7 +83,7 @@ fun MainScreen(modifier: Modifier = Modifier,
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Routes.ALARMS,
+            startDestination = startScreenDestination ?: Routes.ALARMS,
             modifier = modifier
                 .padding(innerPadding)
                 .background(cs.background)
@@ -97,7 +99,7 @@ fun MainScreen(modifier: Modifier = Modifier,
                 SingleAlarmScreen(Modifier, navController,alarmId)
             }
             composable(Routes.STATISTICS)   { StatisticsScreen(Modifier, navController) }
-            composable(Routes.FIGHT)        { FightScreen(Modifier, navController) }
+            composable(Routes.FIGHT)        { FightScreen(Modifier, onAlarmDismiss = null) }
         }
     }
 }
