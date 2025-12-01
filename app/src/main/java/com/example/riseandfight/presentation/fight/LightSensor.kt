@@ -7,6 +7,16 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.compose.runtime.*
 
+/**
+ * Observes changes in the device's ambient light sensor and triggers a callback with the latest lux value.
+ *
+ * This is a composable that registers a [SensorEventListener] when it enters the composition
+ * and unregisters it automatically when it leaves.
+ *
+ * @param context The Android context used to access the [SensorManager].
+ * @param onLightChange Callback invoked whenever the ambient light sensor detects a change.
+ * Receives the current light level in lux.
+ */
 @Composable
 fun rememberLight(
     context: Context,

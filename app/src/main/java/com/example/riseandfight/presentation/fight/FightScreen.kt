@@ -39,7 +39,16 @@ import java.util.Calendar
 import java.util.Date
 import kotlin.random.Random
 
-
+/**
+ * Main composable for the Fight screen.
+ *
+ * Shows either the alarm screen with "Snooze" and "Battle" buttons, or the interactive fight screen.
+ * Handles saving of statistics when the fight is completed.
+ *
+ * @param modifier Compose modifier for styling and layout.
+ * @param navController Navigation controller for moving between screens.
+ * @param viewModel ViewModel providing the fight statistics state.
+ */
 @Composable
 fun FightScreen(
     modifier: Modifier = Modifier,
@@ -77,6 +86,14 @@ fun FightScreen(
     }
 }
 
+/**
+ * Composable representing the initial alarm screen before the fight starts.
+ *
+ * Displays buttons to snooze or start the battle.
+ *
+ * @param onFight Lambda called when the battle is started.
+ * @param navController Navigation controller for moving to the alarms screen.
+ */
 @Composable
 fun Alarm(onFight: () -> Unit, navController: NavController) {
     Column(
@@ -112,6 +129,17 @@ fun Alarm(onFight: () -> Unit, navController: NavController) {
     }
 }
 
+/**
+ * Composable for the interactive fight screen where the user defeats a monster.
+ *
+ * Supports different types of tasks (shake, rotate, or light sensor).
+ * Saves statistics when the fight is completed.
+ *
+ * @param onSave Lambda called to save statistics after fight completion.
+ * @param onBack Lambda called when the user wants to return to the alarm screen.
+ * @param navController Navigation controller (not used directly here, passed for consistency).
+ * @param startAlarm The time the alarm started, used to calculate alarm duration.
+ */
 @Composable
 fun Fight(onSave: (StatModel) -> Unit,
           onBack: () -> Unit,

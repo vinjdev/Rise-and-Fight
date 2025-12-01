@@ -11,18 +11,41 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/**
+ * UI state for the statistics screen.
+ *
+ * @property isLoading True if a stat insertion operation is in progress.
+ * @property error Error message if an exception occurs during insertion, null otherwise.
+ */
 data class StatUiState (
     val isLoading: Boolean = false,
     val error: String? = null
 )
 
+/**
+ * ViewModel for handling statistics related to fights.
+ *
+ * Responsible for inserting statistics using the domain use case and exposing UI state.
+ *
+ * @property insertStatUseCase Use case to insert a [StatModel] into the repository.
+ */
 @HiltViewModel
 class StatViewModel @Inject constructor(
     private val insertStatUseCase: InsertStatUseCase
 ) : ViewModel() {
+    /** Backing state for UI */
     private val _uiState = MutableStateFlow(StatUiState())
+
+    /** Public state exposed to UI */
     val uiState: StateFlow<StatUiState> = _uiState
 
+    /**
+     * Inserts a new [StatModel] into the repository.
+     *
+     * Updates [_uiState] to reflect loading state and any errors.
+     *
+     * @param stat The statistic to insert.
+     */
     fun insertStat(stat: StatModel) {
         viewModelScope.launch {
             try {

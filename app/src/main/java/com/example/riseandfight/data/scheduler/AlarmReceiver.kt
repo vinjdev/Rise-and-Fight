@@ -16,17 +16,30 @@ import javax.inject.Inject
 
 /**
  * BroadcastReceiver that handles alarm broadcasts by displaying a notification.
- * Triggered when an alarm scheduled by AlarmSchedulerImpl fires.
  *
- * Enabled through android manifest
+ * Triggered when an alarm scheduled by [AlarmSchedulerImpl] fires.
+ * The receiver is enabled through the Android manifest.
+ *
+ * Uses [PlayAlarmPlayerUseCase] to play the alarm sound when triggered.
  */
 @AndroidEntryPoint // for hilt to inject the alarm player, android construct this
 class AlarmReceiver : BroadcastReceiver() {
+    /**
+     * Late-injected [PlayAlarmPlayerUseCase] to play the alarm sound.
+     */
     @Inject
     lateinit var playAlarm: PlayAlarmPlayerUseCase // late inject by hilt
+
     /**
      * Called when the alarm broadcast is received.
-     * Extracts the message from the intent and shows a high-priority notification.
+     *
+     * Extracts the message and alarm ID from the [Intent], displays a high-priority
+     * notification, and triggers the alarm sound.
+     *
+     * @param context The [Context] in which the receiver is running.
+     * @param intent The [Intent] received, containing optional extras:
+     *  - "message": Custom alarm message (default: "Alarm!")
+     *  - "alarm_id": Unique identifier for the alarm (default: 0L)
      */
     @Suppress("MissingPermission") // The error is wrong in this context
     override fun onReceive(context: Context, intent: Intent) {

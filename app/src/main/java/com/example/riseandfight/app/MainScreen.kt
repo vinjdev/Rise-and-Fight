@@ -30,6 +30,16 @@ import com.example.riseandfight.presentation.fight.FightScreen
 import com.example.riseandfight.presentation.singleAlarm.SingleAlarmScreen
 import com.example.riseandfight.presentation.statistics.StatisticsScreen
 
+/**
+ * The main screen of the app that sets up a bottom navigation bar and manages
+ * the navigation graph for top-level destinations.
+ *
+ * This composable wraps the app content in a [Scaffold] that conditionally
+ * displays a bottom navigation bar depending on the currently active route.
+ *
+ * @param modifier Optional [Modifier] for adjusting the layout.
+ * @param navController The [NavHostController] used for navigation between screens.
+ */
 @Composable
 fun MainScreen(modifier: Modifier = Modifier,
                navController: NavHostController
@@ -95,6 +105,16 @@ fun MainScreen(modifier: Modifier = Modifier,
         }
     }
 }
+
+/**
+ * Helper extension to check whether this [NavDestination] belongs to
+ * a navigation hierarchy that includes the given route.
+ *
+ * @receiver The current [NavDestination], nullable.
+ * @param route The route to check against the destination hierarchy.
+ * @return `true` if the destination or any of its parents match [route],
+ *         `false` otherwise.
+ */
 private fun NavDestination?.isOnRoute(route: String): Boolean {
     if (this == null) return false
     return hierarchy.any { it.route == route }

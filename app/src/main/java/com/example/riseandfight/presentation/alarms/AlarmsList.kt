@@ -25,6 +25,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.riseandfight.domain.models.AlarmModel
 
+/**
+ * Composable displaying a list of alarms with an optional add button at the top.
+ *
+ * Each alarm is rendered using [AlarmItem] and can be toggled, clicked for editing,
+ * or deleted. The list is scrollable and constrained in width for larger screens.
+ *
+ * @param alarms List of [AlarmModel] items to display.
+ * @param onAdd Lambda invoked when the add button is clicked to add a new alarm.
+ * @param onToggle Lambda invoked when an alarm's enabled state changes; receives the updated [AlarmModel].
+ * @param onAlarmClick Lambda invoked when an alarm item is clicked; receives the clicked [AlarmModel].
+ * @param onDelete Lambda invoked when an alarm is deleted; receives the deleted [AlarmModel].
+ */
 @Composable
 fun AlarmsList (
     alarms: List<AlarmModel>,
