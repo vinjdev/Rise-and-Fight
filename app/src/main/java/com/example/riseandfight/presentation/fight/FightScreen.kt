@@ -46,14 +46,11 @@ import java.util.Date
 @Composable
 fun FightScreen(
     modifier: Modifier = Modifier,
-    navController: NavController,
     viewModel: StatViewModel = hiltViewModel(),
     onAlarmDismiss: (() -> Unit)? = null
 ) {
     val state by viewModel.uiState.collectAsState()
-    val cs = MaterialTheme.colorScheme
     val startAlarm = Calendar.getInstance().getTime();
-    val context = LocalContext.current // Get context directly
 
     when {
         state.isLoading -> LoadingStateView()
@@ -66,14 +63,16 @@ fun FightScreen(
                 color = MaterialTheme.colorScheme.background
             ) {
                 if (isAlarmScreen) {
-                    Alarm(onFight = { isAlarmScreen = false }, navController)
+                    Alarm(
+                        onFight = { isAlarmScreen = false },
+                        onDismiss = onAlarmDismiss
+                    )
                 } else {
                     Fight(
                         onSave = { stat ->
                             viewModel.insertStat(stat)
                         },
                         onBack = { isAlarmScreen = true },
-                        navController,
                         startAlarm
                     )
                 }
@@ -84,7 +83,6 @@ fun FightScreen(
 
 @Composable
 fun Alarm(onFight: () -> Unit,
-          navController: NavController,
           onDismiss: (() -> Unit)? = null
 ) {
     Column(
@@ -97,7 +95,7 @@ fun Alarm(onFight: () -> Unit,
         Spacer(modifier = Modifier.height(50.dp))
 
         Button(
-            onClick = { navController.navigate(Routes.ALARMS) },
+            onClick = {  },
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
         ) {
             Text(
@@ -121,7 +119,7 @@ fun Alarm(onFight: () -> Unit,
         // Add dismiss button if callback is provided
 
         onDismiss?.let { dismiss ->
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(50.dp))
             Button(
                 onClick = dismiss,
                 colors = ButtonDefaults.buttonColors(
@@ -138,7 +136,6 @@ fun Alarm(onFight: () -> Unit,
 @Composable
 fun Fight(onSave: (StatModel) -> Unit,
           onBack: () -> Unit,
-          navController: NavController,
           startAlarm: Date
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current

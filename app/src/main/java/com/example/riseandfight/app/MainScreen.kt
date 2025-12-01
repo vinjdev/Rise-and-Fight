@@ -89,7 +89,7 @@ fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController, 
                 SingleAlarmScreen(Modifier, navController,alarmId)
             }
             composable(Routes.STATISTICS)   { StatisticsScreen(Modifier, navController) }
-            composable(Routes.FIGHT)        { FightScreen(Modifier, navController, onAlarmDismiss = null) }
+            composable(Routes.FIGHT)        { FightScreen(Modifier, onAlarmDismiss = null) }
         }
     }
 }
