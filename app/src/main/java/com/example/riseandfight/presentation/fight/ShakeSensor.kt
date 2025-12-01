@@ -30,7 +30,7 @@ fun rememberAccelerometer(
 
                     // If shake is strong enough and not too frequent
                     val now = System.currentTimeMillis()
-                    if (delta > 5 && now - lastTime > 1000) {
+                    if (delta > 25 && now - lastTime > 1000) {
                         lastTime = now
                         onShake()
                     }
