@@ -2,7 +2,7 @@ package com.example.riseandfight.core.core_ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val SunriseYellow = Color(0xFFFFC107)   // primary highlight (sun glow)
+val SunriseYellow = Color(0xFFFFD54F)   // primary highlight (sun glow)
 val SunriseOrange = Color(0xFFFF9800)   // secondary action
 val DeepSun = Color(0xFFFF5722)         // accents, delete, alarms
 val SoftCream = Color(0xFFFFF8E1)       // background (light mode)

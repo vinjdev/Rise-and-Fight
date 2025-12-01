@@ -53,9 +53,8 @@ fun MainScreen(modifier: Modifier = Modifier,
             val cs = MaterialTheme.colorScheme
             if (showBottomBar) { // check if condition is true (show/hide bottom-bar)
                 NavigationBar (
-                    containerColor = cs.surface,//cs.surface,
+                    containerColor = cs.surface,
                     contentColor = cs.onSurface,
-                    tonalElevation = 0.dp
                 ){
                     navItemList.forEach { item ->
                         NavigationBarItem(
