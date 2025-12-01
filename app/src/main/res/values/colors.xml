@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="sunrise_primary">#FFFFD54F</color>
+    <color name="sunrise_primary">#FFD6A99D</color>
 
-    <!-- Dark mode accent (TimePicker in dark mode) -->
-    <color name="sunrise_secondary">#2E3A4A</color>
+    <color name="sunrise_secondary">#FF2E3A4A</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>

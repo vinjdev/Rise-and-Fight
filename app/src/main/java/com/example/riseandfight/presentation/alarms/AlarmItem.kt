@@ -86,7 +86,7 @@ fun AlarmItem(
                             },
                             colors = SwitchDefaults.colors(
                                 checkedThumbColor = cs.primary,
-                                checkedTrackColor = cs.primary.copy(alpha = 0.4f),
+                                checkedTrackColor = cs.primary.copy(0.2f),
                                 uncheckedThumbColor = cs.onSurfaceVariant,
                                 uncheckedTrackColor = cs.surfaceVariant
                             )

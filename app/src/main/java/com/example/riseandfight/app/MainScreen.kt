@@ -1,6 +1,7 @@
 // MainScreen.kt
 package com.example.riseandfight.app
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
@@ -36,6 +37,7 @@ import com.example.riseandfight.presentation.statistics.StatisticsScreen
 fun MainScreen(modifier: Modifier = Modifier,
                navController: NavHostController
 ) {
+    val cs = MaterialTheme.colorScheme
     val navItemList = listOf(
         NavItem("alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
         NavItem("statistics", Routes.STATISTICS, Icons.Default.PlayArrow)
@@ -49,8 +51,8 @@ fun MainScreen(modifier: Modifier = Modifier,
 
 
     Scaffold(
+        modifier = modifier.background(cs.background),
         bottomBar = {
-            val cs = MaterialTheme.colorScheme
             if (showBottomBar) { // check if condition is true (show/hide bottom-bar)
                 NavigationBar (
                     containerColor = cs.surface,
@@ -81,7 +83,9 @@ fun MainScreen(modifier: Modifier = Modifier,
         NavHost(
             navController = navController,
             startDestination = Routes.ALARMS,
-            modifier = modifier.padding(innerPadding)
+            modifier = modifier
+                .padding(innerPadding)
+                .background(cs.background)
         ) {
 
             composable(Routes.ALARMS)       { AlarmsScreen(Modifier, navController) }
