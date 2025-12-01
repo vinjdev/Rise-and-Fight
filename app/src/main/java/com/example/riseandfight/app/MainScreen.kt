@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -52,8 +53,9 @@ fun MainScreen(modifier: Modifier = Modifier,
             val cs = MaterialTheme.colorScheme
             if (showBottomBar) { // check if condition is true (show/hide bottom-bar)
                 NavigationBar (
-                    containerColor = cs.surfaceDim,//cs.surface,
-                    contentColor = cs.primary
+                    containerColor = cs.surface,//cs.surface,
+                    contentColor = cs.onSurface,
+                    tonalElevation = 0.dp
                 ){
                     navItemList.forEach { item ->
                         NavigationBarItem(

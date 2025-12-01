@@ -57,7 +57,10 @@ fun AlarmItem(
     ) {
         Row(
             modifier = Modifier
-                .background(cs.surfaceDim, shape = RoundedCornerShape(20.dp))
+                .background(
+                    color = cs.surface,
+                    shape = RoundedCornerShape(20.dp),
+                )
                 .padding(15.dp)
         ) {
             Column {
@@ -69,7 +72,6 @@ fun AlarmItem(
                     Text(
                         text = time,
                         fontSize = 40.sp,
-                        color = cs.onBackground
                     )
                     Row(
                         verticalAlignment = Alignment.CenterVertically,

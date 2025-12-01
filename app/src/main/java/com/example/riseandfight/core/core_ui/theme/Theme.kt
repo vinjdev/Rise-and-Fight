@@ -10,28 +10,41 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = SunriseYellow,
+    onPrimary = TextDark, // still readable on yellow
+
+    secondary = SunriseOrange,
+    onSecondary = TextDark,
+
+    tertiary = DeepSun,
+    onTertiary = TextLight,
+
+    background = MidnightBlue,
+    onBackground = TextLight,
+
+    surface = SteelGrey,
+    onSurface = TextLight
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = SunriseYellow,
+    onPrimary = TextDark,
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
+    secondary = SunriseOrange,
+    onSecondary = TextDark,
+
+    tertiary = DeepSun,
     onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+
+    background = SoftCream,
+    onBackground = TextDark,
+
+    surface = CardGrey,
+    onSurface = TextDark
 )
 
 @Composable
@@ -67,13 +80,13 @@ object AppNavBar {
     fun itemColors(): NavigationBarItemColors {
         val cs = MaterialTheme.colorScheme      // "cs" is short for "ColorScheme"
         return NavigationBarItemDefaults.colors(
-            selectedIconColor = cs.onSecondaryContainer,
-            selectedTextColor = cs.onSurfaceVariant,
-            indicatorColor = cs.background,
-            unselectedIconColor = cs.onSurfaceVariant,
-            unselectedTextColor = cs.onSurfaceVariant,
-            disabledIconColor = cs.onSurface.copy(alpha = 0.38f),
-            disabledTextColor = cs.onSurface.copy(alpha = 0.38f)
+            selectedIconColor = cs.onPrimary,
+            selectedTextColor = cs.onPrimary,
+            indicatorColor = cs.primary,
+            unselectedIconColor = cs.onSurface.copy(alpha = 0.7f),
+            unselectedTextColor = cs.onSurface.copy(alpha = 0.7f),
+            disabledIconColor = cs.onSurface.copy(alpha = 0.3f),
+            disabledTextColor = cs.onSurface.copy(alpha = 0.3f)
         )
     }
 }

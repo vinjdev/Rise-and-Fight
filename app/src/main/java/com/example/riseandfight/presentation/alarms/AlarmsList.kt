@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,19 +49,16 @@ fun AlarmsList (
                 .padding(bottom = 20.dp),
             fontSize = 40.sp
         )
-        OutlinedButton(
+        Button(
             onClick = onAdd,
             shape = CircleShape,
             contentPadding = PaddingValues(all = 0.dp),
-            colors = ButtonDefaults.outlinedButtonColors(
+            colors = ButtonDefaults.buttonColors(
                 containerColor = cs.primary,
                 contentColor = cs.onPrimary
             ),
             modifier = Modifier
-                .padding(
-                    bottom = 20.dp,
-                    start = 0.dp
-                )
+                .padding(bottom = 20.dp)
                 .size(50.dp)
         ) {
             Icon(
