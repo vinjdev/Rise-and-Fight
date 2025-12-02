@@ -10,21 +10,33 @@ import javax.inject.Inject
 /*
 *   Alarm player
 * */
+const val ONE_TIME_SOUND_VOLUME = 1.0f
+
 class AlarmPlayerImpl @Inject constructor(
     private val context: Context
 ) : AlarmPlayer {
     private var mediaPlayer: MediaPlayer? = null
 
-    override fun play() {
-        stop()
+    override fun playAlarm() {
+        stopAlarm()
         mediaPlayer = MediaPlayer.create(context, R.raw.pipes)
         mediaPlayer?.isLooping = true
         mediaPlayer?.start()
     }
 
-    override fun stop() {
+    override fun stopAlarm() {
         mediaPlayer?.stop()
         mediaPlayer?.release()
         mediaPlayer = null
+    }
+
+    override fun playOneTimeSound() {
+        stopAlarm()
+        val mediaPlayer = MediaPlayer.create(context, R.raw.check)
+        mediaPlayer.setOnCompletionListener { mp ->
+            mp.release()
+        }
+        mediaPlayer.setVolume(ONE_TIME_SOUND_VOLUME, ONE_TIME_SOUND_VOLUME)
+        mediaPlayer?.start()
     }
 }

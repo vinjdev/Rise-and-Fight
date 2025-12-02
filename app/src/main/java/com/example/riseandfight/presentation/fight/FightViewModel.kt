@@ -5,7 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.riseandfight.domain.models.AlarmModel
 import com.example.riseandfight.domain.models.StatModel
 import com.example.riseandfight.domain.usecases.InsertStatUseCase
-import com.example.riseandfight.domain.usecases.StopAlarmPlayerUseCase
+import com.example.riseandfight.domain.usecases.sound.PlayOneTimeSuccess
+import com.example.riseandfight.domain.usecases.sound.StopAlarmPlayerUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,7 +21,8 @@ data class FightUiState (
 @HiltViewModel
 class FightViewModel @Inject constructor(
     private val insertStatUseCase: InsertStatUseCase,
-    private val stopAlarmPlayerUseCase: StopAlarmPlayerUseCase
+    private val stopAlarmPlayerUseCase: StopAlarmPlayerUseCase,
+    private val playOneTimeSuccess: PlayOneTimeSuccess
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(FightUiState())
     val uiState: StateFlow<FightUiState> = _uiState
@@ -35,10 +37,14 @@ class FightViewModel @Inject constructor(
             }
         }
     }
-
+    fun playSuccess() {
+        viewModelScope.launch {
+            playOneTimeSuccess()
+        }
+    }
     fun stopAlarm() {
         viewModelScope.launch {
-            stopAlarmPlayerUseCase
+            stopAlarmPlayerUseCase()
         }
     }
 

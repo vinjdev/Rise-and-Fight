@@ -6,7 +6,7 @@ import android.content.Intent
 import androidx.core.content.ContextCompat
 import com.example.riseandfight.app.AlarmService
 import com.example.riseandfight.domain.scheduler.AlarmPlayer
-import com.example.riseandfight.domain.usecases.PlayAlarmPlayerUseCase
+import com.example.riseandfight.domain.usecases.sound.PlayAlarmPlayerUseCase
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

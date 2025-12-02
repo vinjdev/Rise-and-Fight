@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import com.example.riseandfight.presentation.fight.FightScreen
 import android.util.Log
 import androidx.navigation.compose.rememberNavController
+import com.example.riseandfight.core.core_ui.theme.RiseAndFightTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -21,13 +22,13 @@ class AlarmActivity : ComponentActivity() {
         setTurnScreenOn(true)
 
         setContent {
-            val navController = rememberNavController()
-            FightScreen(
-                navController = navController,
-                onAlarmDismiss = { finish() }
-            )
+            RiseAndFightTheme {
+                val navController = rememberNavController()
+                FightScreen(
+                    navController = navController,
+                    onAlarmDismiss = { finish() }
+                )
+            }
         }
-
     }
-
 }

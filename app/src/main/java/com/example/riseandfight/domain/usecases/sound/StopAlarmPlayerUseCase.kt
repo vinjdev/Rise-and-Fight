@@ -1,4 +1,4 @@
-package com.example.riseandfight.domain.usecases
+package com.example.riseandfight.domain.usecases.sound
 
 import com.example.riseandfight.domain.scheduler.AlarmPlayer
 import javax.inject.Inject
@@ -6,5 +6,5 @@ import javax.inject.Inject
 class StopAlarmPlayerUseCase @Inject constructor(
     private val alarmPlayer: AlarmPlayer
 ){
-    operator fun invoke() = alarmPlayer.stop()
+    operator fun invoke() = alarmPlayer.stopAlarm()
 }
