@@ -4,6 +4,7 @@ import android.app.ActivityOptions
 import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
+import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 
@@ -18,15 +19,19 @@ class AlarmService : Service() {
             putExtra("alarm_id", alarmId)
         }
 
-        val options = ActivityOptions.makeBasic().apply {
-            setPendingIntentCreatorBackgroundActivityStartMode(
+        // Background activity permission
+        val options = ActivityOptions.makeBasic()
+
+        // Android added activity restrictions for SDK 34
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            options.setPendingIntentCreatorBackgroundActivityStartMode(
                 ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
             )
         }
 
         val fullScreenPendingIntent = PendingIntent.getActivity(
             this,
-            alarmId!!.toInt(),
+            alarmId!!,
             fullScreenIntent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             options.toBundle()

@@ -8,12 +8,12 @@ plugins {
 
 android {
     namespace = "com.example.riseandfight"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.riseandfight"
-        minSdk = 24
-        targetSdk = 35
+        minSdk = 27
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
