@@ -8,12 +8,12 @@ plugins {
 
 android {
     namespace = "com.example.riseandfight"
-    compileSdk = 36
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.riseandfight"
         minSdk = 27
-        targetSdk = 36
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
@@ -45,9 +45,9 @@ android {
 dependencies {
     val room_version = "2.8.3"
 
-    implementation(libs.androidx.core.ktx)
+    implementation("androidx.core:core:1.15.0")
     implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.activity.compose)
+    implementation("androidx.activity:activity-ktx:1.9.0")
     implementation(platform(libs.androidx.compose.bom))
 
     implementation(libs.androidx.ui)

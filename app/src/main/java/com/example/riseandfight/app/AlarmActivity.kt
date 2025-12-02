@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import com.example.riseandfight.presentation.fight.FightScreen
 import android.util.Log
+import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -16,16 +17,13 @@ class AlarmActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         // Wake screen on lock
-        window.addFlags(
-            android.view.WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                    android.view.WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
-        )
-
         setShowWhenLocked(true)
         setTurnScreenOn(true)
 
         setContent {
+            val navController = rememberNavController()
             FightScreen(
+                navController = navController,
                 onAlarmDismiss = { finish() }
             )
         }
