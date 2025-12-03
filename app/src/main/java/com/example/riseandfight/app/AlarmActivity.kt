@@ -1,10 +1,13 @@
 package com.example.riseandfight.app
 
+import android.app.NotificationManager
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import com.example.riseandfight.presentation.fight.FightScreen
 import android.util.Log
+import androidx.core.app.ServiceCompat.stopForeground
 import androidx.navigation.compose.rememberNavController
 import com.example.riseandfight.core.core_ui.theme.RiseAndFightTheme
 import com.example.riseandfight.domain.usecases.sound.PlayOneTimeDismiss
@@ -58,9 +61,20 @@ class AlarmActivity : ComponentActivity() {
                     alarmId = alarmId,
                     onAlarmDismiss = {
                         playDismiss()
+                        // Stop service
+                        stopService(Intent(this, AlarmService::class.java))
+
+                        // Cancel notification so it no longer appears or opens anything
+                        val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+                        nm.cancel(1)
                         finish()
                     },
                     onSnooze = {
+                        stopService(Intent(this, AlarmService::class.java))
+
+                        // Cancel notification so it no longer appears or opens anything
+                        val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+                        nm.cancel(1)
                         finish()
                     }
                 )

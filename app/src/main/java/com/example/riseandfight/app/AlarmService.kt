@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 
 /**
  * Foreground service responsible for triggering the alarm UI and
@@ -80,6 +81,12 @@ class AlarmService : Service() {
         startForeground(1, notification)
 
         return START_STICKY
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        stopForeground(true) // removes the notification
+        Log.d("androidDebug", "AlarmService destroyed, foreground stopped")
     }
 
 
