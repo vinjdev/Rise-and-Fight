@@ -88,6 +88,15 @@ class AlarmSchedulerImpl @Inject constructor(
     }
 }
 
+/**
+ * Checks whether the current app is registered as the system's default alarm app.
+ *
+ * This is determined by resolving the `ACTION_SET_ALARM` intent and comparing
+ * the resulting activity’s package name with the application's package name.
+ *
+ * @param context The context used to access package and system services.
+ * @return `true` if this app is the registered alarm app, `false` otherwise.
+ */
 fun isAppRegisteredAsAlarmApp(context: Context): Boolean {
     val pm = context.packageManager
     val myPackage = context.packageName
