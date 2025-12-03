@@ -36,7 +36,9 @@ class AlarmSchedulerImpl @Inject constructor(
     override fun schedule(id: Long, time: Long, message: String) {
         Log.d("androidDebug", "Starting scheduling for $id")
         // Create intent targeting AlarmReceiver with the message
-        val intent = Intent(context, AlarmReceiver::class.java)
+        val intent = Intent(context, AlarmReceiver::class.java).apply {
+            putExtra("alarm_id", id)
+        }
 
 
         // Create pending intent for broadcast; flags ensure update and immutability
