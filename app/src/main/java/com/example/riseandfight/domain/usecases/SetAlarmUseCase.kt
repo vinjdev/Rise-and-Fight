@@ -14,4 +14,6 @@ class SetAlarmUseCase @Inject constructor(
     private val scheduler: AlarmScheduler
 ){
     operator fun invoke(id: Long, time: Long, msg: String) {
+        scheduler.schedule(id,time,msg)
+    }
 }
