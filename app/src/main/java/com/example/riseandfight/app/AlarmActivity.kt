@@ -8,6 +8,7 @@ import android.util.Log
 import androidx.navigation.compose.rememberNavController
 import com.example.riseandfight.core.core_ui.theme.RiseAndFightTheme
 import com.example.riseandfight.domain.usecases.sound.PlayOneTimeDismiss
+import com.example.riseandfight.presentation.fight.HandleFightScreen
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -41,8 +42,9 @@ class AlarmActivity : ComponentActivity() {
         Log.d("androidDebug", "Alarm Activity created")
         super.onCreate(savedInstanceState)
 
+        val alarmId = intent.getIntExtra("alarm_id", -1)
+        Log.d("androidDebug", "alarm activity found id: $alarmId")
         // Wake screen on lock
-
         setShowWhenLocked(true)
         setTurnScreenOn(true)
 
@@ -51,10 +53,14 @@ class AlarmActivity : ComponentActivity() {
         setContent {
             RiseAndFightTheme {
                 val navController = rememberNavController()
-                FightScreen(
+                HandleFightScreen(
                     navController = navController,
+                    alarmId = alarmId,
                     onAlarmDismiss = {
                         playDismiss()
+                        finish()
+                    },
+                    onSnooze = {
                         finish()
                     }
                 )

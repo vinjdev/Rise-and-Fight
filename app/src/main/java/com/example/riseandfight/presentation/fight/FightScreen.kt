@@ -63,14 +63,17 @@ import kotlin.random.Random
  * @param onAlarmDismiss Optional callback invoked when the alarm is dismissed.
  */
 @Composable
-fun FightScreen(
+fun HandleFightScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
     viewModel: FightViewModel = hiltViewModel(),
-    onAlarmDismiss: (() -> Unit)? = null
+    alarmId: Int,
+    onAlarmDismiss: (() -> Unit)? = null,
+    onSnooze: (() -> Unit)? = null
 ) {
     val state by viewModel.uiState.collectAsState()
-    val startAlarm = Calendar.getInstance().getTime();
+    val startAlarm = Calendar.getInstance().getTime()
+
 
     when {
         state.isLoading -> LoadingStateView()
@@ -85,7 +88,11 @@ fun FightScreen(
                 if (isAlarmScreen) {
                     AlarmRingScreen(
                         onFight = { isAlarmScreen = false },
-                        onSnooze = {  }, // TODO: Fix snooze
+                        onSnooze = {
+                            viewModel.handleSnooze(alarmId)
+                            viewModel.stopAlarm()
+                            onSnooze?.invoke()
+                        },
                         onDismiss = onAlarmDismiss
                     )
                 } else {
