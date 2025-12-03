@@ -35,7 +35,6 @@ fun AlarmsScreen(
     navController: NavController,
     viewModel: AlarmViewModel = hiltViewModel()
 ) {
-    val context = LocalContext.current
     val state by viewModel.uiState.collectAsState()
 
     when {
