@@ -1,4 +1,4 @@
-package com.example.riseandfight
+package com.example.riseandfight.domain
 
 import com.example.riseandfight.domain.models.AlarmModel
 import com.example.riseandfight.domain.repositories.AlarmRepository
