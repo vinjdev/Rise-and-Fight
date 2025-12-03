@@ -4,7 +4,6 @@ import android.widget.TimePicker
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,10 +11,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -23,7 +19,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -41,10 +36,21 @@ import androidx.navigation.NavController
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.domain.models.AlarmModel
 
+/**
+ * Names of the days of the week used for alarm repetition display.
+ */
 val dayNames = listOf(
     "Monday","Tuesday","Wednesday",
     "Thursday","Friday","Saturday","Sunday"
 )
+
+/**
+ * Composable screen for creating or editing a single alarm.
+ *
+ * @param navController Navigation controller to navigate between screens.
+ * @param alarm Existing [AlarmModel] to edit, or null to create a new alarm.
+ * @param onSave Lambda called when the alarm is saved, returns the updated or new [AlarmModel].
+ */
 @Composable
 fun NewAlarm(
     navController: NavController,
@@ -181,6 +187,13 @@ fun NewAlarm(
     }
 }
 
+/**
+ * Simple composable wrapper for [TimePicker] to select hour and minute.
+ *
+ * @param hour Initial hour value.
+ * @param minute Initial minute value.
+ * @param onTimeChanged Callback invoked when time changes, provides new hour and minute.
+ */
 @Composable
 fun TimePickerSimple(
     hour: Int = 7,
@@ -205,5 +218,3 @@ fun TimePickerSimple(
         }
     )
 }
-
-fun Boolean.toInt() = if (this) 1 else 0

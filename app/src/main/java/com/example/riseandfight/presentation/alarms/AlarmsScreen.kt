@@ -20,7 +20,14 @@ import com.example.riseandfight.core.core_ui.composable.LoadingStateView
 import com.example.riseandfight.data.scheduler.AlarmReceiver
 
 /**
- * Displays Workout page
+ * Composable displaying the alarms screen.
+ *
+ * Shows a loading view, an error view, or the list of alarms depending on the [AlarmViewModel] state.
+ * Allows navigation to create a new alarm or edit an existing alarm, toggling alarms, and deleting alarms.
+ *
+ * @param modifier Optional [Modifier] for styling.
+ * @param navController [NavController] used for navigation between screens.
+ * @param viewModel Instance of [AlarmViewModel], injected via Hilt by default.
  */
 @Composable
 fun AlarmsScreen(

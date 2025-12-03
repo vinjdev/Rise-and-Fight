@@ -40,7 +40,20 @@ import java.util.Calendar
 import java.util.Date
 import kotlin.random.Random
 
-
+/**
+ * Main screen shown when the alarm triggers.
+ *
+ * Displays either the alarm UI or the fight mini-game depending on internal
+ * state. The screen:
+ * - Observes the UI state from [StatViewModel]
+ * - Shows loading or error states when applicable
+ * - Shows the alarm UI first, then transitions to the fight UI when the user
+ *   chooses to "Battle"
+ *
+ * @param modifier Optional [Modifier] for composing layout.
+ * @param viewModel ViewModel providing user stats and state.
+ * @param onAlarmDismiss Optional callback invoked when the alarm is dismissed.
+ */
 @Composable
 fun FightScreen(
     modifier: Modifier = Modifier,
@@ -79,6 +92,17 @@ fun FightScreen(
     }
 }
 
+/**
+ * Composable displaying the alarm interaction UI.
+ *
+ * Shows options for:
+ * - Snoozing the alarm
+ * - Starting a battle mini-game
+ * - Dismissing the alarm (if a dismiss callback is provided)
+ *
+ * @param onFight Callback invoked when the user chooses to start the battle.
+ * @param onDismiss Optional callback invoked to dismiss the alarm entirely.
+ */
 @Composable
 fun Alarm(onFight: () -> Unit,
           onDismiss: (() -> Unit)? = null
@@ -131,6 +155,26 @@ fun Alarm(onFight: () -> Unit,
     }
 }
 
+/**
+ * Composable representing the fight mini-game.
+ *
+ * Chooses one of three randomized interaction types:
+ * - **Accelerometer** shake detection
+ * - **Device rotation** detection
+ * - **Ambient light** threshold detection
+ *
+ * Once the required action is completed, the monster is marked as defeated and
+ * a [StatModel] is generated containing:
+ * - The formatted date
+ * - Time spent performing the task
+ * - Time elapsed since the alarm started
+ *
+ * The stat is then passed to [onSave].
+ *
+ * @param onSave Callback invoked with the completed [StatModel].
+ * @param onBack Callback invoked to return to the alarm screen.
+ * @param startAlarm Timestamp marking when the alarm began.
+ */
 @Composable
 fun Fight(onSave: (StatModel) -> Unit,
           onBack: () -> Unit,
