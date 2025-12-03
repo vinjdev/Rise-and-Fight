@@ -67,7 +67,7 @@ fun HandleFightScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
     viewModel: FightViewModel = hiltViewModel(),
-    alarmId: Int,
+    alarmId: Long,
     onAlarmDismiss: (() -> Unit)? = null,
     onSnooze: (() -> Unit)? = null
 ) {

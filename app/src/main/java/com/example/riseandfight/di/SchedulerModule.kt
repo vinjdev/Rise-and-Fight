@@ -1,5 +1,6 @@
 package com.example.riseandfight.di
 
+import android.app.AlarmManager
 import android.content.Context
 import com.example.riseandfight.data.scheduler.AlarmSchedulerImpl
 import com.example.riseandfight.domain.scheduler.AlarmScheduler
@@ -19,6 +20,27 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object SchedulerModule {
+
+    /**
+     * Provides the system [AlarmManager] service.
+     *
+     * The returned instance is scoped as a [Singleton] to ensure that the same
+     * [AlarmManager] is used throughout the application.
+     *
+     * @param context The application-level [Context], injected via
+     * [ApplicationContext], used to obtain the system alarm service.
+     *
+     * @return The system [AlarmManager] used for scheduling alarms.
+     */
+    @Provides
+    @Singleton
+    fun provideAlarmManger(
+        @ApplicationContext context: Context
+    ): AlarmManager {
+        return context.getSystemService(AlarmManager::class.java)
+    }
+
+
     /**
      * Provides a singleton implementation of [AlarmScheduler].
      *
@@ -28,6 +50,7 @@ object SchedulerModule {
     @Provides
     @Singleton
     fun provideAlarmScheduler(
-        @ApplicationContext context: Context
-    ): AlarmScheduler = AlarmSchedulerImpl(context)
+        @ApplicationContext context: Context,
+        alarmManager: AlarmManager
+    ): AlarmScheduler = AlarmSchedulerImpl(context, alarmManager)
 }

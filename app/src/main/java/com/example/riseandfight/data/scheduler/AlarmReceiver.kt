@@ -63,9 +63,15 @@ class AlarmReceiver : BroadcastReceiver() {
      */
     @Suppress("MissingPermission")
     override fun onReceive(context: Context, intent: Intent?) {
-        val alarmId = intent?.getLongExtra("alarm_id", -1)!!
+        val alarmId = intent?.getLongExtra("alarm_id", -1) ?: -1L
 
-        Log.d("alarmDebug", "Alarm trigger received for the alarm with id: ${alarmId}")
+        if (alarmId == -1L) {
+            Log.e("androidDebug", "AlarmReceiver triggered but alarm_id was missing!")
+            return
+        }
+
+        Log.d("androidDebug", "Receiver got alarm ID: $alarmId")
+
 
         val serviceIntent = Intent(context, AlarmService::class.java).apply{
             putExtra("alarm_id", alarmId)
@@ -73,9 +79,18 @@ class AlarmReceiver : BroadcastReceiver() {
         ContextCompat.startForegroundService(context, serviceIntent)
 
         CoroutineScope(Dispatchers.IO).launch {
-            val alarm = getOneAlarmUseCase(alarmId)
-            val time = getNextWeekdayTriggerTime(alarm.hour, alarm.minute, alarm.days)
-            scheduler.schedule(alarmId, time, "Alarm!")
+            try {
+                val alarm = getOneAlarmUseCase(alarmId)
+                if (alarm.days == "0000000") {
+                    return@launch
+                }
+                val time = getNextWeekdayTriggerTime(alarm.hour, alarm.minute, alarm.days)
+
+                scheduler.schedule(alarmId, time, "Rise And Fight!")
+            } catch (e: Exception) {
+                Log.d("androidDebug", "Error rescheduling")
+            }
+
         }
 
         playAlarm.invoke() // play custom alarm sound

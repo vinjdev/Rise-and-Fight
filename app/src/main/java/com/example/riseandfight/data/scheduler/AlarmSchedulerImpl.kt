@@ -20,11 +20,9 @@ import javax.inject.Inject
  * @property context The [Context] used to access system services.
  */
 class AlarmSchedulerImpl @Inject constructor(
-    private val context: Context
+    private val context: Context,
+    private val alarmManager: AlarmManager
 ) : AlarmScheduler {
-
-    // AlarmManager instance for scheduling alarms
-    private val alarmManager = context.getSystemService(AlarmManager::class.java)
 
     /**
      * Schedules an exact alarm at the specified time that wakes the device if necessary.
@@ -51,7 +49,7 @@ class AlarmSchedulerImpl @Inject constructor(
 
         // Schedule exact alarm that allows execution while idle, waking device if needed
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (alarmManager?.canScheduleExactAlarms() == true) {
+            if (alarmManager.canScheduleExactAlarms()) {
                 alarmManager.setExactAndAllowWhileIdle(
                     AlarmManager.RTC_WAKEUP,
                     time,
@@ -60,7 +58,7 @@ class AlarmSchedulerImpl @Inject constructor(
                 Log.d("androidDebug", "Exact alarm scheduled for ${time.toReadableTime()}")
             }
         } else {
-            alarmManager?.setExactAndAllowWhileIdle(
+            alarmManager.setExactAndAllowWhileIdle(
                 AlarmManager.RTC_WAKEUP,
                 time,
                 pendingIntent
@@ -85,7 +83,7 @@ class AlarmSchedulerImpl @Inject constructor(
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        alarmManager?.cancel(pendingIntent)
+        alarmManager.cancel(pendingIntent)
         Log.d("androidDebug", "Cancelled alarmId: $id")
     }
 }

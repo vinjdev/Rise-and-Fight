@@ -42,7 +42,7 @@ class AlarmActivity : ComponentActivity() {
         Log.d("androidDebug", "Alarm Activity created")
         super.onCreate(savedInstanceState)
 
-        val alarmId = intent.getIntExtra("alarm_id", -1)
+        val alarmId = intent.getLongExtra("alarm_id", -1L)
         Log.d("androidDebug", "alarm activity found id: $alarmId")
         // Wake screen on lock
         setShowWhenLocked(true)

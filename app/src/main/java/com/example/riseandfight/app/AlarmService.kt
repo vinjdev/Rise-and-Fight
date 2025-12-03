@@ -6,6 +6,7 @@ import android.app.Service
 import android.content.Intent
 import android.os.Build
 import android.os.IBinder
+import android.util.Log
 import androidx.core.app.NotificationCompat
 
 /**
@@ -41,7 +42,8 @@ class AlarmService : Service() {
      */
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
 
-        val alarmId = intent?.getIntExtra("alarm_id", 0)
+        val alarmId = intent?.getLongExtra("alarm_id", -1L) ?: -1L
+        Log.d("androidDebug", "alarmService hello id: $alarmId")
 
         val fullScreenIntent = Intent(this, AlarmActivity::class.java).apply {
             this.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -53,14 +55,12 @@ class AlarmService : Service() {
 
         // Android added activity restrictions for SDK 34
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            options.setPendingIntentCreatorBackgroundActivityStartMode(
-                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
-            )
+            options.pendingIntentCreatorBackgroundActivityStartMode = ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
         }
 
         val fullScreenPendingIntent = PendingIntent.getActivity(
             this,
-            alarmId!!,
+            alarmId.toInt(),
             fullScreenIntent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             options.toBundle()
