@@ -31,6 +31,12 @@ object AlarmModule {
         dao: AlarmDao,
     ): AlarmRepository = AlarmRepositoryImpl(dao)
 
+    /**
+     * Provides a singleton instance of [GetOneAlarmUseCase] for dependency injection.
+     *
+     * @param repository The domain-level [AlarmRepository] used to fetch alarm data.
+     * @return A configured [GetOneAlarmUseCase] that delegates to the provided repository.
+     */
     @Provides
     @Singleton
     fun provideGetOneAlarmUseCase(

@@ -32,9 +32,16 @@ class AlarmReceiver : BroadcastReceiver() {
      */
     @Inject
     lateinit var playAlarm: PlayAlarmPlayerUseCase // late inject by hilt
+
+    /**
+     * Late-injected [getOneAlarmUseCase] to receive the triggered alarm
+     */
     @Inject
     lateinit var getOneAlarmUseCase: GetOneAlarmUseCase
 
+    /**
+     * Late-injected [scheduler] to schedule the next alarm trigger for repeating alarms
+     */
     @Inject
     lateinit var scheduler: AlarmScheduler
 
@@ -74,6 +81,38 @@ class AlarmReceiver : BroadcastReceiver() {
         playAlarm.invoke() // play custom alarm sound
     }
 
+    /**
+     * Calculates the next upcoming trigger time for an alarm based on a selected weekday mask.
+     *
+     * The weekday mask is a 7-character string representing the days Monday–Sunday:
+     *
+     * ```
+     * Index:  0 1 2 3 4 5 6
+     * Day:    M T W T F S S
+     * Mask:   1 = active, 0 = inactive
+     * Example: "1010100" → Monday, Wednesday, Friday
+     * ```
+     *
+     * The function determines the nearest future day (including today if the scheduled
+     * time has not passed) that is active in the mask, and returns its trigger time
+     * in milliseconds since epoch.
+     *
+     * ### How it works
+     * - Converts the weekday mask into a list of `Calendar.DAY_OF_WEEK` constants
+     * - Creates a `Calendar` set to the requested hour/minute today
+     * - Iterates up to 7 days forward
+     * - Returns the first matching day whose time is strictly in the future
+     *
+     * @param hour The hour (0–23) at which the alarm should trigger.
+     * @param minute The minute (0–59) at which the alarm should trigger.
+     * @param weekdays A 7-character mask string where `'1'` means the alarm is active on that weekday.
+     *                 Index 0 corresponds to Monday, index 6 to Sunday.
+     *
+     * @return The next valid trigger time in milliseconds since epoch.
+     *
+     * @throws IllegalArgumentException If the mask is not 7 characters long or contains no active days.
+     * @throws IllegalStateException If no valid trigger time can be found (should never occur).
+     */
     fun getNextWeekdayTriggerTime(
         hour: Int,
         minute: Int,
