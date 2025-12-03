@@ -3,6 +3,7 @@ package com.example.riseandfight.di
 import com.example.riseandfight.data.database.AlarmDao
 import com.example.riseandfight.data.repositories.AlarmRepositoryImpl
 import com.example.riseandfight.domain.repositories.AlarmRepository
+import com.example.riseandfight.domain.usecases.GetOneAlarmUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -29,4 +30,10 @@ object AlarmModule {
     fun provideAlarmRepository(
         dao: AlarmDao,
     ): AlarmRepository = AlarmRepositoryImpl(dao)
+
+    @Provides
+    @Singleton
+    fun provideGetOneAlarmUseCase(
+        repository: AlarmRepository
+    ): GetOneAlarmUseCase = GetOneAlarmUseCase(repository)
 }
