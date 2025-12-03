@@ -2,7 +2,6 @@ package com.example.riseandfight.data.scheduler
 
 import android.content.Context
 import android.media.MediaPlayer
-import android.util.Log
 import com.example.riseandfight.R
 import com.example.riseandfight.domain.scheduler.AlarmPlayer
 import javax.inject.Inject
