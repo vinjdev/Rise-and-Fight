@@ -1,5 +1,6 @@
 package com.example.riseandfight.presentation.fight
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -46,6 +47,7 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Calendar
 import java.util.Date
+import kotlin.math.log
 import kotlin.random.Random
 
 /**
@@ -99,9 +101,13 @@ fun HandleFightScreen(
                     FightScreen(
                         onSave = { stat ->
                             viewModel.insertStat(stat)
+                            Log.d("androidDebug", "callback from fightscreen")
                         },
                         onStopAlarm = viewModel::playSuccess,
-                        onBack = { isAlarmScreen = true },
+                        onBack = {
+                            isAlarmScreen = true
+                            onSnooze?.invoke()
+                        },
                         startAlarm
                     )
                 }
@@ -233,6 +239,7 @@ fun FightScreen(onSave: (StatModel) -> Unit,
           onBack: () -> Unit,
           startAlarm: Date
 ) {
+    val cs = MaterialTheme.colorScheme
     val context = LocalContext.current
     var luxValue by remember { mutableFloatStateOf(0f) }
     var monsterDefeated by remember { mutableStateOf(false) }
@@ -301,6 +308,7 @@ fun FightScreen(onSave: (StatModel) -> Unit,
         } else {
             Text("You defeated the monster!", fontSize = 24.sp)
             val now = Calendar.getInstance().time
+
             val stat = StatModel(
                 date = LocalDateTime.now()
                     .format(
@@ -309,11 +317,15 @@ fun FightScreen(onSave: (StatModel) -> Unit,
                 taskTime = (now.time - startTask.time).toInt() / 1000,
                 alarmTime = (now.time - startAlarm.time).toInt() / 1000
             )
+            Log.d("androidDebug", "defeated mosnter: $stat")
+
             onSave(stat)
         }
 
         Spacer(modifier = Modifier.height(32.dp))
-        ClickableText(text = AnnotatedString("← Back"),
-        onClick = { onBack() })
+        ClickableText(
+            text = AnnotatedString("← Back"),
+            modifier = Modifier.background(cs.onBackground),
+            onClick = { onBack() })
     }
 }
