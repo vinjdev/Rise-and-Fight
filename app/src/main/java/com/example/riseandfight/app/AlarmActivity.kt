@@ -5,7 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import com.example.riseandfight.presentation.fight.FightScreen
 import android.util.Log
+import androidx.navigation.compose.rememberNavController
+import com.example.riseandfight.core.core_ui.theme.RiseAndFightTheme
+import com.example.riseandfight.domain.usecases.sound.PlayOneTimeDismiss
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 /**
  * Activity displayed when an alarm is triggered.
@@ -19,6 +23,8 @@ import dagger.hilt.android.AndroidEntryPoint
  */
 @AndroidEntryPoint
 class AlarmActivity : ComponentActivity() {
+    @Inject
+    lateinit var playDismiss: PlayOneTimeDismiss
 
     /**
      * Called when the activity is starting.
@@ -35,21 +41,24 @@ class AlarmActivity : ComponentActivity() {
         Log.d("androidDebug", "Alarm Activity created")
         super.onCreate(savedInstanceState)
 
-        // Wake screen on lock for older Android versions
-        window.addFlags(
-            android.view.WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                    android.view.WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
-        )
+        // Wake screen on lock
 
         setShowWhenLocked(true)
         setTurnScreenOn(true)
 
+
+
         setContent {
-            FightScreen(
-                onAlarmDismiss = { finish() }
-            )
+            RiseAndFightTheme {
+                val navController = rememberNavController()
+                FightScreen(
+                    navController = navController,
+                    onAlarmDismiss = {
+                        playDismiss()
+                        finish()
+                    }
+                )
+            }
         }
-
     }
-
 }

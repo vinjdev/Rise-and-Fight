@@ -1,6 +1,7 @@
 // MainScreen.kt
 package com.example.riseandfight.app
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
@@ -14,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
@@ -41,8 +43,12 @@ import com.example.riseandfight.presentation.statistics.StatisticsScreen
  * @param navController The [NavHostController] used for navigation between screens.
  */
 @Composable
-fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController, startScreenDestination: String? = null) {
-
+fun MainScreen(
+    modifier: Modifier = Modifier,
+    navController: NavHostController,
+    startScreenDestination: String? = null
+) {
+    val cs = MaterialTheme.colorScheme
     val navItemList = listOf(
         NavItem("alarms", Routes.ALARMS, Icons.AutoMirrored.Filled.List),
         NavItem("statistics", Routes.STATISTICS, Icons.Default.PlayArrow)
@@ -56,12 +62,12 @@ fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController, 
 
 
     Scaffold(
+        modifier = modifier.background(cs.background),
         bottomBar = {
-            val cs = MaterialTheme.colorScheme
             if (showBottomBar) { // check if condition is true (show/hide bottom-bar)
                 NavigationBar (
                     containerColor = cs.surface,
-                    contentColor = cs.onSurface
+                    contentColor = cs.onSurface,
                 ){
                     navItemList.forEach { item ->
                         NavigationBarItem(
@@ -76,7 +82,8 @@ fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController, 
                                 }
                             },
                             icon = { Icon(item.icon, contentDescription = item.label) },
-                            label = { Text(item.label) },
+                            label = {
+                                Text(text = item.label, fontSize = 14.sp) },
                             colors = AppNavBar.itemColors()
                         )
                     }
@@ -87,8 +94,11 @@ fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController, 
         NavHost(
             navController = navController,
             startDestination = startScreenDestination ?: Routes.ALARMS,
-            modifier = modifier.padding(innerPadding)
+            modifier = modifier
+                .padding(innerPadding)
+                .background(cs.background)
         ) {
+
             composable(Routes.ALARMS)       { AlarmsScreen(Modifier, navController) }
             composable(
                 route = "${Routes.SINGLEALARM}/{alarmId}",
@@ -99,7 +109,7 @@ fun MainScreen(modifier: Modifier = Modifier, navController: NavHostController, 
                 SingleAlarmScreen(Modifier, navController,alarmId)
             }
             composable(Routes.STATISTICS)   { StatisticsScreen(Modifier, navController) }
-            composable(Routes.FIGHT)        { FightScreen(Modifier, onAlarmDismiss = null) }
+            //composable(Routes.FIGHT)        { FightScreen(Modifier, onAlarmDismiss = null) }
         }
     }
 }

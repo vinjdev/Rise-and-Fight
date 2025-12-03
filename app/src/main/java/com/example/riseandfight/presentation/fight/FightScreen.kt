@@ -1,10 +1,13 @@
 package com.example.riseandfight.presentation.fight
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -17,22 +20,27 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.riseandfight.R
-import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.core.core_ui.composable.ErrorStateView
 import com.example.riseandfight.core.core_ui.composable.LoadingStateView
+import com.example.riseandfight.core.core_ui.theme.RiseAndFightTheme
 import com.example.riseandfight.domain.models.StatModel
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -57,7 +65,8 @@ import kotlin.random.Random
 @Composable
 fun FightScreen(
     modifier: Modifier = Modifier,
-    viewModel: StatViewModel = hiltViewModel(),
+    navController: NavController,
+    viewModel: FightViewModel = hiltViewModel(),
     onAlarmDismiss: (() -> Unit)? = null
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -74,21 +83,40 @@ fun FightScreen(
                 color = MaterialTheme.colorScheme.background
             ) {
                 if (isAlarmScreen) {
-                    Alarm(
+                    AlarmRingScreen(
                         onFight = { isAlarmScreen = false },
+                        onSnooze = {  }, // TODO: Fix snooze
                         onDismiss = onAlarmDismiss
                     )
                 } else {
-                    Fight(
+                    FightScreen(
                         onSave = { stat ->
                             viewModel.insertStat(stat)
                         },
+                        onStopAlarm = viewModel::playSuccess,
                         onBack = { isAlarmScreen = true },
                         startAlarm
                     )
                 }
             }
         }
+    }
+}
+/**
+ * Preview screen for the alarm ring screen
+ *
+ * This screen can not be accessed through navbar
+ * @see AlarmRingScreen()
+ * */
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun AlarmRingScreenPreview() {
+    RiseAndFightTheme(false) {
+        AlarmRingScreen(
+            onFight = {},
+            onSnooze = {},
+            onDismiss = {},
+        )
     }
 }
 
@@ -104,21 +132,30 @@ fun FightScreen(
  * @param onDismiss Optional callback invoked to dismiss the alarm entirely.
  */
 @Composable
-fun Alarm(onFight: () -> Unit,
-          onDismiss: (() -> Unit)? = null
+fun AlarmRingScreen(
+    onFight: () -> Unit,
+    onSnooze: () -> Unit,
+    onDismiss: (() -> Unit)? = null
 ) {
+    val cs = MaterialTheme.colorScheme
     Column(
         modifier = Modifier
+            .background(color = cs.background)
             .fillMaxSize()
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Spacer(modifier = Modifier.height(50.dp))
+        Spacer(modifier = Modifier.height(32.dp))
 
+        /* Snooze */
         Button(
-            onClick = {  },
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+            onClick = onSnooze,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(90.dp)
+                .padding(horizontal = 16.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = cs.primary)
         ) {
             Text(
                 "Snooze",
@@ -128,9 +165,14 @@ fun Alarm(onFight: () -> Unit,
 
         Spacer(modifier = Modifier.height(50.dp))
 
+        /* BATTLE */
         Button(
             onClick = onFight,
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(90.dp)
+                .padding(horizontal = 16.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = cs.primary)
         ) {
             Text(
                 "Battle",
@@ -139,16 +181,19 @@ fun Alarm(onFight: () -> Unit,
         }
 
         // Add dismiss button if callback is provided
-
         onDismiss?.let { dismiss ->
             Spacer(modifier = Modifier.height(50.dp))
             Button(
                 onClick = dismiss,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(90.dp)
+                    .padding(horizontal = 16.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error
+                    containerColor = cs.primary
                 )
             ) {
-                Text("Dismiss Alarm")
+                Text("Dismiss Alarm", fontSize = 35.sp)
             }
         }
 
@@ -176,15 +221,23 @@ fun Alarm(onFight: () -> Unit,
  * @param startAlarm Timestamp marking when the alarm began.
  */
 @Composable
-fun Fight(onSave: (StatModel) -> Unit,
+fun FightScreen(onSave: (StatModel) -> Unit,
+          onStopAlarm: () -> Unit,
           onBack: () -> Unit,
           startAlarm: Date
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    var luxValue by remember { mutableStateOf(0f) }
+    val context = LocalContext.current
+    var luxValue by remember { mutableFloatStateOf(0f) }
     var monsterDefeated by remember { mutableStateOf(false) }
-    var image = painterResource(R.drawable.monster1)
     val startTask = remember { Calendar.getInstance().time }
+
+    val isDarkMode = isSystemInDarkTheme()
+    val imageTint = if (isDarkMode) Color.White else Color.Black
+    var image: Painter
+
+    if (monsterDefeated) { // Stop alarm player when on defeat
+        onStopAlarm()
+    }
 
     val sensorType = remember { Random.nextInt(0, 3) }
     when(sensorType) {
@@ -226,7 +279,8 @@ fun Fight(onSave: (StatModel) -> Unit,
             Image(
                 painter = image,
                 contentDescription = null,
-                modifier = Modifier.size(250.dp)
+                modifier = Modifier.size(250.dp),
+                colorFilter = ColorFilter.tint(imageTint)
             )
             Spacer(modifier = Modifier.height(50.dp))
             when(sensorType) {

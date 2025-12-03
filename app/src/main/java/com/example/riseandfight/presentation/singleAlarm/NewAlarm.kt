@@ -1,6 +1,8 @@
 package com.example.riseandfight.presentation.singleAlarm
 
 import android.widget.TimePicker
+import androidx.appcompat.view.ContextThemeWrapper
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -19,6 +22,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -32,9 +37,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.R
 import androidx.navigation.NavController
 import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.domain.models.AlarmModel
+import java.util.Calendar
 
 /**
  * Names of the days of the week used for alarm repetition display.
@@ -57,10 +64,12 @@ fun NewAlarm(
     alarm: AlarmModel?,
     onSave: (AlarmModel) -> Unit
 ) {
+    val currentTime = Calendar.getInstance()
+
     // checks to see if alarm id is changed, then is re remembered
     key(alarm?.id ?: -1L) { // -1 = a new alarm
-        var hour by remember { mutableIntStateOf(alarm?.hour ?: 7) }
-        var minute by remember { mutableIntStateOf(alarm?.minute ?: 0) }
+        var hour by remember { mutableIntStateOf(alarm?.hour ?: currentTime.get(Calendar.HOUR_OF_DAY)) }
+        var minute by remember { mutableIntStateOf(alarm?.minute ?: currentTime.get(Calendar.MINUTE)) }
         var enabled by remember { mutableStateOf(alarm?.enabled ?: true) }
         var label by remember { mutableStateOf(alarm?.label ?: "") }
 
@@ -83,7 +92,7 @@ fun NewAlarm(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 10.dp),
+                    .padding(vertical = 15.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -97,7 +106,7 @@ fun NewAlarm(
                 }
                 Text(
                     text = "Set Alarm",
-                    fontSize = 30.sp,
+                    fontSize = 32.sp,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 IconButton(
@@ -125,7 +134,7 @@ fun NewAlarm(
                     )
                 }
             }
-            TimePickerSimple(
+            TimePickerInput(
                 hour,
                 minute,
                 onTimeChanged = { h, m ->
@@ -142,8 +151,10 @@ fun NewAlarm(
             ) {
                 Button(
                     onClick = { expanded = !expanded },
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
                         .fillMaxWidth()
+                        .padding(20.dp)
                 ) {
                     Text(
                         text = if (days.any { it }) {
@@ -195,9 +206,9 @@ fun NewAlarm(
  * @param onTimeChanged Callback invoked when time changes, provides new hour and minute.
  */
 @Composable
-fun TimePickerSimple(
-    hour: Int = 7,
-    minute: Int = 0,
+fun TimePickerInput(
+    hour: Int,
+    minute: Int,
     onTimeChanged: (Int, Int) -> Unit
 ) {
     AndroidView(

@@ -8,11 +8,11 @@ plugins {
 
 android {
     namespace = "com.example.riseandfight"
-    compileSdk = 36
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.riseandfight"
-        minSdk = 35
+        minSdk = 27
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
@@ -32,6 +32,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true // desugaring for api level 24
     }
     kotlinOptions {
         jvmTarget = "17"
@@ -44,9 +45,9 @@ android {
 dependencies {
     val room_version = "2.8.3"
 
-    implementation(libs.androidx.core.ktx)
+    implementation("androidx.core:core:1.15.0")
     implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.activity.compose)
+    implementation("androidx.activity:activity-ktx:1.9.0")
     implementation(platform(libs.androidx.compose.bom))
 
     implementation(libs.androidx.ui)
@@ -54,8 +55,11 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
 
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4") // for handling api version 24
+
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
 

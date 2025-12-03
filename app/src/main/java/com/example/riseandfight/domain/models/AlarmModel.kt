@@ -40,7 +40,7 @@ data class AlarmModel(
             set(Calendar.MILLISECOND, 0)
         }
         // Behaves like a one time alarm
-        /*
+
         if (!days.contains("1")) {
             Log.d("androidDebug", "alarm time ${alarmTime.timeInMillis.toReadableTime()}")
             Log.d("androidDebug", "time now ${now.timeInMillis.toReadableTime()}")
@@ -49,7 +49,7 @@ data class AlarmModel(
             }
             return alarmTime.timeInMillis
         }
-        */
+
         // Repeating alarm
         for (dayOffset in 0..6) {
             val check = Calendar.getInstance()

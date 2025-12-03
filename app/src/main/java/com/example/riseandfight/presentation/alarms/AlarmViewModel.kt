@@ -4,9 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.riseandfight.domain.models.AlarmModel
 import com.example.riseandfight.domain.scheduler.AlarmScheduler
+import com.example.riseandfight.domain.usecases.CancelAlarmUseCase
 import com.example.riseandfight.domain.usecases.GetAllAlarmsUseCase
 import com.example.riseandfight.domain.usecases.UpdateAlarmUseCase
 import com.example.riseandfight.domain.usecases.DeleteAlarmUseCase
+import com.example.riseandfight.domain.usecases.SetAlarmUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -41,6 +43,8 @@ class AlarmViewModel @Inject constructor(
     private val getAllAlarmsUseCase: GetAllAlarmsUseCase,
     private val updateAlarmUseCase: UpdateAlarmUseCase,
     private val deleteAlarmUseCase: DeleteAlarmUseCase,
+    private val cancelAlarmUseCase: CancelAlarmUseCase,
+    private val setAlarmUseCase: SetAlarmUseCase
 ) : ViewModel() {
     /** Backing state flow for the UI state. */
     private val _uiState = MutableStateFlow(AlarmUiState())
@@ -72,7 +76,15 @@ class AlarmViewModel @Inject constructor(
     fun toggleAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
             try {
-                updateAlarmUseCase.invoke(alarm)
+                updateAlarmUseCase(alarm)
+
+                // update or cancels the alarm scheduler
+                // Does NOT cancel the alarm. This is handeled in FightScreen.kt
+                if (alarm.enabled) {
+                    setAlarmUseCase(alarm.id, alarm.toMillisInMillis(), "Time to fight!")
+                } else {
+                    cancelAlarmUseCase(alarm.id)
+                }
                 _uiState.value = _uiState.value.copy(isLoading = false)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
@@ -91,7 +103,7 @@ class AlarmViewModel @Inject constructor(
     fun deleteAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
             try {
-                deleteAlarmUseCase.invoke(alarm)
+                deleteAlarmUseCase(alarm)
                 val updatedList = _uiState.value.alarms.filter { it.id != alarm.id }
                 _uiState.value = _uiState.value.copy(
                     alarms = updatedList,
