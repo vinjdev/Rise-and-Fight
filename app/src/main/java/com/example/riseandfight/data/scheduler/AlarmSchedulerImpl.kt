@@ -13,8 +13,11 @@ import com.example.riseandfight.utils.toReadableTime
 import javax.inject.Inject
 
 /**
- * Implementation of AlarmScheduler using Android's AlarmManager for scheduling exact alarms.
- * Handles scheduling and canceling alarms that wake the device.
+ * Implementation of [AlarmScheduler] using Android's [AlarmManager] for scheduling exact alarms.
+ *
+ * Handles scheduling and canceling alarms that wake the device and trigger [AlarmReceiver].
+ *
+ * @property context The [Context] used to access system services.
  */
 class AlarmSchedulerImpl @Inject constructor(
     private val context: Context
@@ -24,9 +27,11 @@ class AlarmSchedulerImpl @Inject constructor(
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
 
     /**
-     * Schedules an exact alarm at the specified time that wakes the device.
+     * Schedules an exact alarm at the specified time that wakes the device if necessary.
+     *
+     * @param id Unique identifier for the alarm.
      * @param time The trigger time in milliseconds since epoch.
-     * @param message The message to pass to the AlarmReceiver.
+     * @param message The message to pass to [AlarmReceiver] for the notification.
      */
     override fun schedule(id: Long, time: Long, message: String) {
         Log.d("androidDebug", "Starting scheduling for $id")
@@ -65,7 +70,9 @@ class AlarmSchedulerImpl @Inject constructor(
     }
 
     /**
-     * Cancels the scheduled alarm by canceling its pending intent.
+     * Cancels a previously scheduled alarm by its [id].
+     *
+     * @param id The unique identifier of the alarm to cancel.
      */
     override fun cancel(id: Long) {
         val intent = Intent(context, AlarmReceiver::class.java)
@@ -81,6 +88,15 @@ class AlarmSchedulerImpl @Inject constructor(
     }
 }
 
+/**
+ * Checks whether the current app is registered as the system's default alarm app.
+ *
+ * This is determined by resolving the `ACTION_SET_ALARM` intent and comparing
+ * the resulting activity’s package name with the application's package name.
+ *
+ * @param context The context used to access package and system services.
+ * @return `true` if this app is the registered alarm app, `false` otherwise.
+ */
 fun isAppRegisteredAsAlarmApp(context: Context): Boolean {
     val pm = context.packageManager
     val myPackage = context.packageName

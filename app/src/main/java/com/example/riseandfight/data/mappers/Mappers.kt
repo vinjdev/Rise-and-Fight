@@ -6,8 +6,16 @@ import com.example.riseandfight.domain.models.AlarmModel
 import com.example.riseandfight.domain.models.StatModel
 import kotlin.Int
 
-//  Mappers to convert domain model to data model, and visa versa
+/**
+ * Extension functions to convert between data layer entities and domain models.
+ *
+ * These mappers allow converting database entities ([AlarmEntity], [StatEntity])
+ * to domain layer models ([AlarmModel], [StatModel]) and vice versa.
+ */
 
+/**
+ * Converts an [AlarmEntity] from the database into a domain [AlarmModel].
+ */
 fun AlarmEntity.toDomain() = AlarmModel (
     id = this.id,
     label = this.label,
@@ -16,6 +24,10 @@ fun AlarmEntity.toDomain() = AlarmModel (
     minute = this.minute,
     enabled = this.enabled
 )
+
+/**
+ * Converts a domain [AlarmModel] into a database [AlarmEntity].
+ */
 fun AlarmModel.toEntity() = AlarmEntity (
     id = this.id,
     label = this.label,
@@ -25,6 +37,9 @@ fun AlarmModel.toEntity() = AlarmEntity (
     enabled = this.enabled
 )
 
+/**
+ * Converts a [StatEntity] from the database into a domain [StatModel].
+ */
 fun StatEntity.toDomain() = StatModel(
     id = id,
     date = date,
@@ -32,6 +47,9 @@ fun StatEntity.toDomain() = StatModel(
     alarmTime = alarmTime
 )
 
+/**
+ * Converts a domain [StatModel] into a database [StatEntity].
+ */
 fun StatModel.toEntity() = StatEntity (
     id = id,
     date = date,

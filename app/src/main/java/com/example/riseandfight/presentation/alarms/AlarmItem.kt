@@ -33,6 +33,17 @@ import kotlin.collections.filter
 import kotlin.collections.joinToString
 import kotlin.text.first
 
+/**
+ * Composable representing a single alarm item in the alarms list.
+ *
+ * Displays the alarm time, days of the week, and provides controls
+ * to toggle the alarm on/off, access additional options, and delete the alarm.
+ *
+ * @param alarm The [AlarmModel] to display.
+ * @param onClick Lambda invoked when the alarm item is clicked.
+ * @param onToggle Lambda invoked when the alarm's enabled state is changed.
+ * @param onDelete Lambda invoked when the user confirms deleting the alarm.
+ */
 @Composable
 fun AlarmItem(
     alarm: AlarmModel,

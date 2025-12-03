@@ -7,6 +7,16 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.compose.runtime.*
 
+/**
+ * Observes the device's accelerometer sensor to detect shake events.
+ *
+ * This composable automatically registers a [SensorEventListener] when it enters the composition
+ * and unregisters it when it leaves.
+ *
+ * @param context The Android context used to access the [SensorManager].
+ * @param onShake Callback invoked whenever a shake is detected. A shake is considered valid
+ * when the acceleration exceeds a threshold of 25 m/s² and the last shake was more than 1 second ago.
+ */
 @Composable
 fun rememberAccelerometer(
     context: Context,

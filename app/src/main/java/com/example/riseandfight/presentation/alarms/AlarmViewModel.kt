@@ -15,14 +15,29 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-// Holds the state for the alarm screen
+/**
+ * Represents the UI state for the alarms screen.
+ *
+ * @property isLoading True when data is being loaded.
+ * @property alarms List of current alarms.
+ * @property error Optional error message if an operation fails.
+ */
 data class AlarmUiState (
     val isLoading: Boolean = true,
     val alarms: List<AlarmModel> = emptyList(),
     val error: String? = null
 )
 
-// Annotating view model hilt, so dependency injection will insert
+/**
+ * ViewModel for the Alarms screen.
+ *
+ * Handles loading alarms, toggling their enabled state, and deleting alarms.
+ * Uses Hilt for dependency injection of use cases.
+ *
+ * @property getAllAlarmsUseCase Use case to fetch all alarms as a Flow.
+ * @property updateAlarmUseCase Use case to update an alarm.
+ * @property deleteAlarmUseCase Use case to delete an alarm.
+ */
 @HiltViewModel
 class AlarmViewModel @Inject constructor(
     private val getAllAlarmsUseCase: GetAllAlarmsUseCase,
@@ -31,11 +46,15 @@ class AlarmViewModel @Inject constructor(
     private val cancelAlarmUseCase: CancelAlarmUseCase,
     private val setAlarmUseCase: SetAlarmUseCase
 ) : ViewModel() {
-    // State handling
+    /** Backing state flow for the UI state. */
     private val _uiState = MutableStateFlow(AlarmUiState())
+
+    /** Public read-only state flow for the UI state. */
     val uiState: StateFlow<AlarmUiState> = _uiState
 
-    // constructor on first time page view
+    /**
+     * Initializes the ViewModel by loading all alarms from the repository.
+     */
     init {
         viewModelScope.launch {
             getAllAlarmsUseCase.invoke().collect { alarms ->
@@ -47,7 +66,13 @@ class AlarmViewModel @Inject constructor(
         }
     }
 
-    // updates the enable bool in a alarm
+    /**
+     * Toggles the enabled state of an alarm.
+     *
+     * Updates the database and the UI state.
+     *
+     * @param alarm The alarm to toggle.
+     */
     fun toggleAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
             try {
@@ -69,6 +94,12 @@ class AlarmViewModel @Inject constructor(
             }
         }
     }
+
+    /**
+     * Deletes an alarm from the repository and updates the UI state.
+     *
+     * @param alarm The alarm to delete.
+     */
     fun deleteAlarm(alarm: AlarmModel) {
         viewModelScope.launch {
             try {

@@ -9,6 +9,17 @@ import android.util.Log
 import androidx.compose.runtime.*
 import kotlinx.coroutines.launch
 
+/**
+ * Observes the device's gyroscope sensor to detect rotations around the Z-axis.
+ * Tracks the cumulative rotations and triggers a callback after the specified number of full rotations.
+ *
+ * This composable automatically registers a [SensorEventListener] when it enters the composition
+ * and unregisters it when it leaves.
+ *
+ * @param context The Android context used to access the [SensorManager].
+ * @param rotationsToTrigger The number of full 360° rotations required to trigger [onRotationsCompleted].
+ * @param onRotationsCompleted Callback invoked when the required number of rotations has been detected.
+ */
 @Composable
 fun rememberRotations(
     context: Context,
