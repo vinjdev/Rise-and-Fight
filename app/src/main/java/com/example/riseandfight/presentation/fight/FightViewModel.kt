@@ -71,7 +71,7 @@ class FightViewModel @Inject constructor(
         }
     }
 
-    fun handleSnooze(id: Int) {
+    fun handleSnooze(id: Long) {
         viewModelScope.launch {
             try {
                 val now = Calendar.getInstance()
