@@ -6,5 +6,5 @@ import javax.inject.Inject
 class PlayOneTimeSuccess @Inject constructor(
     private val alarmPlayer: AlarmPlayer
 ) {
-    operator fun invoke() = alarmPlayer.playOneTimeSound()
+    operator fun invoke() = alarmPlayer.playOneTimeSuccess()
 }

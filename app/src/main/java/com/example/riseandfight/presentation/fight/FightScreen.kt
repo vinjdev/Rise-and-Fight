@@ -26,6 +26,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -74,7 +76,7 @@ fun FightScreen(
                         onDismiss = onAlarmDismiss
                     )
                 } else {
-                    Fight(
+                    FightScreen(
                         onSave = { stat ->
                             viewModel.insertStat(stat)
                         },
@@ -174,7 +176,7 @@ fun AlarmRingScreen(
     }
 }
 @Composable
-fun Fight(onSave: (StatModel) -> Unit,
+fun FightScreen(onSave: (StatModel) -> Unit,
           onStopAlarm: () -> Unit,
           onBack: () -> Unit,
           startAlarm: Date
@@ -183,6 +185,9 @@ fun Fight(onSave: (StatModel) -> Unit,
     var luxValue by remember { mutableFloatStateOf(0f) }
     var monsterDefeated by remember { mutableStateOf(false) }
     val startTask = remember { Calendar.getInstance().time }
+
+    val isDarkMode = isSystemInDarkTheme()
+    val imageTint = if (isDarkMode) Color.White else Color.Black
     var image: Painter
 
     if (monsterDefeated) { // Stop alarm player when on defeat
@@ -229,7 +234,8 @@ fun Fight(onSave: (StatModel) -> Unit,
             Image(
                 painter = image,
                 contentDescription = null,
-                modifier = Modifier.size(250.dp)
+                modifier = Modifier.size(250.dp),
+                colorFilter = ColorFilter.tint(imageTint)
             )
             Spacer(modifier = Modifier.height(50.dp))
             when(sensorType) {

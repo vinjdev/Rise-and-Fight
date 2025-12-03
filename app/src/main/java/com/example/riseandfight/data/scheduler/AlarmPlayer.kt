@@ -30,9 +30,18 @@ class AlarmPlayerImpl @Inject constructor(
         mediaPlayer = null
     }
 
-    override fun playOneTimeSound() {
+    override fun playOneTimeSuccess() {
         stopAlarm()
         val mediaPlayer = MediaPlayer.create(context, R.raw.check)
+        mediaPlayer.setOnCompletionListener { mp ->
+            mp.release()
+        }
+        mediaPlayer.setVolume(ONE_TIME_SOUND_VOLUME, ONE_TIME_SOUND_VOLUME)
+        mediaPlayer?.start()
+    }
+    override fun playOneTimeDismiss() {
+        stopAlarm()
+        val mediaPlayer = MediaPlayer.create(context, R.raw.dismiss)
         mediaPlayer.setOnCompletionListener { mp ->
             mp.release()
         }
