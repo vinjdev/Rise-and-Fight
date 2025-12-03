@@ -9,10 +9,21 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
+/**
+ * Dagger-Hilt module providing dependencies related to alarms.
+ *
+ * Installs in [SingletonComponent], making provided dependencies
+ * available throughout the application lifecycle.
+ */
 @Module
 @InstallIn(SingletonComponent::class)
 object AlarmModule {
-    // Will be injected in the application class
+    /**
+     * Provides a singleton implementation of [AlarmRepository].
+     *
+     * @param dao The [AlarmDao] used by the repository to access the database.
+     * @return A [AlarmRepositoryImpl] instance implementing [AlarmRepository].
+     */
     @Provides
     @Singleton
     fun provideAlarmRepository(

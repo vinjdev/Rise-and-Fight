@@ -4,7 +4,17 @@ import android.util.Log
 import com.example.riseandfight.utils.toReadableTime
 import java.util.Calendar
 
-
+/**
+ * Domain model representing an alarm.
+ *
+ * @property id Unique identifier for the alarm. Used as primary key in Room.
+ * @property label The label or title of the alarm.
+ * @property days A string of 7 characters representing selected weekdays
+ *                starting from Monday ('1' = selected, '0' = unselected).
+ * @property hour The hour of the alarm (0-23).
+ * @property minute The minute of the alarm (0-59).
+ * @property enabled Whether the alarm is enabled or disabled.
+ */
 data class AlarmModel(
     val id: Long = 0L, // alarm id, ROOM uses 64 bit row for primary keys
     val label: String = "",
@@ -13,6 +23,14 @@ data class AlarmModel(
     val minute: Int = 0,
     val enabled: Boolean = false,
 ) {
+    /**
+     * Computes the next trigger time of this alarm in milliseconds since epoch.
+     *
+     * - Considers the selected days in [days] for repeating alarms.
+     * - Returns the time in the future that matches the alarm settings.
+     *
+     * @return The next alarm time in milliseconds.
+     */
     fun toMillisInMillis(): Long {
         val now = Calendar.getInstance()
         val alarmTime = Calendar.getInstance().apply {

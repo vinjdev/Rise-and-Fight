@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,10 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -47,10 +43,21 @@ import com.example.riseandfight.core.core_navigation.Routes
 import com.example.riseandfight.domain.models.AlarmModel
 import java.util.Calendar
 
+/**
+ * Names of the days of the week used for alarm repetition display.
+ */
 val dayNames = listOf(
     "Monday","Tuesday","Wednesday",
     "Thursday","Friday","Saturday","Sunday"
 )
+
+/**
+ * Composable screen for creating or editing a single alarm.
+ *
+ * @param navController Navigation controller to navigate between screens.
+ * @param alarm Existing [AlarmModel] to edit, or null to create a new alarm.
+ * @param onSave Lambda called when the alarm is saved, returns the updated or new [AlarmModel].
+ */
 @Composable
 fun NewAlarm(
     navController: NavController,
@@ -191,6 +198,13 @@ fun NewAlarm(
     }
 }
 
+/**
+ * Simple composable wrapper for [TimePicker] to select hour and minute.
+ *
+ * @param hour Initial hour value.
+ * @param minute Initial minute value.
+ * @param onTimeChanged Callback invoked when time changes, provides new hour and minute.
+ */
 @Composable
 fun TimePickerInput(
     hour: Int,

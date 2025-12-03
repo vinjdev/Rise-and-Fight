@@ -28,6 +28,14 @@ import com.example.riseandfight.domain.models.AlarmModel
 import com.example.riseandfight.domain.models.StatModel
 import com.example.riseandfight.presentation.alarms.AlarmItem
 
+/**
+ * A composable that displays a scrollable list of statistics.
+ *
+ * Each statistic is displayed using [StatItem]. The list is reversed so that
+ * the most recent statistics appear at the top.
+ *
+ * @param stats A list of [StatModel] representing the statistics to display.
+ */
 @Composable
 fun StatsList (
     stats: List<StatModel>

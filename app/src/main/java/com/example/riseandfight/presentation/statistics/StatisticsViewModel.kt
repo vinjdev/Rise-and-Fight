@@ -14,28 +14,47 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-// Holds the state for the alarm screen
+/**
+ * Represents the UI state for the statistics screen.
+ *
+ * @property isLoading Indicates whether the statistics are being loaded.
+ * @property stats List of [StatModel] representing the retrieved statistics.
+ * @property error Optional error message if loading fails.
+ */
 data class StatUiState (
     val isLoading: Boolean = true,
     val stats: List <StatModel> = emptyList(),
     val error: String? = null
 )
 
-// Annotating view model hilt, so dependency injection will insert
+/**
+ * ViewModel for the Statistics screen.
+ *
+ * Responsible for fetching statistics using [GetAllStatsUseCase] and exposing the UI state
+ * via a [StateFlow].
+ *
+ * @property getAllStatsUseCase Use case to retrieve all statistics.
+ */
 @HiltViewModel
 class StatisticsViewModel @Inject constructor(
     private val getAllStatsUseCase: GetAllStatsUseCase
 ) : ViewModel() {
-    // State handling
+    /** Internal mutable state of the statistics screen. */
     private val _uiState = MutableStateFlow(StatUiState())
+
+    /** Publicly exposed immutable state for the UI to observe. */
     val uiState: StateFlow<StatUiState> = _uiState
 
-    // constructor on first time page view
+    /** Initializes the ViewModel and loads statistics on first view. */
     init {
         loadAlarms()
     }
 
-    // Retriving stats from use cases
+    /**
+     * Loads statistics from the use case and updates the UI state.
+     *
+     * Handles loading, success, and error states.
+     */
     private fun loadAlarms() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true)

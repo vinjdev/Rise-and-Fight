@@ -8,8 +8,37 @@ import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 
+/**
+ * Foreground service responsible for triggering the alarm UI and
+ * delivering a full-screen notification that launches [AlarmActivity].
+ *
+ * This service:
+ * - Extracts the alarm ID from the incoming intent.
+ * - Creates a full-screen intent and pending intent to display the alarm UI,
+ *   even if the app is in the background or the device is locked.
+ * - Builds and posts a high-priority alarm notification.
+ * - Runs in the foreground to ensure reliability while the alarm is active.
+ * - As of Android restrictions only a toast notification is launched,
+ *   which then dispalys the alarm
+ */
+
 class AlarmService : Service() {
 
+
+    /**
+     * Handles the start request for the alarm.
+     *
+     * Sets up and displays a full-screen alarm notification that launches
+     * [AlarmActivity]. The service is promoted to a foreground service to
+     * guarantee execution while the alarm is active.
+     *
+     * @param intent The incoming intent containing alarm data (e.g., `alarm_id`).
+     * @param flags Additional data about the start request.
+     * @param startId A unique integer representing this specific start request.
+     *
+     * @return `START_STICKY` so the system recreates the service if
+     * it is killed while the alarm is active.
+     */
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
 
         val alarmId = intent?.getIntExtra("alarm_id", 0)
@@ -53,5 +82,12 @@ class AlarmService : Service() {
         return START_STICKY
     }
 
+
+     /**
+     * This service does not support binding; it operates only as a
+     * started foreground service.
+     *
+     * @return Always returns `null`.
+     */
     override fun onBind(intent: Intent?): IBinder? = null
 }

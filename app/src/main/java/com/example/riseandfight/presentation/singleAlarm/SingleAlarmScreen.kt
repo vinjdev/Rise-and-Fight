@@ -31,10 +31,17 @@ import com.example.riseandfight.core.core_ui.composable.ErrorStateView
 import com.example.riseandfight.core.core_ui.composable.LoadingStateView
 import com.example.riseandfight.core.core_navigation.Routes
 
-/**viewmodel
- * Displays Single Alarm, to edit and insert to database
- * Routing depends on alarmScreen
- * @see AlarmsScreen.kt
+
+/**
+ * Composable screen for creating or editing a single alarm.
+ *
+ * This screen interacts with [SingleAlarmViewModel] to either load an existing alarm
+ * for editing or to create a new alarm if [alarmId] is -1.
+ *
+ * @param modifier Optional [Modifier] for styling.
+ * @param navController [NavController] used for navigation back to the alarms list.
+ * @param alarmId The ID of the alarm to edit. Use -1 for creating a new alarm.
+ * @param viewModel Hilt-injected [SingleAlarmViewModel] managing the UI state.
  */
 @Composable
 fun SingleAlarmScreen(

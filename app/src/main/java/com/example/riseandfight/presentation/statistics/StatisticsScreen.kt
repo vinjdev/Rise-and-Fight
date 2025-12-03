@@ -10,7 +10,16 @@ import com.example.riseandfight.core.core_ui.composable.ErrorStateView
 import com.example.riseandfight.core.core_ui.composable.LoadingStateView
 
 /**
- * Displays statistics page
+ * Composable function that displays the statistics page.
+ *
+ * Observes the [StatisticsViewModel] state and renders:
+ * - A loading state while fetching data
+ * - An error view if an error occurs
+ * - The statistics list if data is successfully loaded
+ *
+ * @param modifier [Modifier] for styling the composable.
+ * @param navController [NavController] used for navigation between screens.
+ * @param viewModel [StatisticsViewModel] instance provided by Hilt.
  */
 @Composable
 fun StatisticsScreen(
