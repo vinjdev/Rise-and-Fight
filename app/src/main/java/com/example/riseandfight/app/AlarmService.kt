@@ -46,6 +46,11 @@ class AlarmService : Service() {
         val alarmId = intent?.getLongExtra("alarm_id", -1L) ?: -1L
         Log.d("androidDebug", "alarmService hello id: $alarmId")
 
+        if (alarmId == -1L) {
+            Log.e("androidDebug", "AlarmReceiver triggered but alarm_id was missing!")
+            return -1;
+        }
+
         val fullScreenIntent = Intent(this, AlarmActivity::class.java).apply {
             this.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             putExtra("alarm_id", alarmId)

@@ -47,6 +47,12 @@ class AlarmActivity : ComponentActivity() {
 
         val alarmId = intent.getLongExtra("alarm_id", -1L)
         Log.d("androidDebug", "alarm activity found id: $alarmId")
+
+        if (alarmId == -1L) {
+            Log.e("androidDebug", "AlarmReceiver triggered but alarm_id was missing!")
+            return
+        }
+
         // Wake screen on lock
         setShowWhenLocked(true)
         setTurnScreenOn(true)
